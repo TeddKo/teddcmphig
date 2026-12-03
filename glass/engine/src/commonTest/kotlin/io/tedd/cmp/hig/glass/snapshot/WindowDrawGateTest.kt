@@ -27,6 +27,25 @@ class WindowDrawGateTest {
     }
 
     @Test
+    fun 정착_뒤_첫_그리기는_곧바로_부르지_않고_간격_뒤_한_번_예약한다() {
+        val e = Env()
+        e.gate.settle()
+        e.draw()
+        assertEquals(0, e.fires)
+        e.runTimers()
+        assertEquals(1, e.fires)
+    }
+
+    @Test
+    fun 정착_뒤_간격이_지난_그리기는_평소처럼_부른다() {
+        val e = Env()
+        e.gate.settle()
+        e.now += 200
+        e.draw()
+        assertEquals(1, e.fires)
+    }
+
+    @Test
     fun 첫_그리기는_곧바로_낡음_처리한다() {
         val e = Env()
         e.draw()

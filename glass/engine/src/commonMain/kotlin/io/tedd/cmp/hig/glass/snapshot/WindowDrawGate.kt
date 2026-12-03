@@ -31,6 +31,11 @@ internal class WindowDrawGate(
         ownEvents++
     }
 
+    /** 방금 발화한 것으로 친다. 위치만 움직인 전환 직후 낡음 처리가 한 프레임에 몰리지 않고 다음 그리기부터 간격 뒤 한 번으로 예약된다. */
+    fun settle() {
+        lastFireMs = nowMs()
+    }
+
     fun onWindowDraw() {
         val now = nowMs()
         if (now - lastDrawMs < SameDrawMs) return

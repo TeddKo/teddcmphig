@@ -227,6 +227,9 @@ internal object GlWindowDrawGate {
 
     fun noteOwnEvent(root: View) = gate(root).noteOwnEvent()
 
+    /** 고정 구간이 끝난 직후: 낡음 처리를 이번 프레임이 아니라 간격 뒤 한 번으로 미룬다. */
+    fun settle(root: View) = gate(root).settle()
+
     /** 렌더러가 창에서 떨어질 때 그 창에 남은 렌더러가 없으면 관문을 버린다. */
     fun dropIfUnused(root: View) {
         if (GlKickRegistry.noneOn(root)) gates.remove(root)
@@ -334,7 +337,7 @@ internal class GlBodyRenderer(
         }
         if (wasFrozen) {
             wasFrozen = false
-            GlKickRegistry.markStale(root)
+            GlWindowDrawGate.settle(root)
         }
         GlWindowDrawGate.onWindowDraw(root)
     }
