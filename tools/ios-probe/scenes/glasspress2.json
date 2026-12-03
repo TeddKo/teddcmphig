@@ -1,0 +1,116 @@
+{
+ "id": "glasspress2",
+ "canvas": {
+  "w": 402,
+  "h": 874
+ },
+ "density": 3,
+ "background": "systemGroupedBackground",
+ "elements": [
+  {
+   "id": "small",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "glass",
+    "title": "Button"
+   },
+   "frame": [
+    40,
+    150,
+    90,
+    32
+   ],
+   "text": true
+  },
+  {
+   "id": "large",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "glass",
+    "title": "Button"
+   },
+   "frame": [
+    40,
+    220,
+    160,
+    56
+   ],
+   "text": true
+  },
+  {
+   "id": "wide",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "glass",
+    "title": "Button"
+   },
+   "frame": [
+    40,
+    300,
+    300,
+    44
+   ],
+   "text": true
+  },
+  {
+   "id": "c44",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "glass",
+    "title": "Button",
+    "symbol": "plus",
+    "iconOnly": true,
+    "circle": true
+   },
+   "frame": [
+    40,
+    380,
+    44,
+    44
+   ],
+   "text": false
+  },
+  {
+   "id": "c60",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "glass",
+    "title": "Button",
+    "symbol": "plus",
+    "iconOnly": true,
+    "circle": true
+   },
+   "frame": [
+    120,
+    380,
+    60,
+    60
+   ],
+   "text": false
+  },
+  {
+   "id": "pc60",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "prominentGlass",
+    "title": "Button",
+    "symbol": "plus",
+    "iconOnly": true,
+    "circle": true
+   },
+   "frame": [
+    220,
+    380,
+    60,
+    60
+   ],
+   "text": false
+  }
+ ]
+}

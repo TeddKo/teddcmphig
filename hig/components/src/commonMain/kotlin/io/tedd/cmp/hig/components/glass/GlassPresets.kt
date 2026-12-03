@@ -57,6 +57,13 @@ object GlassPresets {
     private const val ChipShadowRadius = 6f
     private const val ChipShadowOffsetY = 7f
     private const val ChipShadowAlpha = 0.1f
+    /**
+     * 슬라이더 썸 정지 그림자: iOS 26.5 흰 바탕 실측(가장자리 아래 -6.3%·위 -4.7%, 번짐 약 11pt, 트랙 위 -8%)에 맞춘 넓고 옅은 그림자.
+     * 토글 썸은 같은 스펙 빌더를 쓰되 기존 얇은 그림자를 유지한다.
+     */
+    private const val SliderRestShadowRadius = 11f
+    private const val SliderRestShadowOffsetY = 1f
+    private const val SliderRestShadowColor = 0.12f
     private const val RimWidth = 0.5f
     /**
      * 탭 칩 림 하이라이트: iOS 26.5 림 안쪽 0~3pt 프로파일(정점 1pt·반치폭 약 1.5pt·3pt 에서 소멸)에 맞춘 두께와 가장자리 번짐.
@@ -76,16 +83,16 @@ object GlassPresets {
         Capsule, BodyEffects(Saturate, 2f, Lens(12f, 24f, 0f, false)), litRim(1f), outerShadow(24f, 4f, 0.1f, 1f), null,
     )
 
-    private val slider = PiSpecs { pi -> thumbBuild(pi, 10f, 14f) }
+    private val slider = PiSpecs { pi -> thumbBuild(pi, 10f, 14f, outerShadow(SliderRestShadowRadius, SliderRestShadowOffsetY, SliderRestShadowColor, 1f)) }
     private val toggle = PiSpecs { pi -> thumbBuild(pi, 5f, 10f) }
     private val chip = PiSpecs { pi -> tabChipBuild(pi) }
     private val segment = PiSpecs { pi -> segmentBuild(pi) }
 
-    private fun thumbBuild(pi: Float, depth: Float, amount: Float) = GlassSpec(
+    private fun thumbBuild(pi: Float, depth: Float, amount: Float, rest: Shadow = outerShadow(4f, 4f / 6f, 0.05f, 1f)) = GlassSpec(
         Capsule,
         BodyEffects(null, 8f * (1f - pi), Lens(depth * pi, amount * pi, 0f, true)),
         Rim(RimStyle.Ambient, AmbientRimWidth, AmbientRimSoftness, pi),
-        outerShadow(4f, 4f / 6f, 0.05f, 1f),
+        rest,
         Shadow(4f * pi, 0f, 4f * pi, ShadowBlack.copy(alpha = 0.15f), pi),
     )
 

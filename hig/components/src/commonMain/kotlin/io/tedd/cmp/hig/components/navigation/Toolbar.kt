@@ -3,6 +3,7 @@ package io.tedd.cmp.hig.components.navigation
 import io.tedd.cmp.hig.components.foundation.higDebounceClickable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -15,17 +16,30 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
+import io.tedd.cmp.hig.components.action.PressDim
+import io.tedd.cmp.hig.components.foundation.HigGlassMaterial
 import io.tedd.cmp.hig.components.foundation.HigGlassShape
+import io.tedd.cmp.hig.components.foundation.glassPressScale
+import io.tedd.cmp.hig.components.foundation.higGlassSurface
+import io.tedd.cmp.hig.tokens.motion.HigDurations
+import io.tedd.cmp.hig.tokens.motion.MotionToken
 import io.tedd.cmp.hig.components.foundation.HigIcon
 import io.tedd.cmp.hig.components.foundation.HigText
 import io.tedd.cmp.hig.components.foundation.HigTheme
@@ -77,7 +91,7 @@ private class ToolbarCollector : HigToolbarScope {
 /**
  * iOS 26 하단 툴바(`ToolbarItemGroup(placement: .bottomBar)`). 바 배경 없음(스캐폴드가 하단 스크롤 에지를 깐다), 그룹마다 높이 48 글래스 캡슐,
  * 양옆 28, 화면 아래 28. 폭이 모자라면 제목을 먼저 버리고 그래도 모자라면 뒤쪽 그룹이 "더보기" 원 버튼으로 모이며 [onOverflow] 에 숨은 버튼 설명이 간다.
- * [prominent] 그룹은 액센트 틴트 글래스 + 흰 내용(`.prominent`). 한계: 눌림 피드백(글래스 확대·불투명도)은 아직 없다.
+ * [prominent] 그룹은 액센트 틴트 글래스 + 흰 내용(`.prominent`). 눌림: 버튼 하나짜리 그룹만 글래스 확대·불투명도 피드백이 있다.
  */
 @Composable
 fun HigToolbar(
@@ -133,22 +147,44 @@ fun HigToolbar(
     }
 }
 
+/**
+ * 글래스 그룹 캡슐. 버튼이 하나뿐인 그룹은 누르면 내용까지 [HigDurations.GlassPressGrow] 만큼 균일 확대하고 내용이 흐려진다(iOS 26.5 툴바 원 버튼 실측).
+ * 버튼이 여럿인 그룹은 항목별 눌림 하이라이트를 아직 그리지 않는다.
+ */
 @Composable
 private fun GroupCapsule(g: ToolbarDecl.Group) {
     val colors = HigTheme.colors
     val content = if (g.prominent) Color.White else colors.label
+    val single = g.buttons.size == 1
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val motion = HigTheme.motion
+    val p by animateFloatAsState(if (pressed && single) 1f else 0f, motion.spec(if (pressed) MotionToken.GlassPress else MotionToken.GlassRelease))
+    var width by remember { mutableFloatStateOf(0f) }
+    val pressLayer: GraphicsLayerScope.() -> Unit = {
+        val s = glassPressScale(p, width, HigDurations.GlassPressGrow.dp.toPx())
+        scaleX = s
+        scaleY = s
+        alpha = 1f - (1f - PressDim) * p
+    }
+    val pressGlass: GraphicsLayerScope.() -> Unit = {
+        val s = glassPressScale(p, size.width, HigDurations.GlassPressGrow.dp.toPx())
+        scaleX = s
+        scaleY = s
+    }
     Row(
-        Modifier.height(ToolbarMetrics.ItemHeight.dp).higGlass(HigGlassShape.Capsule, tint = if (g.prominent) colors.accent else null),
+        Modifier.height(ToolbarMetrics.ItemHeight.dp).onSizeChanged { width = it.width.toFloat() }
+            .higGlassSurface(HigGlassShape.Capsule, HigGlassMaterial.Regular, if (g.prominent) colors.accent else null, if (single) pressGlass else null, null),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         g.buttons.forEach { b ->
-            val modifier = Modifier.higDebounceClickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = b.onClick)
+            val modifier = Modifier.higDebounceClickable(source, indication = null, role = Role.Button, onClick = b.onClick)
             when (b) {
                 is ToolbarButton.Icon -> Box(
-                    modifier.size(ToolbarMetrics.ItemHeight.dp).semantics { contentDescription = b.description },
+                    modifier.size(ToolbarMetrics.ItemHeight.dp).semantics { contentDescription = b.description }.graphicsLayer(pressLayer),
                     contentAlignment = Alignment.Center,
                 ) { HigIcon(b.glyph, null, size = 24.dp, tint = content, weight = SymbolWeight.Regular) }
-                is ToolbarButton.Text -> Box(modifier.height(ToolbarMetrics.ItemHeight.dp).padding(horizontal = ToolbarMetrics.TextPadding.dp), contentAlignment = Alignment.Center) {
+                is ToolbarButton.Text -> Box(modifier.height(ToolbarMetrics.ItemHeight.dp).padding(horizontal = ToolbarMetrics.TextPadding.dp).graphicsLayer(pressLayer), contentAlignment = Alignment.Center) {
                     HigText(b.text, style = HigTextStyle.Body, color = content, maxLines = 1)
                 }
             }

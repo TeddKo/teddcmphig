@@ -36,7 +36,6 @@ import io.tedd.cmp.hig.components.action.HigButtonStyle
 import io.tedd.cmp.hig.components.action.HigFloatingButton
 import io.tedd.cmp.hig.components.action.HigIconButton
 import io.tedd.cmp.hig.components.action.buttonColors
-import io.tedd.cmp.hig.components.action.glassGrow
 import io.tedd.cmp.hig.components.foundation.HigGlassContainer
 import io.tedd.cmp.hig.components.foundation.HigTheme
 import io.tedd.cmp.hig.icons.HigIcons
@@ -60,12 +59,6 @@ class ButtonTest {
         assertEquals(c.tertiaryLabel, buttonColors(HigButtonStyle.Filled, null, HigButtonRole.Normal, false, c).content)
         assertEquals(c.label, buttonColors(HigButtonStyle.Glass, null, HigButtonRole.Normal, true, c).content)
         assertEquals(Color.White, buttonColors(HigButtonStyle.ProminentGlass, null, HigButtonRole.Normal, true, c).content)
-    }
-
-    @Test fun glassGrowMatchesNative() {
-        assertEquals(17f, glassGrow(1f, false).first.value, 0.01f)
-        assertEquals(0f, glassGrow(0f, false).first.value, 0.01f)
-        assertEquals(12.5f, glassGrow(1f, true).second.value, 0.01f)
     }
 
     @Test fun touchTargetsAtLeast44() = runComposeUiTest {
