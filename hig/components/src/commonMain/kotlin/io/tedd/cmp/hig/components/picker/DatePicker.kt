@@ -25,6 +25,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -79,6 +80,8 @@ fun HigDatePicker(
 ) {
     val is24 = use24Hour ?: PlatformCalendar.uses24Hour(localeTag)
     val current = remember(value, range, minuteInterval) { DatePickerMath.normalize(value, range, minuteInterval) }
+    val latestChange = rememberUpdatedState(onValueChange)
+    LaunchedEffect(current) { if (current != value) latestChange.value(current) }
     when (style) {
         DatePickerStyle.Wheels -> DateWheels(current, onValueChange, components, range, minuteInterval, is24, localeTag, modifier)
         DatePickerStyle.Graphical -> GraphicalDatePicker(current, onValueChange, components, range, minuteInterval, is24, localeTag, today, modifier)
