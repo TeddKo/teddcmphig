@@ -4,6 +4,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableFloatState
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -16,6 +17,7 @@ import io.tedd.cmp.hig.glass.snapshot.HoldToken
 import io.tedd.cmp.hig.tokens.motion.MotionToken
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration
 import kotlin.time.TimeSource
 
 /** 탭이 빨라도 렌즈 확대가 정점(실측 0.12-0.13s)까지 진행하도록 놓은 뒤 축소를 미루는 최소 유지 시간. */
@@ -59,12 +61,16 @@ internal fun rememberHoldBox(): TokenBox<HoldToken> {
 /**
  * 렌즈 진행도(0 = 정지 썸, 1 = 글래스 렌즈). 눌리면 확대, 놓으면 [LensMinHold] 이후 축소하고 [settle](위치 정착 등)이 끝난 뒤
  * 그 코루틴이 꺼낸 홀드 토큰을 `finally` 에서 해제한다. 취소·dispose 에서도 해제된다.
+ * [minHold] 는 눌림 시작부터 축소 시작까지의 최소 시간.
+ * [rawOut] 이 있으면 되튐 포함 원 스프링 값을 그대로 써 준다(크기 넘침·언더슈트용).
  * 스프링은 그대로 돌고 노출 값만 [lensLatch] 로 목표 방향 단조. 넘침 뒤 되튐이 굴절·그림자 세기를 흔들어 렌즈 안이 깜빡이는 것을 막는 처리.
  */
 @Composable
 internal fun rememberLensProgress(
     pressed: Boolean,
     hold: GlassWindowHold?,
+    rawOut: MutableFloatState? = null,
+    minHold: Duration = LensMinHold,
     settle: suspend () -> Unit = {},
 ): State<Float> {
     val motion = HigTheme.motion
@@ -77,12 +83,12 @@ internal fun rememberLensProgress(
         if (pressed) {
             pressMark = TimeSource.Monotonic.markNow()
             box.press(hold)
-            raw.animateTo(1f, motion.spec(MotionToken.SliderThumbPress)) { lens.floatValue = lensLatch(lens.floatValue, value, true) }
+            raw.animateTo(1f, motion.spec(MotionToken.SliderThumbPress)) { lens.floatValue = lensLatch(lens.floatValue, value, true); rawOut?.floatValue = value }
         } else {
             val token = box.take()
             try {
-                if (!motion.reduceMotion) pressMark?.let { delay(LensMinHold - it.elapsedNow()) }
-                raw.animateTo(0f, motion.spec(MotionToken.SliderThumbRelease)) { lens.floatValue = lensLatch(lens.floatValue, value, false) }
+                if (!motion.reduceMotion) pressMark?.let { delay(minHold - it.elapsedNow()) }
+                raw.animateTo(0f, motion.spec(MotionToken.SliderThumbRelease)) { lens.floatValue = lensLatch(lens.floatValue, value, false); rawOut?.floatValue = value }
                 currentSettle()
             } finally {
                 token?.release()

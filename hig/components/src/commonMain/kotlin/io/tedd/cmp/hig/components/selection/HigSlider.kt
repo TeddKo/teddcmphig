@@ -76,9 +76,16 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.milliseconds
 
 /** 비활성 컨트롤 전체에 적용하는 알파(HigToggle 과 동일). */
 private const val SliderDisabledAlpha = 0.33f
+
+/** iOS 26.5 UISlider 실측: 탭이 아무리 짧아도 누른 지 약 0.22s 뒤에 축소가 시작된다(down 0.05·0.1·0.25s 탭에서 0.217·0.245·0.30s). */
+private val SliderLensMinHold = 220.milliseconds
+
+/** 눌린 렌즈 안쪽 면의 검정 알파: iOS 26.5 실측 렌즈 아래쪽 평탄부 255 -> 247. */
+private const val SliderLensVeilAlpha = 0.031f
 
 /** 미채움 트랙: 라이트 검정, 다크 흰색 각 알파 0.10(K §3, 실측 #DADADE / #191919 on 배경). */
 private const val TrackAlpha = 0.10f
@@ -220,7 +227,8 @@ internal fun SliderCore(
     var pressedIndex by remember { mutableIntStateOf(-1) }
     var lastActive by remember { mutableIntStateOf(n - 1) }
     val hold = rememberGlassWindowHold()
-    val lenses = List(n) { rememberLensProgress(pressedIndex == it, hold) }
+    val scales = List(n) { remember { mutableFloatStateOf(0f) } }
+    val lenses = List(n) { rememberLensProgress(pressedIndex == it, hold, rawOut = scales[it], minHold = SliderLensMinHold) }
     val overs = List(n) { remember { mutableFloatStateOf(0f) } }
     val overJobs = remember { arrayOfNulls<Job>(2) }
     val scope = rememberCoroutineScope()
@@ -279,9 +287,8 @@ internal fun SliderCore(
                 val tw = SliderMetrics.ThumbWidthDp * density
                 val start = current
                 var index = nearestThumb(sliderPointerFraction(down.position.x, 0f, w, tw, rtl), start)
-                val onThumb = abs(down.position.x - sliderThumbCenterX(start[index], w, tw, rtl)) <= tw / 2
+                val onThumb = abs(down.position.x - sliderThumbCenterX(start[index], w, tw, rtl)) <= SliderMetrics.HitRadiusDp * density
                 if (!onThumb) return@awaitEachGesture
-                val grab = down.position.x - sliderThumbCenterX(start[index], w, tw, rtl)
                 try {
                     pressedIndex = index
                     lastActive = index
@@ -293,12 +300,21 @@ internal fun SliderCore(
                             pressedIndex = index
                             lastActive = index
                         }
+                        val sign = if (slop.position.x >= down.position.x) 1f else -1f
+                        val baseline = down.position.x + sign * SliderMetrics.SlopDp * density
+                        val startCenter = sliderThumbCenterX(start[index], w, tw, rtl)
+                        var engaged = false
                         var cur = start[index]
-                        cur = moveTo(index, sliderPointerFraction(slop.position.x, grab, w, tw, rtl), cur)
-                        overdrag(index, sliderOverdrag(slop.position.x - grab, w, tw, density))
+                        fun drag(x: Float) {
+                            if (!engaged && sign * (x - baseline) < 0f) return
+                            engaged = true
+                            val target = sliderDragTargetX(startCenter, baseline, x, w, tw)
+                            cur = moveTo(index, sliderPointerFraction(target, 0f, w, tw, rtl), cur)
+                            overdrag(index, sliderOverdrag(target, w, tw, density))
+                        }
+                        drag(slop.position.x)
                         horizontalDrag(slop.id) { c ->
-                            cur = moveTo(index, sliderPointerFraction(c.position.x, grab, w, tw, rtl), cur)
-                            overdrag(index, sliderOverdrag(c.position.x - grab, w, tw, density))
+                            drag(c.position.x)
                             c.consume()
                         }
                         finished()
@@ -318,6 +334,7 @@ internal fun SliderCore(
         count = n,
         fraction = { current[it] },
         lens = { lenses[it].value },
+        scale = { scales[it].floatValue },
         over = { overs[it].floatValue },
         tint = tint,
         enabled = enabled,
@@ -339,6 +356,7 @@ internal fun SliderBody(
     enabled: Boolean,
     modifier: Modifier = Modifier,
     over: (Int) -> Float = { 0f },
+    scale: (Int) -> Float = lens,
     zIndex: (Int) -> Float = { 0f },
     thumbModifier: (Int) -> Modifier = { Modifier },
     hold: GlassWindowHold? = null,
@@ -350,7 +368,10 @@ internal fun SliderBody(
     val reachOf = remember(density) { { bar: Rect -> sliderThumbReach(bar, density) } }
     ControlGlassBox(
         glass,
-        modifier.fillMaxWidth().height(SliderMetrics.HeightDp.dp).graphicsLayer { alpha = if (enabled) 1f else SliderDisabledAlpha },
+        modifier.fillMaxWidth().height(SliderMetrics.HeightDp.dp).graphicsLayer { alpha = if (enabled) 1f else SliderDisabledAlpha }.drawBehind {
+            val th = SliderMetrics.TrackHeightDp * density
+            drawRoundRect(trackColor, Offset(0f, (size.height - th) / 2), Size(size.width, th), CornerRadius(th / 2))
+        },
         bleed = bleed,
         source = {
             Box(
@@ -361,15 +382,13 @@ internal fun SliderBody(
                     val th = SliderMetrics.TrackHeightDp * d
                     val top = (size.height - th) / 2
                     val rtl = layoutDirection == LayoutDirection.Rtl
-                    val r = CornerRadius(th / 2)
-                    drawRoundRect(trackColor, Offset(left, top), Size(w, th), r)
                     val tw = SliderMetrics.ThumbWidthDp * d
                     val ends = (0 until count).map {
                         left + sliderFillEndX(sliderThumbCenterX(fraction(it).coerceIn(0f, 1f), w, tw, rtl) + over(it), w, tw, rtl)
                     }
                     val a = if (count == 1) (if (rtl) left + w else left) else ends[0]
                     val b = ends.last()
-                    drawRoundRect(tint, Offset(minOf(a, b), top), Size(abs(b - a), th), r)
+                    drawRoundRect(tint, Offset(minOf(a, b), top), Size(abs(b - a), th), CornerRadius(th / 2))
                 },
             )
         },
@@ -382,9 +401,12 @@ internal fun SliderBody(
                     Box(
                         thumbModifier(i).higLens(
                             spec = SliderThumbSpec, progress = { lens(i).coerceIn(0f, 1f) }, hold = hold, fill = GlassWhite,
-                            surface = { pi -> drawRect(GlassWhite, alpha = GlassPresets.thumbSurfaceAlpha(pi)) },
+                            surface = { pi ->
+                                drawRect(GlassWhite, alpha = GlassPresets.thumbSurfaceAlpha(pi))
+                                drawRect(GlassBlack, alpha = SliderLensVeilAlpha * pi)
+                            },
                             layerBlock = {
-                                val l = lens(i).coerceIn(0f, 1f)
+                                val l = scale(i)
                                 scaleX = lensScale(l, SliderMetrics.ThumbWidthDp, SliderMetrics.LensWidthDp)
                                 scaleY = lensScale(l, SliderMetrics.ThumbHeightDp, SliderMetrics.LensHeightDp)
                             },

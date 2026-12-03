@@ -61,6 +61,8 @@ object GlassPresets {
      * 슬라이더 썸 정지 그림자: iOS 26.5 흰 바탕 실측(가장자리 아래 -6.3%·위 -4.7%, 번짐 약 11pt, 트랙 위 -8%)에 맞춘 넓고 옅은 그림자.
      * 토글 썸은 같은 스펙 빌더를 쓰되 기존 얇은 그림자를 유지한다.
      */
+    /** 슬라이더 렌즈 안쪽 위 그림자 알파: iOS 26.5 실측 위쪽 218 / 평탄부 247 (토글 썸 0.15 보다 진함). */
+    private const val SliderInnerShadowAlpha = 0.2f
     private const val SliderRestShadowRadius = 11f
     private const val SliderRestShadowOffsetY = 1f
     private const val SliderRestShadowColor = 0.12f
@@ -83,17 +85,17 @@ object GlassPresets {
         Capsule, BodyEffects(Saturate, 2f, Lens(12f, 24f, 0f, false)), litRim(1f), outerShadow(24f, 4f, 0.1f, 1f), null,
     )
 
-    private val slider = PiSpecs { pi -> thumbBuild(pi, 10f, 14f, outerShadow(SliderRestShadowRadius, SliderRestShadowOffsetY, SliderRestShadowColor, 1f)) }
+    private val slider = PiSpecs { pi -> thumbBuild(pi, 5f, 7f, outerShadow(SliderRestShadowRadius, SliderRestShadowOffsetY, SliderRestShadowColor, 1f), innerAlpha = SliderInnerShadowAlpha) }
     private val toggle = PiSpecs { pi -> thumbBuild(pi, 5f, 10f) }
     private val chip = PiSpecs { pi -> tabChipBuild(pi) }
     private val segment = PiSpecs { pi -> segmentBuild(pi) }
 
-    private fun thumbBuild(pi: Float, depth: Float, amount: Float, rest: Shadow = outerShadow(4f, 4f / 6f, 0.05f, 1f)) = GlassSpec(
+    private fun thumbBuild(pi: Float, depth: Float, amount: Float, rest: Shadow = outerShadow(4f, 4f / 6f, 0.05f, 1f), dispersion: Boolean = true, innerAlpha: Float = 0.15f) = GlassSpec(
         Capsule,
-        BodyEffects(null, 8f * (1f - pi), Lens(depth * pi, amount * pi, 0f, true)),
+        BodyEffects(null, 8f * (1f - pi), Lens(depth * pi, amount * pi, 0f, dispersion)),
         Rim(RimStyle.Ambient, AmbientRimWidth, AmbientRimSoftness, pi),
         rest,
-        Shadow(4f * pi, 0f, 4f * pi, ShadowBlack.copy(alpha = 0.15f), pi),
+        Shadow(4f * pi, 0f, 4f * pi, ShadowBlack.copy(alpha = innerAlpha), pi),
     )
 
     private fun chipBuild(pi: Float, amount: Float = 14f, depth: Float = 10f) = GlassSpec(
