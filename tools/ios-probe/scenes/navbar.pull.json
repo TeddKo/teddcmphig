@@ -1,0 +1,5 @@
+{"id":"navbar.pull","canvas":{"w":402,"h":874},"density":3,"background":"systemBackground",
+ "elements":[{"id":"nav","kind":"navbar","component":"uikit-navbar","params":{"title":"Photos","offset":-60,"back":true,"trailing":true},"frame":[0,0,402,874],"text":true},
+  {"id":"back","kind":"glass-circle","frame":[16,62,44,44],"text":false,"fillPoint":[38,84]},
+  {"id":"plus","kind":"glass-circle","frame":[342,62,44,44],"text":false,"fillPoint":[364,84]},
+  {"id":"title","kind":"large-title","frame":[16,119.7,112,40.7],"text":true}]}

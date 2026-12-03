@@ -1,0 +1,188 @@
+package io.tedd.cmp.hig.components.glass
+
+import androidx.compose.ui.graphics.Color
+import io.tedd.cmp.hig.glass.ExperimentalGlassApi
+import io.tedd.cmp.hig.glass.math.CornerRadii
+import io.tedd.cmp.hig.glass.model.Adjust
+import io.tedd.cmp.hig.glass.model.BodyEffects
+import io.tedd.cmp.hig.glass.model.GlassSpec
+import io.tedd.cmp.hig.glass.model.Lens
+import io.tedd.cmp.hig.glass.model.Rim
+import io.tedd.cmp.hig.glass.model.RimStyle
+import io.tedd.cmp.hig.glass.model.Shadow
+import kotlin.math.roundToInt
+
+/** 누름 진행도 π 를 [Steps] 단계로 양자화해 [GlassSpec] 을 단계마다 한 번만 만든다. 0 과 1 은 정확한 값이다. */
+@OptIn(ExperimentalGlassApi::class)
+internal class PiSpecs(private val build: (Float) -> GlassSpec) {
+    private val cache = arrayOfNulls<GlassSpec>(Steps + 1)
+
+    fun at(pi: Float): GlassSpec {
+        val i = (pi.coerceIn(0f, 1f) * Steps).roundToInt()
+        return cache[i] ?: build(i / Steps.toFloat()).also { cache[i] = it }
+    }
+
+    companion object {
+        const val Steps = 64
+    }
+}
+
+/**
+ * 글래스 한 면의 시각 값(SPEC F17 프리셋 표). 값은 dp, π 는 누름 진행도.
+ * 면색(surface)·눌림 광은 컴포넌트가 그리며 여기에는 [GlassSpec] 과 π 별 알파만 둔다.
+ * 같은 입력에는 같은 인스턴스를 돌려줘 그리기 단계의 람다가 프레임마다 할당하지 않는다.
+ */
+@OptIn(ExperimentalGlassApi::class)
+object GlassPresets {
+    /** 캡슐·원: 엔진이 노드 크기의 절반으로 잘라 쓰는 충분히 큰 반경. */
+    const val CapsuleRadius = 1024f
+
+    private val Capsule = CornerRadii(CapsuleRadius, CapsuleRadius, CapsuleRadius, CapsuleRadius)
+    private val Square = CornerRadii(0f, 0f, 0f, 0f)
+    private val ShadowBlack = Color(red = 0f, green = 0f, blue = 0f)
+    private val Saturate = Adjust(0f, 1f, 1.5f)
+    private val DialogLightAdjust = Adjust(0.2f, 1f, 1.5f)
+
+    private const val AmbientRimWidth = 0.5f / 1.5f
+    private const val AmbientRimSoftness = 0.25f / 1.5f
+    private const val PlatterShadowRadius = 13f
+    private const val PlatterShadowOffsetY = 10f
+    private const val PlatterShadowAlpha = 0.105f
+    /** 탭 바 플래터 눌림 광 사각형 알파: iOS 26.5 회색 158 배경에서 플래터 211 → 222. 사본 플래터도 같은 값으로 밝아져 렌즈 안쪽이 읽는다. */
+    const val TabPlatterPressGlowAlpha = 0.25f
+    private const val TabChipLensDepth = 6.1f
+    private const val TabChipLensAmount = -3.1f
+    /** 탭 바 플래터·사본 블러 반경: iOS 26.5 격자선 진폭 약 0.12 → σ 약 1.3pt 실측값(스크롤 에지 가림막을 읽은 뒤에는 같은 색 행 글자 비침도 iOS 와 같은 정도). */
+    private const val TabPlatterBlur = 2f
+    private const val ChipShadowRadius = 6f
+    private const val ChipShadowOffsetY = 7f
+    private const val ChipShadowAlpha = 0.1f
+    private const val RimWidth = 0.5f
+    /**
+     * 탭 칩 림 하이라이트: iOS 26.5 림 안쪽 0~3pt 프로파일(정점 1pt·반치폭 약 1.5pt·3pt 에서 소멸)에 맞춘 두께와 가장자리 번짐.
+     * 밝기는 플래터 위에서 흰색 알파 약 0.37(바탕 B 207 → 225)이라 가산이 아닌 알파 합성([RimStyle.LitOver])으로 그린다.
+     */
+    private const val TabChipRimWidth = 1.25f
+    private const val TabChipRimSoftness = 0.25f
+    private const val RimSoftness = 0.25f
+
+    private fun flatRim() = Rim(RimStyle.Flat, RimWidth, RimSoftness, 1f)
+    private fun litRim(alpha: Float) = Rim(RimStyle.Lit, RimWidth, RimSoftness, alpha)
+    private fun outerShadow(radius: Float, y: Float, color: Float, alpha: Float) =
+        Shadow(radius, 0f, y, ShadowBlack.copy(alpha = color), alpha)
+
+    private val button = GlassSpec(
+        Capsule, BodyEffects(Saturate, 2f, Lens(12f, 24f, 0f, false)), litRim(1f), outerShadow(24f, 4f, 0.1f, 1f), null,
+    )
+
+    private val slider = PiSpecs { pi -> thumbBuild(pi, 10f, 14f) }
+    private val toggle = PiSpecs { pi -> thumbBuild(pi, 5f, 10f) }
+    private val chip = PiSpecs { pi -> tabChipBuild(pi) }
+    private val segment = PiSpecs { pi -> segmentBuild(pi) }
+
+    private fun thumbBuild(pi: Float, depth: Float, amount: Float) = GlassSpec(
+        Capsule,
+        BodyEffects(null, 8f * (1f - pi), Lens(depth * pi, amount * pi, 0f, true)),
+        Rim(RimStyle.Ambient, AmbientRimWidth, AmbientRimSoftness, pi),
+        outerShadow(4f, 4f / 6f, 0.05f, 1f),
+        Shadow(4f * pi, 0f, 4f * pi, ShadowBlack.copy(alpha = 0.15f), pi),
+    )
+
+    private fun chipBuild(pi: Float, amount: Float = 14f, depth: Float = 10f) = GlassSpec(
+        Capsule,
+        BodyEffects(null, 0f, Lens(depth * pi, amount * pi, 0f, true)),
+        litRim(pi),
+        outerShadow(ChipShadowRadius, ChipShadowOffsetY, ChipShadowAlpha, pi),
+        null,
+    )
+
+    private fun tabChipBuild(pi: Float) = chipBuild(pi, TabChipLensAmount, TabChipLensDepth).let { base ->
+        base.copy(
+            body = base.body.copy(lens = base.body.lens?.copy(field = TabChipField.field, fieldGain = pi)),
+            rim = Rim(RimStyle.LitOver, TabChipRimWidth, TabChipRimSoftness, pi),
+        )
+    }
+
+    private fun segmentBuild(pi: Float) = chipBuild(pi).let { base ->
+        base.copy(
+            body = base.body.copy(lens = base.body.lens?.copy(edgeClamp = true)),
+            shadow = outerShadow(6f, 5f, 0.1f, pi),
+            innerShadow = Shadow(3f * pi, 0f, 6f * pi, ShadowBlack.copy(alpha = 0.07f), pi),
+        )
+    }
+
+    private fun platterShadow() = outerShadow(PlatterShadowRadius, PlatterShadowOffsetY, PlatterShadowAlpha, 1f)
+
+    private val tabBar = GlassSpec(
+        Capsule, BodyEffects(Saturate, TabPlatterBlur, Lens(24f, 24f, 0f, false)), litRim(1f), platterShadow(), null,
+    )
+    private val tabCopy = PiSpecs { pi ->
+        GlassSpec(
+            Capsule, BodyEffects(Saturate, TabPlatterBlur, Lens(24f * pi, 24f * pi, 0f, false)), null, platterShadow(), null,
+        )
+    }
+
+    private val edgeSoft = GlassSpec(Square, BodyEffects(null, 6f, null), null, null, null)
+    private val edgeHard = GlassSpec(Square, BodyEffects(null, 12f, null), null, null, null)
+
+    private val dialogCache = HashMap<Pair<Boolean, CornerRadii>, GlassSpec>()
+    private val panelCache = HashMap<CornerRadii, GlassSpec>()
+
+    /** 버튼·내비게이션 바 그룹·툴바·검색 필드(부록 B). */
+    fun button(): GlassSpec = button
+
+    fun toggleThumb(pi: Float): GlassSpec = toggle.at(pi)
+
+    fun sliderThumb(pi: Float): GlassSpec = slider.at(pi)
+
+    /** 탭 칩: iOS 26.5 UV 맵 실측 반경 굴절장([TabChipField])을 π 배로 쓰고(깊이·세기는 스냅샷 경로 대체값), iOS 실측(아래 약 -10%·15pt 번짐, 옆 약 7pt, 위 거의 0)에 맞춘 아래쪽 그림자만 두고 안쪽 그림자는 없어 렌즈 안이 맑다. */
+    fun tabChip(pi: Float): GlassSpec = chip.at(pi)
+
+    /** 탭 칩과 림이 같고 렌즈는 깊이 10·세기 14(가장자리 기울기 상한 켬), 그림자는 iOS 실측(바깥 6·5·0.10, 안쪽 3·6·0.07)인 분할 컨트롤 필. */
+    fun segmentChip(pi: Float): GlassSpec = segment.at(pi)
+
+    /** 탭 바 플래터·사본: iOS 26.5 실측(아래 약 9.5% 어두움·위 약 1%·번짐 약 20pt)에 맞춘 아래로 치우친 그림자(반경 13, 오프셋 y 10, 알파 0.105). */
+    fun tabBar(): GlassSpec = tabBar
+
+    fun tabCopy(pi: Float): GlassSpec = tabCopy.at(pi)
+
+    /** 라이트 adjust(0.2, 1, 1.5)·블러 16dp, 다크 adjust(0, 1, 1.5)·블러 8dp. [shape] 는 HIG 반경. */
+    fun dialog(dark: Boolean, shape: CornerRadii): GlassSpec = dialogCache.getOrPut(dark to shape) {
+        GlassSpec(
+            shape,
+            BodyEffects(if (dark) Saturate else DialogLightAdjust, if (dark) 8f else 16f, Lens(24f, 48f, 1f, false)),
+            flatRim(), outerShadow(24f, 4f, 0.1f, 1f), null,
+        )
+    }
+
+    /** 패널·메뉴·팝오버·시트·사이드바. 라이트·다크가 같고 면색만 다르다(부록 D). */
+    fun panel(shape: CornerRadii): GlassSpec = panelCache.getOrPut(shape) {
+        GlassSpec(
+            shape, BodyEffects(Saturate, 4f, Lens(16f, 32f, 0f, false)), flatRim(), outerShadow(24f, 4f, 0.1f, 1f), null,
+        )
+    }
+
+    private val search = GlassSpec(
+        Capsule, BodyEffects(Saturate, TabPlatterBlur, null), Rim(RimStyle.Flat, 1f, 0.5f, 1f), outerShadow(27f, 7f, 0.07f, 1f), null,
+    )
+
+    /** 검색 필드: iOS 26.5 UISearchTextField 실측(굴절 없음, 가장자리 약 1pt 림, 그림자 번짐 σ 약 16pt·아래 7pt·알파 약 0.07)에 맞춘 캡슐. */
+    fun searchField(): GlassSpec = search
+
+    /** 스크롤 에지 띠: 굴절 없는 블러만. */
+    fun scrollEdge(hard: Boolean): GlassSpec = if (hard) edgeHard else edgeSoft
+
+    fun capsuleShape(): CornerRadii = Capsule
+
+    /** 토글·슬라이더 썸 면의 흰색 알파 1 − π. */
+    fun thumbSurfaceAlpha(pi: Float): Float = 1f - pi.coerceIn(0f, 1f)
+
+    /** 칩 면의 어두운 알파: 라이트는 검정, 다크는 흰색 α0.1·(1 − π) 로 [chipSurfaceAlpha], 그 위 검정 α0.03·π 는 [chipPressedVeilAlpha]. */
+    fun chipSurfaceAlpha(pi: Float): Float = 0.114f * (1f - pi.coerceIn(0f, 1f))
+
+    fun chipPressedVeilAlpha(pi: Float): Float = 0.03f * pi.coerceIn(0f, 1f)
+
+    /** 탭 칩 눌림 검정 막: iOS 26.5 회색 158 배경에서 눌린 렌즈 안쪽 218 / 플래터 222 = 0.982. */
+    fun tabChipPressedVeilAlpha(pi: Float): Float = 0.018f * pi.coerceIn(0f, 1f)
+
+}

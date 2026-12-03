@@ -1,0 +1,16 @@
+{"id": "status", "canvas": {"w": 402, "h": 874}, "density": 3, "background": "systemBackground",
+ "elements": [
+  {"id": "progress.linear.50", "kind": "progress", "component": "progress", "params": {"value": 0.5}, "frame": [20, 60, 362, 4], "text": false},
+  {"id": "progress.linear.0", "kind": "progress", "component": "progress", "params": {"value": 0.0}, "frame": [20, 90, 362, 4], "text": false},
+  {"id": "progress.linear.100", "kind": "progress", "component": "progress", "params": {"value": 1.0}, "frame": [20, 120, 362, 4], "text": false},
+  {"id": "swiftui.linear.50", "kind": "progress", "component": "swiftui-progress", "params": {"style": "linear", "value": 0.5}, "frame": [20, 150, 362, 20], "text": false},
+  {"id": "swiftui.linear.indet", "kind": "progress", "component": "swiftui-progress", "params": {"style": "linear"}, "frame": [20, 190, 362, 20], "text": false},
+  {"id": "swiftui.circular.25", "kind": "progress", "component": "swiftui-progress", "params": {"style": "circular", "value": 0.25}, "frame": [20, 230, 40, 40], "text": false},
+  {"id": "swiftui.circular.75", "kind": "progress", "component": "swiftui-progress", "params": {"style": "circular", "value": 0.75}, "frame": [80, 230, 40, 40], "text": false},
+  {"id": "swiftui.circular.indet", "kind": "progress", "component": "swiftui-progress", "params": {"style": "circular"}, "frame": [140, 230, 40, 40], "text": false},
+  {"id": "indicator.medium", "kind": "indicator", "component": "indicator", "params": {"size": "medium"}, "frame": [20, 300, 20, 20], "text": false},
+  {"id": "indicator.large", "kind": "indicator", "component": "indicator", "params": {"size": "large"}, "frame": [80, 300, 37, 37], "text": false},
+  {"id": "tabbar.badge", "kind": "badge", "component": "tabbar-badge", "params": {"badges": ["1", "12", "99+", ""]}, "frame": [0, 380, 402, 83], "text": true},
+  {"id": "cuv.plain", "kind": "unavailable", "component": "swiftui-cuv", "params": {}, "frame": [0, 480, 402, 180], "text": true},
+  {"id": "cuv.actions", "kind": "unavailable", "component": "swiftui-cuv", "params": {"actions": true}, "frame": [0, 670, 402, 200], "text": true}
+ ]}

@@ -1,0 +1,9 @@
+{"id": "text-fields", "canvas": {"w": 402, "h": 874}, "density": 3, "background": "systemBackground",
+ "elements": [
+  {"id": "rounded.empty", "kind": "textfield", "component": "swiftui-textfield", "params": {"style": "roundedBorder", "placeholder": "Placeholder"}, "frame": [16, 100, 370, 34], "text": true},
+  {"id": "rounded.filled", "kind": "textfield", "component": "swiftui-textfield", "params": {"style": "roundedBorder", "text": "Hello world"}, "frame": [16, 150, 370, 34], "text": true},
+  {"id": "plain.empty", "kind": "textfield", "component": "swiftui-textfield", "params": {"style": "plain", "placeholder": "Placeholder"}, "frame": [16, 200, 370, 22], "text": true},
+  {"id": "plain.filled", "kind": "textfield", "component": "swiftui-textfield", "params": {"style": "plain", "text": "Hello world"}, "frame": [16, 240, 370, 22], "text": true},
+  {"id": "secure.filled", "kind": "securefield", "component": "swiftui-textfield", "params": {"style": "roundedBorder", "secure": true, "text": "secret1"}, "frame": [16, 280, 370, 34], "text": true},
+  {"id": "editor", "kind": "texteditor", "component": "swiftui-textfield", "params": {"editor": true, "text": "Line one\nLine two\nLine three"}, "frame": [16, 340, 370, 120], "text": true}
+ ]}

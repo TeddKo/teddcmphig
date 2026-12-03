@@ -1,0 +1,6 @@
+{"id": "segmented", "canvas": {"w": 402, "h": 874}, "density": 3, "background": "systemGroupedBackground",
+ "elements": [
+  {"id": "seg0", "kind": "segmented", "component": "segmented", "params": {"items": ["One", "Two", "Three"], "selected": 0}, "frame": [20, 300, 362, 32], "text": true},
+  {"id": "seg1", "kind": "segmented", "component": "segmented", "params": {"items": ["One", "Two", "Three"], "selected": 1}, "frame": [20, 400, 362, 32], "text": true},
+  {"id": "seg2", "kind": "segmented", "component": "segmented", "params": {"items": ["One", "Two", "Three"], "selected": 2}, "frame": [20, 500, 362, 32], "text": true}
+ ]}

@@ -1,0 +1,1326 @@
+{
+  "springs": [
+    {
+      "marker": "alert.present",
+      "keyPath": "transform",
+      "key": "transform",
+      "view": "_UIAlertControllerPhoneTVMacView",
+      "from": "{length = 128, bytes = 0x33333333 3333f33f 00000000 00000000 ... 00000000 0000f03f }",
+      "to": "{length = 128, bytes = 0x00000000 0000f03f 00000000 00000000 ... 00000000 0000f03f }",
+      "mass": 1,
+      "stiffness": 522.3503149568596,
+      "damping": 45.70996893268949,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 522.35
+      },
+      "swiftui": {
+        "response": 0.2749,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "alert.present",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "_UIAlertControllerPhoneTVMacView",
+      "from": "0",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 522.3503149568596,
+      "damping": 45.70996893268949,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 522.35
+      },
+      "swiftui": {
+        "response": 0.2749,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "alert.present",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "UIView",
+      "from": "0",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 522.3503149568596,
+      "damping": 45.70996893268949,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 522.35
+      },
+      "swiftui": {
+        "response": 0.2749,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "alert.dismiss",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "_UIAlertControllerPhoneTVMacView",
+      "from": "1",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 522.3503149568596,
+      "damping": 45.70996893268949,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 522.35
+      },
+      "swiftui": {
+        "response": 0.2749,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "alert.dismiss",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "UIView",
+      "from": "1",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 522.3503149568596,
+      "damping": 45.70996893268949,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 522.35
+      },
+      "swiftui": {
+        "response": 0.2749,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "_UIPopoverView",
+      "from": "NSSize: {0, 19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "transform",
+      "key": "transform",
+      "view": "_UIPopoverView",
+      "from": "{length = 128, bytes = 0x7b14ae47 e17a843f 00000000 00000000 ... 00000000 0000f03f }",
+      "to": "{length = 128, bytes = 0x00000000 0000f03f 00000000 00000000 ... 00000000 0000f03f }",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "_UIPopoverView",
+      "from": "0",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIView",
+      "from": "NSPoint: {0, 9.5}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIView",
+      "from": "NSSize: {0, 19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "position",
+      "key": "position",
+      "view": "_UIPopoverShapeLayerChromeView",
+      "from": "NSPoint: {0, 9.5}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "_UIPopoverShapeLayerChromeView",
+      "from": "NSSize: {0, 19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "position",
+      "key": "position",
+      "view": "_UIPopoverGlassBackground",
+      "from": "NSPoint: {0, 9.5}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "_UIPopoverGlassBackground",
+      "from": "NSSize: {0, 19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UICoreHostingView<PopoverBackgroundView>",
+      "from": "NSPoint: {0, 9.5}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UICoreHostingView<PopoverBackgroundView>",
+      "from": "NSSize: {0, 19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIView",
+      "from": "NSPoint: {0, 20}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIView",
+      "from": "NSSize: {0, 40}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "position",
+      "key": "position",
+      "view": "HostingView",
+      "from": "NSPoint: {0, 20}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "HostingView",
+      "from": "NSSize: {0, 40}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "position",
+      "key": "position",
+      "view": "_UIRoundedRectShadowView",
+      "from": "NSPoint: {0, 9.5}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "_UIRoundedRectShadowView",
+      "from": "NSSize: {0, 19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "contentsTransform",
+      "key": "contentsTransform",
+      "view": "_UIRoundedRectShadowView",
+      "from": "CGAffineTransform: {{1, 0, 0, 0.99999999999999989}, {0, 0}}",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "path",
+      "key": "path",
+      "view": "_UIPopoverShapeLayerView",
+      "from": "Path 0x106724f00:\n  moveto (152, 13)\n    curveto (146.5, 13) (146.5, 13) (141, 7)\n    lineto (135.5, 1)\n    curveto (133.5, 0) (133.5, 0) (131.5, 1)\n    lineto (126, 7)\n    curveto (120.5, 13) (120.5, 13) (115, 13)\n    curveto (35.6027, 13) (28.4041, 13) (20.6551, 15.4502)\n    lineto (20.6551, 15.4502)\n    curveto (12.1944, 18.5296) (5.52965, 25.1944) (2.45022, 33.6551)\n    curveto (0, 41.4041) (0, 48.6027) (0, 63)\n    lineto (0, 67.2917)\n    curveto (0, 64.3973) (0, 71.5959) (2.45022, 79.3449)\n    lineto (2.45022, 79.3449)\n    curveto (5.52965, 87.8056) (12.1944, 94.4704) (20.6551, 97.5498)\n    curveto (28.4041, 100) (35.6027, 100) (50, 100)\n    lineto (236.292, 100)\n    curveto (233.397, 100) (240.596, 100) (248.345, 97.5498)\n    lineto (248.345, 97.5498)\n    curveto (256.806, 94.4704) (263.47, 87.8056) (266.55, 79.3449)\n    curveto (269, 71.5959) (269, 64.3973) (269, 50)\n    lineto (269, 45.7083)\n    curveto (269, 48.6027) (269, 41.4041) (266.55, 33.6551)\n    lineto (266.55, 33.6551)\n    curveto (263.47, 25.1944) (256.806, 18.5296) (248.345, 15.4502)\n    curveto (240.596, 13) (233.397, 13) (219, 13)\n    lineto (152, 13)\n    closepath\n",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UICorePlatformViewHost<PlatformViewRepresentableAdaptor<PopoverGlassTraitCollectionReader>>",
+      "from": "NSPoint: {0, -7.9936057773011271e-15}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UICorePlatformViewHost<PlatformViewRepresentableAdaptor<PopoverGlassTraitCollectionReader>>",
+      "from": "NSSize: {0, 19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIView",
+      "from": "NSPoint: {0, 9.5}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIView",
+      "from": "NSSize: {0, 19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 331.90069292204754,
+      "damping": 29.149026979994403,
+      "initialVelocity": 0,
+      "settlingDuration": 0.5320968788901117,
+      "compose": {
+        "dampingRatio": 0.8,
+        "stiffness": 331.901
+      },
+      "swiftui": {
+        "response": 0.3449,
+        "dampingFraction": 0.8
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "_UIPopoverView",
+      "from": "NSSize: {0, -19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "transform",
+      "key": "transform",
+      "view": "_UIPopoverView",
+      "from": "{length = 128, bytes = 0x00000000 00005940 00000000 00000000 ... 00000000 0000f03f }",
+      "to": "{length = 128, bytes = 0x00000000 0000f03f 00000000 00000000 ... 00000000 0000f03f }",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "_UIPopoverView",
+      "from": "1",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIView",
+      "from": "NSPoint: {0, -9.5}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIView",
+      "from": "NSSize: {0, -19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "position",
+      "key": "position",
+      "view": "_UIPopoverShapeLayerChromeView",
+      "from": "NSPoint: {0, -9.5}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "_UIPopoverShapeLayerChromeView",
+      "from": "NSSize: {0, -19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "position",
+      "key": "position",
+      "view": "_UIPopoverGlassBackground",
+      "from": "NSPoint: {0, -9.5}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "_UIPopoverGlassBackground",
+      "from": "NSSize: {0, -19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UICoreHostingView<PopoverBackgroundView>",
+      "from": "NSPoint: {0, -9.5}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UICoreHostingView<PopoverBackgroundView>",
+      "from": "NSSize: {0, -19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIView",
+      "from": "NSPoint: {0, -9.5}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIView",
+      "from": "NSSize: {0, -19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "position",
+      "key": "position",
+      "view": "HostingView",
+      "from": "NSPoint: {0, -9.5}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "HostingView",
+      "from": "NSSize: {0, -19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "position",
+      "key": "position",
+      "view": "_UIRoundedRectShadowView",
+      "from": "NSPoint: {0, -9.5}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "_UIRoundedRectShadowView",
+      "from": "NSSize: {0, -19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "contentsTransform",
+      "key": "contentsTransform",
+      "view": "_UIRoundedRectShadowView",
+      "from": "CGAffineTransform: {{1, 0, 0, 1}, {0, 0}}",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "path",
+      "key": "path",
+      "view": "_UIPopoverShapeLayerView",
+      "from": "Path 0x106725860:\n  moveto (152, 13)\n    curveto (146.5, 13) (146.5, 13) (141, 7)\n    lineto (135.5, 1)\n    curveto (133.5, 0) (133.5, 0) (131.5, 1)\n    lineto (126, 7)\n    curveto (120.5, 13) (120.5, 13) (115, 13)\n    curveto (28.8382, 13) (23.0073, 13) (16.7306, 14.9847)\n    lineto (16.7306, 14.9847)\n    curveto (9.87748, 17.479) (4.47901, 22.8775) (1.98468, 29.7306)\n    curveto (0, 36.0073) (0, 41.8382) (0, 53.5)\n    lineto (0, 54.5063)\n    curveto (0, 52.1618) (0, 57.9927) (1.98468, 64.2694)\n    lineto (1.98468, 64.2694)\n    curveto (4.47901, 71.1225) (9.87748, 76.521) (16.7306, 79.0153)\n    curveto (23.0073, 81) (28.8382, 81) (40.5, 81)\n    lineto (242.506, 81)\n    curveto (240.162, 81) (245.993, 81) (252.269, 79.0153)\n    lineto (252.269, 79.0153)\n    curveto (259.123, 76.521) (264.521, 71.1225) (267.015, 64.2694)\n    curveto (269, 57.9927) (269, 52.1618) (269, 40.5)\n    lineto (269, 39.4937)\n    curveto (269, 41.8382) (269, 36.0073) (267.015, 29.7306)\n    lineto (267.015, 29.7306)\n    curveto (264.521, 22.8775) (259.123, 17.479) (252.269, 14.9847)\n    curveto (245.993, 13) (240.162, 13) (228.5, 13)\n    lineto (152, 13)\n    closepath\n",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "_UIInheritedView",
+      "from": "NSSize: {0, -19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "position",
+      "key": "position",
+      "view": "",
+      "from": "NSPoint: {-1, -1}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "",
+      "from": "NSSize: {2, -17}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "_UIInheritedView",
+      "from": "NSSize: {0, -19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIPlatformGlassInteractionView",
+      "from": "NSPoint: {0, 7.9936057773011271e-15}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIPlatformGlassInteractionView",
+      "from": "NSSize: {0, -19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "_UIInheritedView",
+      "from": "NSSize: {0, -19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UICorePlatformViewHost<PlatformViewRepresentableAdaptor<PopoverGlassTraitCollectionReader>>",
+      "from": "NSPoint: {0, 7.9936057773011271e-15}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UICorePlatformViewHost<PlatformViewRepresentableAdaptor<PopoverGlassTraitCollectionReader>>",
+      "from": "NSSize: {0, -19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIView",
+      "from": "NSPoint: {0, -9.5}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIView",
+      "from": "NSSize: {0, -19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "",
+      "from": "NSSize: {0, -19}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "backgroundColor",
+      "key": "backgroundColor",
+      "view": "_UIPopoverDimmingView",
+      "from": "<CGColor 0x106429c00> [<CGColorSpace 0x1038c4360> (kCGColorSpaceICCBased; kCGColorSpaceModelRGB; sRGB IEC61966-2.1; extended range)] headroom unknown ( 0.933333 0.933333 1 0 )",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 283.97349037964307,
+      "damping": 28.647572099519508,
+      "initialVelocity": 0,
+      "settlingDuration": 0.549329054206564,
+      "compose": {
+        "dampingRatio": 0.85,
+        "stiffness": 283.973
+      },
+      "swiftui": {
+        "response": 0.3729,
+        "dampingFraction": 0.85
+      }
+    }
+  ],
+  "tweens": [
+    {
+      "marker": "alert.present",
+      "keyPath": "uiFractionalProgress",
+      "key": "UIPacingAnimationForAnimatorsKey",
+      "view": "_UIAlertControllerPhoneTVMacView",
+      "from": "0",
+      "to": "100",
+      "durationMs": 404,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "alert.dismiss",
+      "keyPath": "uiFractionalProgress",
+      "key": "UIPacingAnimationForAnimatorsKey",
+      "view": "_UIAlertControllerPhoneTVMacView",
+      "from": "0",
+      "to": "100",
+      "durationMs": 404,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "popover.present",
+      "keyPath": "uiFractionalProgress",
+      "key": "UIPacingAnimationForAnimatorsKey",
+      "view": "_UIPopoverView",
+      "from": "0",
+      "to": "100",
+      "durationMs": 494,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "popover.dismiss",
+      "keyPath": "uiFractionalProgress",
+      "key": "UIPacingAnimationForAnimatorsKey",
+      "view": "_UIPopoverView",
+      "from": "0",
+      "to": "100",
+      "durationMs": 516,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    }
+  ]
+}

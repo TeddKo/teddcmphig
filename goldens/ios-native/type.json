@@ -1,0 +1,1772 @@
+{
+  "categories" : [
+    "xSmall",
+    "small",
+    "medium",
+    "large",
+    "xLarge",
+    "xxLarge",
+    "xxxLarge",
+    "AX1",
+    "AX2",
+    "AX3",
+    "AX4",
+    "AX5"
+  ],
+  "os" : "26.5",
+  "styles" : [
+    "largeTitle",
+    "title1",
+    "title2",
+    "title3",
+    "headline",
+    "body",
+    "callout",
+    "subheadline",
+    "footnote",
+    "caption1",
+    "caption2"
+  ],
+  "table" : {
+    "AX1" : {
+      "body" : {
+        "emphasized" : {
+          "lineHeight" : 33.414000000000001,
+          "tracking" : 0.38300000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.59999999999999998,
+        "lineHeight" : 33.414000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 28,
+        "tracking" : 0.38300000000000001,
+        "weight" : 0
+      },
+      "callout" : {
+        "emphasized" : {
+          "lineHeight" : 31.027000000000001,
+          "tracking" : 0.216,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.97299999999999998,
+        "lineHeight" : 31.027000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 26,
+        "tracking" : 0.216,
+        "weight" : 0
+      },
+      "caption1" : {
+        "emphasized" : {
+          "lineHeight" : 26.254000000000001,
+          "tracking" : -0.25800000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.746,
+        "lineHeight" : 26.254000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 22,
+        "tracking" : -0.25800000000000001,
+        "weight" : 0
+      },
+      "caption2" : {
+        "emphasized" : {
+          "lineHeight" : 23.867000000000001,
+          "tracking" : -0.44900000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.133,
+        "lineHeight" : 23.867000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 20,
+        "tracking" : -0.44900000000000001,
+        "weight" : 0
+      },
+      "footnote" : {
+        "emphasized" : {
+          "lineHeight" : 27.446999999999999,
+          "tracking" : -0.10100000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.5529999999999999,
+        "lineHeight" : 27.446999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 23,
+        "tracking" : -0.10100000000000001,
+        "weight" : 0
+      },
+      "headline" : {
+        "emphasized" : {
+          "lineHeight" : 33.414000000000001,
+          "tracking" : 0.38300000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.58599999999999997,
+        "lineHeight" : 33.414000000000001,
+        "name" : ".SFUI-Semibold",
+        "size" : 28,
+        "tracking" : 0.38300000000000001,
+        "weight" : 0.30000001192092896
+      },
+      "largeTitle" : {
+        "emphasized" : {
+          "lineHeight" : 52.508000000000003,
+          "tracking" : 0.36499999999999999,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : -0.50800000000000001,
+        "lineHeight" : 52.508000000000003,
+        "name" : ".SFUI-Regular",
+        "size" : 44,
+        "tracking" : 0.36499999999999999,
+        "weight" : 0
+      },
+      "subheadline" : {
+        "emphasized" : {
+          "lineHeight" : 29.834,
+          "tracking" : 0.14000000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.1659999999999999,
+        "lineHeight" : 29.834,
+        "name" : ".SFUI-Regular",
+        "size" : 25,
+        "tracking" : 0.14000000000000001,
+        "weight" : 0
+      },
+      "title1" : {
+        "emphasized" : {
+          "lineHeight" : 45.347999999999999,
+          "tracking" : 0.371,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 0.65200000000000002,
+        "lineHeight" : 45.347999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 38,
+        "tracking" : 0.371,
+        "weight" : 0
+      },
+      "title2" : {
+        "emphasized" : {
+          "lineHeight" : 40.573999999999998,
+          "tracking" : 0.39000000000000001,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 0.42599999999999999,
+        "lineHeight" : 40.573999999999998,
+        "name" : ".SFUI-Regular",
+        "size" : 34,
+        "tracking" : 0.39000000000000001,
+        "weight" : 0
+      },
+      "title3" : {
+        "emphasized" : {
+          "lineHeight" : 36.994,
+          "tracking" : 0.40100000000000002,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 1.006,
+        "lineHeight" : 36.994,
+        "name" : ".SFUI-Regular",
+        "size" : 31,
+        "tracking" : 0.40100000000000002,
+        "weight" : 0
+      }
+    },
+    "AX2" : {
+      "body" : {
+        "emphasized" : {
+          "lineHeight" : 39.381,
+          "tracking" : 0.39900000000000002,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.63500000000000001,
+        "lineHeight" : 39.381,
+        "name" : ".SFUI-Regular",
+        "size" : 33,
+        "tracking" : 0.39900000000000002,
+        "weight" : 0
+      },
+      "callout" : {
+        "emphasized" : {
+          "lineHeight" : 38.188000000000002,
+          "tracking" : 0.40600000000000003,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.81299999999999994,
+        "lineHeight" : 38.188000000000002,
+        "name" : ".SFUI-Regular",
+        "size" : 32,
+        "tracking" : 0.40600000000000003,
+        "weight" : 0
+      },
+      "caption1" : {
+        "emphasized" : {
+          "lineHeight" : 31.027000000000001,
+          "tracking" : 0.216,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.97299999999999998,
+        "lineHeight" : 31.027000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 26,
+        "tracking" : 0.216,
+        "weight" : 0
+      },
+      "caption2" : {
+        "emphasized" : {
+          "lineHeight" : 28.640999999999998,
+          "tracking" : 0.070000000000000007,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.35899999999999999,
+        "lineHeight" : 28.640999999999998,
+        "name" : ".SFUI-Regular",
+        "size" : 24,
+        "tracking" : 0.070000000000000007,
+        "weight" : 0
+      },
+      "footnote" : {
+        "emphasized" : {
+          "lineHeight" : 32.220999999999997,
+          "tracking" : 0.29699999999999999,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.77900000000000003,
+        "lineHeight" : 32.220999999999997,
+        "name" : ".SFUI-Regular",
+        "size" : 27,
+        "tracking" : 0.29699999999999999,
+        "weight" : 0
+      },
+      "headline" : {
+        "emphasized" : {
+          "lineHeight" : 39.381,
+          "tracking" : 0.39900000000000002,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.61899999999999999,
+        "lineHeight" : 39.381,
+        "name" : ".SFUI-Semibold",
+        "size" : 33,
+        "tracking" : 0.39900000000000002,
+        "weight" : 0.30000001192092896
+      },
+      "largeTitle" : {
+        "emphasized" : {
+          "lineHeight" : 57.280999999999999,
+          "tracking" : 0.35199999999999998,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : -0.28100000000000003,
+        "lineHeight" : 57.280999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 48,
+        "tracking" : 0.35199999999999998,
+        "weight" : 0
+      },
+      "subheadline" : {
+        "emphasized" : {
+          "lineHeight" : 35.801000000000002,
+          "tracking" : 0.39600000000000002,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.19900000000000001,
+        "lineHeight" : 35.801000000000002,
+        "name" : ".SFUI-Regular",
+        "size" : 30,
+        "tracking" : 0.39600000000000002,
+        "weight" : 0
+      },
+      "title1" : {
+        "emphasized" : {
+          "lineHeight" : 51.314,
+          "tracking" : 0.36699999999999999,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : -0.314,
+        "lineHeight" : 51.314,
+        "name" : ".SFUI-Regular",
+        "size" : 43,
+        "tracking" : 0.36699999999999999,
+        "weight" : 0
+      },
+      "title2" : {
+        "emphasized" : {
+          "lineHeight" : 46.540999999999997,
+          "tracking" : 0.371,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 0.45900000000000002,
+        "lineHeight" : 46.540999999999997,
+        "name" : ".SFUI-Regular",
+        "size" : 39,
+        "tracking" : 0.371,
+        "weight" : 0
+      },
+      "title3" : {
+        "emphasized" : {
+          "lineHeight" : 44.154000000000003,
+          "tracking" : 0.37,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : -0.154,
+        "lineHeight" : 44.154000000000003,
+        "name" : ".SFUI-Regular",
+        "size" : 37,
+        "tracking" : 0.37,
+        "weight" : 0
+      }
+    },
+    "AX3" : {
+      "body" : {
+        "emphasized" : {
+          "lineHeight" : 47.734000000000002,
+          "tracking" : 0.371,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.28499999999999998,
+        "lineHeight" : 47.734000000000002,
+        "name" : ".SFUI-Regular",
+        "size" : 40,
+        "tracking" : 0.371,
+        "weight" : 0
+      },
+      "callout" : {
+        "emphasized" : {
+          "lineHeight" : 45.347999999999999,
+          "tracking" : 0.371,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.65200000000000002,
+        "lineHeight" : 45.347999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 38,
+        "tracking" : 0.371,
+        "weight" : 0
+      },
+      "caption1" : {
+        "emphasized" : {
+          "lineHeight" : 38.188000000000002,
+          "tracking" : 0.40600000000000003,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.81299999999999994,
+        "lineHeight" : 38.188000000000002,
+        "name" : ".SFUI-Regular",
+        "size" : 32,
+        "tracking" : 0.40600000000000003,
+        "weight" : 0
+      },
+      "caption2" : {
+        "emphasized" : {
+          "lineHeight" : 34.606999999999999,
+          "tracking" : 0.38900000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.39300000000000002,
+        "lineHeight" : 34.606999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 29,
+        "tracking" : 0.38900000000000001,
+        "weight" : 0
+      },
+      "footnote" : {
+        "emphasized" : {
+          "lineHeight" : 39.381,
+          "tracking" : 0.39900000000000002,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.61899999999999999,
+        "lineHeight" : 39.381,
+        "name" : ".SFUI-Regular",
+        "size" : 33,
+        "tracking" : 0.39900000000000002,
+        "weight" : 0
+      },
+      "headline" : {
+        "emphasized" : {
+          "lineHeight" : 47.734000000000002,
+          "tracking" : 0.371,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.26600000000000001,
+        "lineHeight" : 47.734000000000002,
+        "name" : ".SFUI-Semibold",
+        "size" : 40,
+        "tracking" : 0.371,
+        "weight" : 0.30000001192092896
+      },
+      "largeTitle" : {
+        "emphasized" : {
+          "lineHeight" : 62.055,
+          "tracking" : 0.33000000000000002,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : -1.0549999999999999,
+        "lineHeight" : 62.055,
+        "name" : ".SFUI-Regular",
+        "size" : 52,
+        "tracking" : 0.33000000000000002,
+        "weight" : 0
+      },
+      "subheadline" : {
+        "emphasized" : {
+          "lineHeight" : 42.960999999999999,
+          "tracking" : 0.36899999999999999,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.039,
+        "lineHeight" : 42.960999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 36,
+        "tracking" : 0.36899999999999999,
+        "weight" : 0
+      },
+      "title1" : {
+        "emphasized" : {
+          "lineHeight" : 57.280999999999999,
+          "tracking" : 0.35199999999999998,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : -0.28100000000000003,
+        "lineHeight" : 57.280999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 48,
+        "tracking" : 0.35199999999999998,
+        "weight" : 0
+      },
+      "title2" : {
+        "emphasized" : {
+          "lineHeight" : 52.508000000000003,
+          "tracking" : 0.36499999999999999,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : -0.50800000000000001,
+        "lineHeight" : 52.508000000000003,
+        "name" : ".SFUI-Regular",
+        "size" : 44,
+        "tracking" : 0.36499999999999999,
+        "weight" : 0
+      },
+      "title3" : {
+        "emphasized" : {
+          "lineHeight" : 51.314,
+          "tracking" : 0.36699999999999999,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : -0.314,
+        "lineHeight" : 51.314,
+        "name" : ".SFUI-Regular",
+        "size" : 43,
+        "tracking" : 0.36699999999999999,
+        "weight" : 0
+      }
+    },
+    "AX4" : {
+      "body" : {
+        "emphasized" : {
+          "lineHeight" : 56.088000000000001,
+          "tracking" : 0.35599999999999998,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : -0.065000000000000002,
+        "lineHeight" : 56.088000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 47,
+        "tracking" : 0.35599999999999998,
+        "weight" : 0
+      },
+      "callout" : {
+        "emphasized" : {
+          "lineHeight" : 52.508000000000003,
+          "tracking" : 0.36499999999999999,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : -0.50800000000000001,
+        "lineHeight" : 52.508000000000003,
+        "name" : ".SFUI-Regular",
+        "size" : 44,
+        "tracking" : 0.36499999999999999,
+        "weight" : 0
+      },
+      "caption1" : {
+        "emphasized" : {
+          "lineHeight" : 44.154000000000003,
+          "tracking" : 0.37,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : -0.154,
+        "lineHeight" : 44.154000000000003,
+        "name" : ".SFUI-Regular",
+        "size" : 37,
+        "tracking" : 0.37,
+        "weight" : 0
+      },
+      "caption2" : {
+        "emphasized" : {
+          "lineHeight" : 40.573999999999998,
+          "tracking" : 0.39000000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.42599999999999999,
+        "lineHeight" : 40.573999999999998,
+        "name" : ".SFUI-Regular",
+        "size" : 34,
+        "tracking" : 0.39000000000000001,
+        "weight" : 0
+      },
+      "footnote" : {
+        "emphasized" : {
+          "lineHeight" : 45.347999999999999,
+          "tracking" : 0.371,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.65200000000000002,
+        "lineHeight" : 45.347999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 38,
+        "tracking" : 0.371,
+        "weight" : 0
+      },
+      "headline" : {
+        "emphasized" : {
+          "lineHeight" : 56.088000000000001,
+          "tracking" : 0.35599999999999998,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : -5.0880000000000001,
+        "lineHeight" : 56.088000000000001,
+        "name" : ".SFUI-Semibold",
+        "size" : 47,
+        "tracking" : 0.35599999999999998,
+        "weight" : 0.30000001192092896
+      },
+      "largeTitle" : {
+        "emphasized" : {
+          "lineHeight" : 66.828000000000003,
+          "tracking" : 0.30099999999999999,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : -0.82799999999999996,
+        "lineHeight" : 66.828000000000003,
+        "name" : ".SFUI-Regular",
+        "size" : 56,
+        "tracking" : 0.30099999999999999,
+        "weight" : 0
+      },
+      "subheadline" : {
+        "emphasized" : {
+          "lineHeight" : 50.121000000000002,
+          "tracking" : 0.36899999999999999,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : -0.121,
+        "lineHeight" : 50.121000000000002,
+        "name" : ".SFUI-Regular",
+        "size" : 42,
+        "tracking" : 0.36899999999999999,
+        "weight" : 0
+      },
+      "title1" : {
+        "emphasized" : {
+          "lineHeight" : 63.247999999999998,
+          "tracking" : 0.32300000000000001,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : -2.2480000000000002,
+        "lineHeight" : 63.247999999999998,
+        "name" : ".SFUI-Regular",
+        "size" : 53,
+        "tracking" : 0.32300000000000001,
+        "weight" : 0
+      },
+      "title2" : {
+        "emphasized" : {
+          "lineHeight" : 59.667999999999999,
+          "tracking" : 0.34200000000000003,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : -0.66800000000000004,
+        "lineHeight" : 59.667999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 50,
+        "tracking" : 0.34200000000000003,
+        "weight" : 0
+      },
+      "title3" : {
+        "emphasized" : {
+          "lineHeight" : 58.475000000000001,
+          "tracking" : 0.34699999999999998,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : -0.47499999999999998,
+        "lineHeight" : 58.475000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 49,
+        "tracking" : 0.34699999999999998,
+        "weight" : 0
+      }
+    },
+    "AX5" : {
+      "body" : {
+        "emphasized" : {
+          "lineHeight" : 63.247999999999998,
+          "tracking" : 0.32300000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : -1.222,
+        "lineHeight" : 63.247999999999998,
+        "name" : ".SFUI-Regular",
+        "size" : 53,
+        "tracking" : 0.32300000000000001,
+        "weight" : 0
+      },
+      "callout" : {
+        "emphasized" : {
+          "lineHeight" : 60.860999999999997,
+          "tracking" : 0.33600000000000002,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : -0.86099999999999999,
+        "lineHeight" : 60.860999999999997,
+        "name" : ".SFUI-Regular",
+        "size" : 51,
+        "tracking" : 0.33600000000000002,
+        "weight" : 0
+      },
+      "caption1" : {
+        "emphasized" : {
+          "lineHeight" : 51.314,
+          "tracking" : 0.36699999999999999,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : -0.314,
+        "lineHeight" : 51.314,
+        "name" : ".SFUI-Regular",
+        "size" : 43,
+        "tracking" : 0.36699999999999999,
+        "weight" : 0
+      },
+      "caption2" : {
+        "emphasized" : {
+          "lineHeight" : 47.734000000000002,
+          "tracking" : 0.371,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.26600000000000001,
+        "lineHeight" : 47.734000000000002,
+        "name" : ".SFUI-Regular",
+        "size" : 40,
+        "tracking" : 0.371,
+        "weight" : 0
+      },
+      "footnote" : {
+        "emphasized" : {
+          "lineHeight" : 52.508000000000003,
+          "tracking" : 0.36499999999999999,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : -0.50800000000000001,
+        "lineHeight" : 52.508000000000003,
+        "name" : ".SFUI-Regular",
+        "size" : 44,
+        "tracking" : 0.36499999999999999,
+        "weight" : 0
+      },
+      "headline" : {
+        "emphasized" : {
+          "lineHeight" : 63.247999999999998,
+          "tracking" : 0.32300000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : -1.248,
+        "lineHeight" : 63.247999999999998,
+        "name" : ".SFUI-Semibold",
+        "size" : 53,
+        "tracking" : 0.32300000000000001,
+        "weight" : 0.30000001192092896
+      },
+      "largeTitle" : {
+        "emphasized" : {
+          "lineHeight" : 71.602000000000004,
+          "tracking" : 0.26400000000000001,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : -1.6020000000000001,
+        "lineHeight" : 71.602000000000004,
+        "name" : ".SFUI-Regular",
+        "size" : 60,
+        "tracking" : 0.26400000000000001,
+        "weight" : 0
+      },
+      "subheadline" : {
+        "emphasized" : {
+          "lineHeight" : 58.475000000000001,
+          "tracking" : 0.34699999999999998,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : -0.47499999999999998,
+        "lineHeight" : 58.475000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 49,
+        "tracking" : 0.34699999999999998,
+        "weight" : 0
+      },
+      "title1" : {
+        "emphasized" : {
+          "lineHeight" : 69.215000000000003,
+          "tracking" : 0.28299999999999997,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : -1.2150000000000001,
+        "lineHeight" : 69.215000000000003,
+        "name" : ".SFUI-Regular",
+        "size" : 58,
+        "tracking" : 0.28299999999999997,
+        "weight" : 0
+      },
+      "title2" : {
+        "emphasized" : {
+          "lineHeight" : 66.828000000000003,
+          "tracking" : 0.30099999999999999,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : -0.82799999999999996,
+        "lineHeight" : 66.828000000000003,
+        "name" : ".SFUI-Regular",
+        "size" : 56,
+        "tracking" : 0.30099999999999999,
+        "weight" : 0
+      },
+      "title3" : {
+        "emphasized" : {
+          "lineHeight" : 65.635000000000005,
+          "tracking" : 0.309,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : -0.63500000000000001,
+        "lineHeight" : 65.635000000000005,
+        "name" : ".SFUI-Regular",
+        "size" : 55,
+        "tracking" : 0.309,
+        "weight" : 0
+      }
+    },
+    "large" : {
+      "body" : {
+        "emphasized" : {
+          "lineHeight" : 20.286999999999999,
+          "tracking" : -0.432,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.7210000000000001,
+        "lineHeight" : 20.286999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 17,
+        "tracking" : -0.432,
+        "weight" : 0
+      },
+      "callout" : {
+        "emphasized" : {
+          "lineHeight" : 19.094000000000001,
+          "tracking" : -0.313,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.9059999999999999,
+        "lineHeight" : 19.094000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 16,
+        "tracking" : -0.313,
+        "weight" : 0
+      },
+      "caption1" : {
+        "emphasized" : {
+          "lineHeight" : 14.32,
+          "tracking" : 0,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.6799999999999999,
+        "lineHeight" : 14.32,
+        "name" : ".SFUI-Regular",
+        "size" : 12,
+        "tracking" : 0,
+        "weight" : 0
+      },
+      "caption2" : {
+        "emphasized" : {
+          "lineHeight" : 13.127000000000001,
+          "tracking" : 0.064000000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : -0.127,
+        "lineHeight" : 13.127000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 11,
+        "tracking" : 0.064000000000000001,
+        "weight" : 0
+      },
+      "footnote" : {
+        "emphasized" : {
+          "lineHeight" : 15.513999999999999,
+          "tracking" : -0.075999999999999998,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 2.4860000000000002,
+        "lineHeight" : 15.513999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 13,
+        "tracking" : -0.075999999999999998,
+        "weight" : 0
+      },
+      "headline" : {
+        "emphasized" : {
+          "lineHeight" : 20.286999999999999,
+          "tracking" : -0.432,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.7130000000000001,
+        "lineHeight" : 20.286999999999999,
+        "name" : ".SFUI-Semibold",
+        "size" : 17,
+        "tracking" : -0.432,
+        "weight" : 0.30000001192092896
+      },
+      "largeTitle" : {
+        "emphasized" : {
+          "lineHeight" : 40.573999999999998,
+          "tracking" : 0.39000000000000001,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 0.42599999999999999,
+        "lineHeight" : 40.573999999999998,
+        "name" : ".SFUI-Regular",
+        "size" : 34,
+        "tracking" : 0.39000000000000001,
+        "weight" : 0
+      },
+      "subheadline" : {
+        "emphasized" : {
+          "lineHeight" : 17.899999999999999,
+          "tracking" : -0.23400000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 2.1000000000000001,
+        "lineHeight" : 17.899999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 15,
+        "tracking" : -0.23400000000000001,
+        "weight" : 0
+      },
+      "title1" : {
+        "emphasized" : {
+          "lineHeight" : 33.414000000000001,
+          "tracking" : 0.38300000000000001,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 0.58599999999999997,
+        "lineHeight" : 33.414000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 28,
+        "tracking" : 0.38300000000000001,
+        "weight" : 0
+      },
+      "title2" : {
+        "emphasized" : {
+          "lineHeight" : 26.254000000000001,
+          "tracking" : -0.25800000000000001,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 1.746,
+        "lineHeight" : 26.254000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 22,
+        "tracking" : -0.25800000000000001,
+        "weight" : 0
+      },
+      "title3" : {
+        "emphasized" : {
+          "lineHeight" : 23.867000000000001,
+          "tracking" : -0.44900000000000001,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 1.133,
+        "lineHeight" : 23.867000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 20,
+        "tracking" : -0.44900000000000001,
+        "weight" : 0
+      }
+    },
+    "medium" : {
+      "body" : {
+        "emphasized" : {
+          "lineHeight" : 19.094000000000001,
+          "tracking" : -0.313,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.9139999999999999,
+        "lineHeight" : 19.094000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 16,
+        "tracking" : -0.313,
+        "weight" : 0
+      },
+      "callout" : {
+        "emphasized" : {
+          "lineHeight" : 17.899999999999999,
+          "tracking" : -0.23400000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 2.1000000000000001,
+        "lineHeight" : 17.899999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 15,
+        "tracking" : -0.23400000000000001,
+        "weight" : 0
+      },
+      "caption1" : {
+        "emphasized" : {
+          "lineHeight" : 13.127000000000001,
+          "tracking" : 0.064000000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : -0.127,
+        "lineHeight" : 13.127000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 11,
+        "tracking" : 0.064000000000000001,
+        "weight" : 0
+      },
+      "caption2" : {
+        "emphasized" : {
+          "lineHeight" : 13.127000000000001,
+          "tracking" : 0.064000000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : -0.127,
+        "lineHeight" : 13.127000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 11,
+        "tracking" : 0.064000000000000001,
+        "weight" : 0
+      },
+      "footnote" : {
+        "emphasized" : {
+          "lineHeight" : 14.32,
+          "tracking" : 0,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.6799999999999999,
+        "lineHeight" : 14.32,
+        "name" : ".SFUI-Regular",
+        "size" : 12,
+        "tracking" : 0,
+        "weight" : 0
+      },
+      "headline" : {
+        "emphasized" : {
+          "lineHeight" : 19.094000000000001,
+          "tracking" : -0.313,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.9059999999999999,
+        "lineHeight" : 19.094000000000001,
+        "name" : ".SFUI-Semibold",
+        "size" : 16,
+        "tracking" : -0.313,
+        "weight" : 0.30000001192092896
+      },
+      "largeTitle" : {
+        "emphasized" : {
+          "lineHeight" : 39.381,
+          "tracking" : 0.39900000000000002,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 0.61899999999999999,
+        "lineHeight" : 39.381,
+        "name" : ".SFUI-Regular",
+        "size" : 33,
+        "tracking" : 0.39900000000000002,
+        "weight" : 0
+      },
+      "subheadline" : {
+        "emphasized" : {
+          "lineHeight" : 16.707000000000001,
+          "tracking" : -0.14999999999999999,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 2.2930000000000001,
+        "lineHeight" : 16.707000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 14,
+        "tracking" : -0.14999999999999999,
+        "weight" : 0
+      },
+      "title1" : {
+        "emphasized" : {
+          "lineHeight" : 32.220999999999997,
+          "tracking" : 0.29699999999999999,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 0.77900000000000003,
+        "lineHeight" : 32.220999999999997,
+        "name" : ".SFUI-Regular",
+        "size" : 27,
+        "tracking" : 0.29699999999999999,
+        "weight" : 0
+      },
+      "title2" : {
+        "emphasized" : {
+          "lineHeight" : 25.061,
+          "tracking" : -0.35899999999999999,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 0.93899999999999995,
+        "lineHeight" : 25.061,
+        "name" : ".SFUI-Regular",
+        "size" : 21,
+        "tracking" : -0.35899999999999999,
+        "weight" : 0
+      },
+      "title3" : {
+        "emphasized" : {
+          "lineHeight" : 22.673999999999999,
+          "tracking" : -0.44500000000000001,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 1.3260000000000001,
+        "lineHeight" : 22.673999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 19,
+        "tracking" : -0.44500000000000001,
+        "weight" : 0
+      }
+    },
+    "small" : {
+      "body" : {
+        "emphasized" : {
+          "lineHeight" : 17.899999999999999,
+          "tracking" : -0.23400000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 2.1070000000000002,
+        "lineHeight" : 17.899999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 15,
+        "tracking" : -0.23400000000000001,
+        "weight" : 0
+      },
+      "callout" : {
+        "emphasized" : {
+          "lineHeight" : 16.707000000000001,
+          "tracking" : -0.14999999999999999,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 2.2930000000000001,
+        "lineHeight" : 16.707000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 14,
+        "tracking" : -0.14999999999999999,
+        "weight" : 0
+      },
+      "caption1" : {
+        "emphasized" : {
+          "lineHeight" : 13.127000000000001,
+          "tracking" : 0.064000000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : -0.127,
+        "lineHeight" : 13.127000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 11,
+        "tracking" : 0.064000000000000001,
+        "weight" : 0
+      },
+      "caption2" : {
+        "emphasized" : {
+          "lineHeight" : 13.127000000000001,
+          "tracking" : 0.064000000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : -0.127,
+        "lineHeight" : 13.127000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 11,
+        "tracking" : 0.064000000000000001,
+        "weight" : 0
+      },
+      "footnote" : {
+        "emphasized" : {
+          "lineHeight" : 14.32,
+          "tracking" : 0,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.6799999999999999,
+        "lineHeight" : 14.32,
+        "name" : ".SFUI-Regular",
+        "size" : 12,
+        "tracking" : 0,
+        "weight" : 0
+      },
+      "headline" : {
+        "emphasized" : {
+          "lineHeight" : 17.899999999999999,
+          "tracking" : -0.23400000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 2.1000000000000001,
+        "lineHeight" : 17.899999999999999,
+        "name" : ".SFUI-Semibold",
+        "size" : 15,
+        "tracking" : -0.23400000000000001,
+        "weight" : 0.30000001192092896
+      },
+      "largeTitle" : {
+        "emphasized" : {
+          "lineHeight" : 38.188000000000002,
+          "tracking" : 0.40600000000000003,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 0.81299999999999994,
+        "lineHeight" : 38.188000000000002,
+        "name" : ".SFUI-Regular",
+        "size" : 32,
+        "tracking" : 0.40600000000000003,
+        "weight" : 0
+      },
+      "subheadline" : {
+        "emphasized" : {
+          "lineHeight" : 15.513999999999999,
+          "tracking" : -0.075999999999999998,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 2.4860000000000002,
+        "lineHeight" : 15.513999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 13,
+        "tracking" : -0.075999999999999998,
+        "weight" : 0
+      },
+      "title1" : {
+        "emphasized" : {
+          "lineHeight" : 31.027000000000001,
+          "tracking" : 0.216,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 0.97299999999999998,
+        "lineHeight" : 31.027000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 26,
+        "tracking" : 0.216,
+        "weight" : 0
+      },
+      "title2" : {
+        "emphasized" : {
+          "lineHeight" : 23.867000000000001,
+          "tracking" : -0.44900000000000001,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 1.133,
+        "lineHeight" : 23.867000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 20,
+        "tracking" : -0.44900000000000001,
+        "weight" : 0
+      },
+      "title3" : {
+        "emphasized" : {
+          "lineHeight" : 21.48,
+          "tracking" : -0.439,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 1.52,
+        "lineHeight" : 21.48,
+        "name" : ".SFUI-Regular",
+        "size" : 18,
+        "tracking" : -0.439,
+        "weight" : 0
+      }
+    },
+    "xLarge" : {
+      "body" : {
+        "emphasized" : {
+          "lineHeight" : 22.673999999999999,
+          "tracking" : -0.44500000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.335,
+        "lineHeight" : 22.673999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 19,
+        "tracking" : -0.44500000000000001,
+        "weight" : 0
+      },
+      "callout" : {
+        "emphasized" : {
+          "lineHeight" : 21.48,
+          "tracking" : -0.439,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.52,
+        "lineHeight" : 21.48,
+        "name" : ".SFUI-Regular",
+        "size" : 18,
+        "tracking" : -0.439,
+        "weight" : 0
+      },
+      "caption1" : {
+        "emphasized" : {
+          "lineHeight" : 16.707000000000001,
+          "tracking" : -0.14999999999999999,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 2.2930000000000001,
+        "lineHeight" : 16.707000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 14,
+        "tracking" : -0.14999999999999999,
+        "weight" : 0
+      },
+      "caption2" : {
+        "emphasized" : {
+          "lineHeight" : 15.513999999999999,
+          "tracking" : -0.075999999999999998,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 2.4860000000000002,
+        "lineHeight" : 15.513999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 13,
+        "tracking" : -0.075999999999999998,
+        "weight" : 0
+      },
+      "footnote" : {
+        "emphasized" : {
+          "lineHeight" : 17.899999999999999,
+          "tracking" : -0.23400000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 2.1000000000000001,
+        "lineHeight" : 17.899999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 15,
+        "tracking" : -0.23400000000000001,
+        "weight" : 0
+      },
+      "headline" : {
+        "emphasized" : {
+          "lineHeight" : 22.673999999999999,
+          "tracking" : -0.44500000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.3260000000000001,
+        "lineHeight" : 22.673999999999999,
+        "name" : ".SFUI-Semibold",
+        "size" : 19,
+        "tracking" : -0.44500000000000001,
+        "weight" : 0.30000001192092896
+      },
+      "largeTitle" : {
+        "emphasized" : {
+          "lineHeight" : 42.960999999999999,
+          "tracking" : 0.36899999999999999,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 0.039,
+        "lineHeight" : 42.960999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 36,
+        "tracking" : 0.36899999999999999,
+        "weight" : 0
+      },
+      "subheadline" : {
+        "emphasized" : {
+          "lineHeight" : 20.286999999999999,
+          "tracking" : -0.432,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.7130000000000001,
+        "lineHeight" : 20.286999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 17,
+        "tracking" : -0.432,
+        "weight" : 0
+      },
+      "title1" : {
+        "emphasized" : {
+          "lineHeight" : 35.801000000000002,
+          "tracking" : 0.39600000000000002,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 0.19900000000000001,
+        "lineHeight" : 35.801000000000002,
+        "name" : ".SFUI-Regular",
+        "size" : 30,
+        "tracking" : 0.39600000000000002,
+        "weight" : 0
+      },
+      "title2" : {
+        "emphasized" : {
+          "lineHeight" : 28.640999999999998,
+          "tracking" : 0.070000000000000007,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 1.359,
+        "lineHeight" : 28.640999999999998,
+        "name" : ".SFUI-Regular",
+        "size" : 24,
+        "tracking" : 0.070000000000000007,
+        "weight" : 0
+      },
+      "title3" : {
+        "emphasized" : {
+          "lineHeight" : 26.254000000000001,
+          "tracking" : -0.25800000000000001,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 1.746,
+        "lineHeight" : 26.254000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 22,
+        "tracking" : -0.25800000000000001,
+        "weight" : 0
+      }
+    },
+    "xSmall" : {
+      "body" : {
+        "emphasized" : {
+          "lineHeight" : 16.707000000000001,
+          "tracking" : -0.14999999999999999,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 2.2999999999999998,
+        "lineHeight" : 16.707000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 14,
+        "tracking" : -0.14999999999999999,
+        "weight" : 0
+      },
+      "callout" : {
+        "emphasized" : {
+          "lineHeight" : 15.513999999999999,
+          "tracking" : -0.075999999999999998,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 2.4860000000000002,
+        "lineHeight" : 15.513999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 13,
+        "tracking" : -0.075999999999999998,
+        "weight" : 0
+      },
+      "caption1" : {
+        "emphasized" : {
+          "lineHeight" : 13.127000000000001,
+          "tracking" : 0.064000000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : -0.127,
+        "lineHeight" : 13.127000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 11,
+        "tracking" : 0.064000000000000001,
+        "weight" : 0
+      },
+      "caption2" : {
+        "emphasized" : {
+          "lineHeight" : 13.127000000000001,
+          "tracking" : 0.064000000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : -0.127,
+        "lineHeight" : 13.127000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 11,
+        "tracking" : 0.064000000000000001,
+        "weight" : 0
+      },
+      "footnote" : {
+        "emphasized" : {
+          "lineHeight" : 14.32,
+          "tracking" : 0,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.6799999999999999,
+        "lineHeight" : 14.32,
+        "name" : ".SFUI-Regular",
+        "size" : 12,
+        "tracking" : 0,
+        "weight" : 0
+      },
+      "headline" : {
+        "emphasized" : {
+          "lineHeight" : 16.707000000000001,
+          "tracking" : -0.14999999999999999,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 2.2930000000000001,
+        "lineHeight" : 16.707000000000001,
+        "name" : ".SFUI-Semibold",
+        "size" : 14,
+        "tracking" : -0.14999999999999999,
+        "weight" : 0.30000001192092896
+      },
+      "largeTitle" : {
+        "emphasized" : {
+          "lineHeight" : 36.994,
+          "tracking" : 0.40100000000000002,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 1.006,
+        "lineHeight" : 36.994,
+        "name" : ".SFUI-Regular",
+        "size" : 31,
+        "tracking" : 0.40100000000000002,
+        "weight" : 0
+      },
+      "subheadline" : {
+        "emphasized" : {
+          "lineHeight" : 14.32,
+          "tracking" : 0,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.6799999999999999,
+        "lineHeight" : 14.32,
+        "name" : ".SFUI-Regular",
+        "size" : 12,
+        "tracking" : 0,
+        "weight" : 0
+      },
+      "title1" : {
+        "emphasized" : {
+          "lineHeight" : 29.834,
+          "tracking" : 0.14000000000000001,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 1.1659999999999999,
+        "lineHeight" : 29.834,
+        "name" : ".SFUI-Regular",
+        "size" : 25,
+        "tracking" : 0.14000000000000001,
+        "weight" : 0
+      },
+      "title2" : {
+        "emphasized" : {
+          "lineHeight" : 22.673999999999999,
+          "tracking" : -0.44500000000000001,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 1.3260000000000001,
+        "lineHeight" : 22.673999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 19,
+        "tracking" : -0.44500000000000001,
+        "weight" : 0
+      },
+      "title3" : {
+        "emphasized" : {
+          "lineHeight" : 20.286999999999999,
+          "tracking" : -0.432,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 1.7130000000000001,
+        "lineHeight" : 20.286999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 17,
+        "tracking" : -0.432,
+        "weight" : 0
+      }
+    },
+    "xxLarge" : {
+      "body" : {
+        "emphasized" : {
+          "lineHeight" : 25.061,
+          "tracking" : -0.35899999999999999,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.94999999999999996,
+        "lineHeight" : 25.061,
+        "name" : ".SFUI-Regular",
+        "size" : 21,
+        "tracking" : -0.35899999999999999,
+        "weight" : 0
+      },
+      "callout" : {
+        "emphasized" : {
+          "lineHeight" : 23.867000000000001,
+          "tracking" : -0.44900000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.133,
+        "lineHeight" : 23.867000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 20,
+        "tracking" : -0.44900000000000001,
+        "weight" : 0
+      },
+      "caption1" : {
+        "emphasized" : {
+          "lineHeight" : 19.094000000000001,
+          "tracking" : -0.313,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.9059999999999999,
+        "lineHeight" : 19.094000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 16,
+        "tracking" : -0.313,
+        "weight" : 0
+      },
+      "caption2" : {
+        "emphasized" : {
+          "lineHeight" : 17.899999999999999,
+          "tracking" : -0.23400000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 2.1000000000000001,
+        "lineHeight" : 17.899999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 15,
+        "tracking" : -0.23400000000000001,
+        "weight" : 0
+      },
+      "footnote" : {
+        "emphasized" : {
+          "lineHeight" : 20.286999999999999,
+          "tracking" : -0.432,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.7130000000000001,
+        "lineHeight" : 20.286999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 17,
+        "tracking" : -0.432,
+        "weight" : 0
+      },
+      "headline" : {
+        "emphasized" : {
+          "lineHeight" : 25.061,
+          "tracking" : -0.35899999999999999,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.93899999999999995,
+        "lineHeight" : 25.061,
+        "name" : ".SFUI-Semibold",
+        "size" : 21,
+        "tracking" : -0.35899999999999999,
+        "weight" : 0.30000001192092896
+      },
+      "largeTitle" : {
+        "emphasized" : {
+          "lineHeight" : 45.347999999999999,
+          "tracking" : 0.371,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 0.65200000000000002,
+        "lineHeight" : 45.347999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 38,
+        "tracking" : 0.371,
+        "weight" : 0
+      },
+      "subheadline" : {
+        "emphasized" : {
+          "lineHeight" : 22.673999999999999,
+          "tracking" : -0.44500000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.3260000000000001,
+        "lineHeight" : 22.673999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 19,
+        "tracking" : -0.44500000000000001,
+        "weight" : 0
+      },
+      "title1" : {
+        "emphasized" : {
+          "lineHeight" : 38.188000000000002,
+          "tracking" : 0.40600000000000003,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : -0.188,
+        "lineHeight" : 38.188000000000002,
+        "name" : ".SFUI-Regular",
+        "size" : 32,
+        "tracking" : 0.40600000000000003,
+        "weight" : 0
+      },
+      "title2" : {
+        "emphasized" : {
+          "lineHeight" : 31.027000000000001,
+          "tracking" : 0.216,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 0.97299999999999998,
+        "lineHeight" : 31.027000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 26,
+        "tracking" : 0.216,
+        "weight" : 0
+      },
+      "title3" : {
+        "emphasized" : {
+          "lineHeight" : 28.640999999999998,
+          "tracking" : 0.070000000000000007,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 1.359,
+        "lineHeight" : 28.640999999999998,
+        "name" : ".SFUI-Regular",
+        "size" : 24,
+        "tracking" : 0.070000000000000007,
+        "weight" : 0
+      }
+    },
+    "xxxLarge" : {
+      "body" : {
+        "emphasized" : {
+          "lineHeight" : 27.446999999999999,
+          "tracking" : -0.10100000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.5640000000000001,
+        "lineHeight" : 27.446999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 23,
+        "tracking" : -0.10100000000000001,
+        "weight" : 0
+      },
+      "callout" : {
+        "emphasized" : {
+          "lineHeight" : 26.254000000000001,
+          "tracking" : -0.25800000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.746,
+        "lineHeight" : 26.254000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 22,
+        "tracking" : -0.25800000000000001,
+        "weight" : 0
+      },
+      "caption1" : {
+        "emphasized" : {
+          "lineHeight" : 21.48,
+          "tracking" : -0.439,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.52,
+        "lineHeight" : 21.48,
+        "name" : ".SFUI-Regular",
+        "size" : 18,
+        "tracking" : -0.439,
+        "weight" : 0
+      },
+      "caption2" : {
+        "emphasized" : {
+          "lineHeight" : 20.286999999999999,
+          "tracking" : -0.432,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.7130000000000001,
+        "lineHeight" : 20.286999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 17,
+        "tracking" : -0.432,
+        "weight" : 0
+      },
+      "footnote" : {
+        "emphasized" : {
+          "lineHeight" : 22.673999999999999,
+          "tracking" : -0.44500000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.3260000000000001,
+        "lineHeight" : 22.673999999999999,
+        "name" : ".SFUI-Regular",
+        "size" : 19,
+        "tracking" : -0.44500000000000001,
+        "weight" : 0
+      },
+      "headline" : {
+        "emphasized" : {
+          "lineHeight" : 27.446999999999999,
+          "tracking" : -0.10100000000000001,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 1.5529999999999999,
+        "lineHeight" : 27.446999999999999,
+        "name" : ".SFUI-Semibold",
+        "size" : 23,
+        "tracking" : -0.10100000000000001,
+        "weight" : 0.30000001192092896
+      },
+      "largeTitle" : {
+        "emphasized" : {
+          "lineHeight" : 47.734000000000002,
+          "tracking" : 0.371,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 0.26600000000000001,
+        "lineHeight" : 47.734000000000002,
+        "name" : ".SFUI-Regular",
+        "size" : 40,
+        "tracking" : 0.371,
+        "weight" : 0
+      },
+      "subheadline" : {
+        "emphasized" : {
+          "lineHeight" : 25.061,
+          "tracking" : -0.35899999999999999,
+          "weight" : 0.30000001192092896
+        },
+        "leading" : 0.93899999999999995,
+        "lineHeight" : 25.061,
+        "name" : ".SFUI-Regular",
+        "size" : 21,
+        "tracking" : -0.35899999999999999,
+        "weight" : 0
+      },
+      "title1" : {
+        "emphasized" : {
+          "lineHeight" : 40.573999999999998,
+          "tracking" : 0.39000000000000001,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 0.42599999999999999,
+        "lineHeight" : 40.573999999999998,
+        "name" : ".SFUI-Regular",
+        "size" : 34,
+        "tracking" : 0.39000000000000001,
+        "weight" : 0
+      },
+      "title2" : {
+        "emphasized" : {
+          "lineHeight" : 33.414000000000001,
+          "tracking" : 0.38300000000000001,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 0.58599999999999997,
+        "lineHeight" : 33.414000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 28,
+        "tracking" : 0.38300000000000001,
+        "weight" : 0
+      },
+      "title3" : {
+        "emphasized" : {
+          "lineHeight" : 31.027000000000001,
+          "tracking" : 0.216,
+          "weight" : 0.40000000596046448
+        },
+        "leading" : 0.97299999999999998,
+        "lineHeight" : 31.027000000000001,
+        "name" : ".SFUI-Regular",
+        "size" : 26,
+        "tracking" : 0.216,
+        "weight" : 0
+      }
+    }
+  }
+}

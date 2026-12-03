@@ -1,0 +1,26 @@
+{
+  "canvas" : {
+    "h" : 874,
+    "w" : 402
+  },
+  "density" : 3,
+  "elements" : [
+    {
+      "frame" : [
+        0,
+        0,
+        402,
+        874
+      ],
+      "id" : "nav",
+      "intrinsic" : [
+        -1,
+        -1
+      ]
+    }
+  ],
+  "id" : "popmotion",
+  "skipped" : [
+
+  ]
+}

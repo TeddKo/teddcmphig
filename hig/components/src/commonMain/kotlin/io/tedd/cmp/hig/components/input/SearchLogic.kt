@@ -1,0 +1,25 @@
+package io.tedd.cmp.hig.components.input
+
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
+
+/** 취소 원형 버튼 지름(dp)과 필드와의 간격. iOS 26.5 UISearchBar 실측 44, 약 12. */
+internal const val SearchCancelSizeDp = 44f
+internal const val SearchCancelGapDp = 12f
+
+/** 취소: 쿼리를 비우고 비활성화. */
+internal fun searchCancel(state: TextFieldState, onActiveChange: (Boolean) -> Unit) {
+    state.clearText()
+    onActiveChange(false)
+}
+
+/** 지우기: 쿼리만 비움(활성 유지). */
+internal fun searchClear(state: TextFieldState) = state.clearText()
+
+/** 지우기 버튼은 텍스트가 있으면 항상 보인다(UISearchBar 는 편집 여부와 무관). */
+internal fun searchClearVisible(hasText: Boolean): Boolean = hasText
+
+/** 활성 중 필드 오른쪽에서 취소 버튼이 차지하는 폭(dp). */
+internal fun searchCancelSlotDp(active: Boolean): Float = if (active) SearchCancelSizeDp + SearchCancelGapDp else 0f
+
+internal fun searchSubmit(state: TextFieldState, onSubmit: (String) -> Unit) = onSubmit(state.text.toString())

@@ -1,0 +1,59 @@
+{
+ "id": "wheel.dark",
+ "canvas": {
+  "w": 402,
+  "h": 874
+ },
+ "density": 3,
+ "background": "systemBackground",
+ "elements": [
+  {
+   "id": "wheel",
+   "kind": "wheel",
+   "component": "picker",
+   "params": {
+    "components": 1,
+    "selected": 5
+   },
+   "frame": [
+    41,
+    329,
+    320,
+    216
+   ],
+   "text": true,
+   "textFrames": [
+    [
+     110,
+     333,
+     180,
+     208
+    ]
+   ]
+  },
+  {
+   "id": "band",
+   "kind": "selection-band",
+   "frame": [
+    50,
+    420,
+    302,
+    34
+   ],
+   "text": true,
+   "textFrames": [
+    [
+     120,
+     420,
+     160,
+     34
+    ]
+   ],
+   "fillPoint": [
+    62,
+    437
+   ]
+  }
+ ],
+ "appearance": "dark"
+}

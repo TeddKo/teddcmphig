@@ -1,0 +1,4 @@
+hig:icons 의 UI 글리프는 Lucide(https://lucide.dev) 아이콘에서 변환했다.
+원본 버전: lucide-static 1.73.0 (hig/icons/lucide/VERSION)
+라이선스: ISC (Feather 파생 일부는 MIT) — 전문은 hig/icons/lucide/LICENSE.
+재생성: python3 -I tools/gen_icons.py

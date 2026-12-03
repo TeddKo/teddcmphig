@@ -1,0 +1,64 @@
+{
+ "component": "RefreshControl",
+ "source": "iOS 26.5 iPhone 17 Pro UITableView+UIRefreshControl (tools/ios-probe RefreshProbe.swift, maestro drag)",
+ "tokens": {
+  "reveal": {
+   "kind": "scrub",
+   "timing": [
+    0.42,
+    0,
+    0.58,
+    1
+   ],
+   "progress": "(pull-6)/(0.2*(viewportHeight-8))",
+   "note": "CAReplicatorLayer opacity 0->1 and instanceAlphaOffset -1->0, CABasicAnimation duration 1 scrubbed"
+  },
+  "trigger": {
+   "pull": 173.3,
+   "fractionOfDimension": 0.2,
+   "dimension": 866,
+   "firesWhileFingerDown": true
+  },
+  "fingerToPull": {
+   "freeUntil": 60,
+   "then": "rubberBand c=0.55 dimension=866"
+  },
+  "release": {
+   "kind": "firstOrderDecay",
+   "timeConstantS": 0.1026,
+   "compose": {
+    "dampingRatio": 4.0,
+    "stiffness": 6084.0
+   },
+   "rmsPt": 3.63,
+   "holdPull": 60.33
+  },
+  "endRefreshing": {
+   "kind": "tween",
+   "durationMs": 320,
+   "timing": [
+    0.42,
+    0,
+    0.58,
+    1
+   ],
+   "fromPull": 60,
+   "rmsPt": 0.34,
+   "delayMs": 8,
+   "composeUses": "HigDurations.EaseInOut 300ms (측정 320 의 -6%, 허용 ±10%)"
+  },
+  "spin": {
+   "kind": "discrete",
+   "stepDeg": 45,
+   "stepMs": 125,
+   "direction": "clockwise",
+   "revolutionMs": 1000
+  },
+  "tail": {
+   "kind": "criticallyDamped",
+   "omegaRadPerS": 2.7,
+   "slope": 0.08,
+   "alpha": "1-(5.5+7-j)*slope"
+  }
+ }
+}

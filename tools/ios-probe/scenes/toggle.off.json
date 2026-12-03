@@ -1,0 +1,4 @@
+{"id": "toggle.off", "canvas": {"w": 402, "h": 874}, "density": 3, "background": "systemGroupedBackground",
+ "elements": [
+  {"id": "toggle", "kind": "toggle", "component": "toggle", "params": {"checked": false}, "frame": [169, 423, 64, 28], "text": false}
+ ]}

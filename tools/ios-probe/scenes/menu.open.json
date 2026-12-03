@@ -1,0 +1,1 @@
+{"id": "menu.open", "canvas": {"w": 402, "h": 874}, "density": 3, "background": "systemGroupedBackground", "elements": [{"id": "trigger", "kind": "menu", "component": "menu", "params": {"popup": false, "open": true, "title": "Actions"}, "frame": [20, 60, 88, 44], "text": true}]}

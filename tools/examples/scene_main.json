@@ -1,0 +1,5 @@
+{"id": "main_glass_sample", "canvas": {"w": 402, "h": 874}, "density": 3,
+ "elements": [
+  {"id": "bar", "kind": "capsule-bar", "frame": [16, 794, 370, 64], "text": false},
+  {"id": "button", "kind": "circle-button", "frame": [322, 48, 64, 64], "text": false}
+ ]}

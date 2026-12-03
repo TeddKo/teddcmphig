@@ -1,0 +1,52 @@
+{
+ "id": "alert.two.dark",
+ "canvas": {
+  "w": 402,
+  "h": 874
+ },
+ "density": 3,
+ "background": "systemGroupedBackground",
+ "appearance": "dark",
+ "elements": [
+  {
+   "id": "alert.two.dark",
+   "kind": "alert",
+   "component": "swiftui-alert",
+   "params": {
+    "title": "Save changes?",
+    "message": "Your edits will be lost if you do not save them.",
+    "buttons": [
+     {
+      "title": "Cancel",
+      "role": "cancel"
+     },
+     {
+      "title": "Save"
+     }
+    ]
+   },
+   "frame": [
+    0,
+    0,
+    402,
+    874
+   ],
+   "text": false
+  },
+  {
+   "id": "card",
+   "kind": "presentation-card",
+   "frame": [
+    41,
+    365,
+    320,
+    172
+   ],
+   "text": true,
+   "fillPoint": [
+    201.0,
+    371
+   ]
+  }
+ ]
+}

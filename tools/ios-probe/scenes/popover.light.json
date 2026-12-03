@@ -1,0 +1,43 @@
+{
+ "id": "popover.light",
+ "canvas": {
+  "w": 402,
+  "h": 874
+ },
+ "density": 3,
+ "background": "systemGroupedBackground",
+ "appearance": "light",
+ "elements": [
+  {
+   "id": "popover.light",
+   "kind": "popover",
+   "component": "swiftui-popover",
+   "params": {
+    "content": "The arrow points to the anchor.",
+    "edge": "top"
+   },
+   "frame": [
+    0,
+    0,
+    402,
+    874
+   ],
+   "text": false
+  },
+  {
+   "id": "card",
+   "kind": "presentation-card",
+   "frame": [
+    67,
+    451,
+    269,
+    81
+   ],
+   "text": true,
+   "fillPoint": [
+    201.5,
+    457
+   ]
+  }
+ ]
+}

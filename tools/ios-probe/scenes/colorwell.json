@@ -1,0 +1,4 @@
+{"id": "colorwell", "canvas": {"w": 402, "h": 874}, "density": 3, "background": "systemGroupedBackground",
+ "elements": [
+  {"id": "well", "kind": "colorwell", "component": "colorwell", "params": {"color": [0.2, 0.78, 0.35, 1], "supportsAlpha": true}, "frame": [187, 420, 28, 28], "text": false}
+ ]}

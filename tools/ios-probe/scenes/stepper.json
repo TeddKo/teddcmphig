@@ -1,0 +1,4 @@
+{"id": "stepper", "canvas": {"w": 402, "h": 874}, "density": 3, "background": "systemBackground",
+ "elements": [
+  {"id": "stepper", "kind": "stepper", "component": "stepper", "frame": [154, 421, 94, 32], "text": false}
+ ]}

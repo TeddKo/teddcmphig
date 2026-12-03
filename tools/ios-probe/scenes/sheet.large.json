@@ -1,0 +1,3 @@
+{"id":"sheet-large","canvas":{"w":402,"h":874},"density":3,"background":"systemGroupedBackground",
+ "sheet":{"detent":"large","grabber":true,"title":"Sheet"},
+ "elements":[{"id":"sheet","kind":"sheet","frame":[0,0,402,874]}]}

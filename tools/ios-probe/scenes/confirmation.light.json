@@ -1,0 +1,56 @@
+{
+ "id": "confirmation.light",
+ "canvas": {
+  "w": 402,
+  "h": 874
+ },
+ "density": 3,
+ "background": "systemGroupedBackground",
+ "appearance": "light",
+ "elements": [
+  {
+   "id": "confirmation.light",
+   "kind": "confirmation",
+   "component": "swiftui-confirmation",
+   "params": {
+    "title": "Manage photo",
+    "message": "Choose an action.",
+    "buttons": [
+     {
+      "title": "Copy"
+     },
+     {
+      "title": "Delete",
+      "role": "destructive"
+     },
+     {
+      "title": "Cancel",
+      "role": "cancel"
+     }
+    ]
+   },
+   "frame": [
+    0,
+    0,
+    402,
+    874
+   ],
+   "text": false
+  },
+  {
+   "id": "card",
+   "kind": "presentation-card",
+   "frame": [
+    81,
+    346,
+    240,
+    208.333
+   ],
+   "text": true,
+   "fillPoint": [
+    201.0,
+    352
+   ]
+  }
+ ]
+}

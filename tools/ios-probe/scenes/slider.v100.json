@@ -1,0 +1,4 @@
+{"id": "slider.v100", "canvas": {"w": 402, "h": 874}, "density": 3, "background": "systemGroupedBackground",
+ "elements": [
+  {"id": "slider", "kind": "slider", "component": "slider", "params": {"value": 1.0}, "frame": [20, 420, 362, 34], "text": false}
+ ]}

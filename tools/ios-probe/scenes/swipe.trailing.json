@@ -1,0 +1,58 @@
+{
+ "id": "swipe.trailing",
+ "canvas": {
+  "w": 402,
+  "h": 874
+ },
+ "density": 3,
+ "background": "systemGroupedBackground",
+ "elements": [
+  {
+   "id": "ul",
+   "kind": "list",
+   "component": "uikit-list",
+   "params": {
+    "rows": 3,
+    "highlight": -1,
+    "swipe": true
+   },
+   "frame": [
+    0,
+    100,
+    402,
+    300
+   ],
+   "text": true
+  },
+  {
+   "id": "cell",
+   "kind": "swipe-cell",
+   "frame": [
+    16,
+    135,
+    284,
+    52
+   ],
+   "text": true,
+   "fillPoint": [
+    150,
+    185
+   ]
+  },
+  {
+   "id": "pill",
+   "kind": "swipe-pill",
+   "frame": [
+    312.67,
+    139,
+    63,
+    44
+   ],
+   "text": true,
+   "fillPoint": [
+    318,
+    150
+   ]
+  }
+ ]
+}

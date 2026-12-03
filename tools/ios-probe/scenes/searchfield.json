@@ -1,0 +1,8 @@
+{"id":"searchfield","canvas":{"w":402,"h":874},"density":3,"background":"systemBackground",
+ "elements":[
+  {"id":"bar","kind":"searchbar","component":"searchbar","params":{"placeholder":"Search"},"frame":[0,200,402,56],"text":true},
+  {"id":"barText","kind":"searchbar","component":"searchbar","params":{"placeholder":"Search","text":"Hello"},"frame":[0,280,402,56],"text":true},
+  {"id":"barCancel","kind":"searchbar","component":"searchbar","params":{"placeholder":"Search","text":"Hello","cancel":true},"frame":[0,360,402,56],"text":true},
+  {"id":"barMinimal","kind":"searchbar","component":"searchbar","params":{"placeholder":"Search","style":"minimal"},"frame":[0,440,402,56],"text":true},
+  {"id":"stf","kind":"searchtextfield","component":"searchtextfield","params":{"placeholder":"Search"},"frame":[16,520,370,36],"text":true}
+ ]}

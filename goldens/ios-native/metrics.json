@@ -1,0 +1,688 @@
+{
+  "bars" : {
+    "UINavigationBar.inline" : {
+      "h" : 54,
+      "w" : 402
+    },
+    "UITabBar" : {
+      "h" : 83,
+      "w" : 402
+    },
+    "UIToolbar" : {
+      "h" : 48,
+      "w" : 402
+    }
+  },
+  "controls" : {
+    "UIActivityIndicator.large" : {
+      "cornerRadius" : 0,
+      "h" : 37,
+      "intrinsic" : {
+        "h" : 37,
+        "w" : 37
+      },
+      "w" : 37
+    },
+    "UIActivityIndicator.medium" : {
+      "cornerRadius" : 0,
+      "h" : 20,
+      "intrinsic" : {
+        "h" : 20,
+        "w" : 20
+      },
+      "w" : 20
+    },
+    "UIButton" : {
+      "filled.large.capsule" : {
+        "bg.cornerRadius" : 8.75,
+        "cornerRadius" : 0,
+        "h" : 50.332999999999998,
+        "intrinsic" : {
+          "h" : 50.332999999999998,
+          "w" : 91
+        },
+        "w" : 91
+      },
+      "filled.large.dynamic" : {
+        "bg.cornerRadius" : 25,
+        "cornerRadius" : 0,
+        "h" : 50.332999999999998,
+        "intrinsic" : {
+          "h" : 50.332999999999998,
+          "w" : 91
+        },
+        "w" : 91
+      },
+      "filled.large.fixed" : {
+        "bg.cornerRadius" : 8.75,
+        "cornerRadius" : 0,
+        "h" : 50.332999999999998,
+        "intrinsic" : {
+          "h" : 50.332999999999998,
+          "w" : 91
+        },
+        "w" : 91
+      },
+      "filled.medium.capsule" : {
+        "bg.cornerRadius" : 5.9500000000000002,
+        "cornerRadius" : 0,
+        "h" : 34.332999999999998,
+        "intrinsic" : {
+          "h" : 34.332999999999998,
+          "w" : 75
+        },
+        "w" : 75
+      },
+      "filled.medium.dynamic" : {
+        "bg.cornerRadius" : 17,
+        "cornerRadius" : 0,
+        "h" : 34.332999999999998,
+        "intrinsic" : {
+          "h" : 34.332999999999998,
+          "w" : 75
+        },
+        "w" : 75
+      },
+      "filled.medium.fixed" : {
+        "bg.cornerRadius" : 5.9500000000000002,
+        "cornerRadius" : 0,
+        "h" : 34.332999999999998,
+        "intrinsic" : {
+          "h" : 34.332999999999998,
+          "w" : 75
+        },
+        "w" : 75
+      },
+      "filled.small.capsule" : {
+        "bg.cornerRadius" : 14,
+        "cornerRadius" : 0,
+        "h" : 28,
+        "intrinsic" : {
+          "h" : 28,
+          "w" : 65.667000000000002
+        },
+        "w" : 65.667000000000002
+      },
+      "filled.small.dynamic" : {
+        "bg.cornerRadius" : 14,
+        "cornerRadius" : 0,
+        "h" : 28,
+        "intrinsic" : {
+          "h" : 28,
+          "w" : 65.667000000000002
+        },
+        "w" : 65.667000000000002
+      },
+      "filled.small.fixed" : {
+        "bg.cornerRadius" : 14,
+        "cornerRadius" : 0,
+        "h" : 28,
+        "intrinsic" : {
+          "h" : 28,
+          "w" : 65.667000000000002
+        },
+        "w" : 65.667000000000002
+      },
+      "glass.large.capsule" : {
+        "bg.cornerRadius" : 8.75,
+        "cornerRadius" : 0,
+        "h" : 50.332999999999998,
+        "intrinsic" : {
+          "h" : 50.332999999999998,
+          "w" : 91
+        },
+        "w" : 91
+      },
+      "glass.large.dynamic" : {
+        "bg.cornerRadius" : 25,
+        "cornerRadius" : 0,
+        "h" : 50.332999999999998,
+        "intrinsic" : {
+          "h" : 50.332999999999998,
+          "w" : 91
+        },
+        "w" : 91
+      },
+      "glass.large.fixed" : {
+        "bg.cornerRadius" : 8.75,
+        "cornerRadius" : 0,
+        "h" : 50.332999999999998,
+        "intrinsic" : {
+          "h" : 50.332999999999998,
+          "w" : 91
+        },
+        "w" : 91
+      },
+      "glass.medium.capsule" : {
+        "bg.cornerRadius" : 5.9500000000000002,
+        "cornerRadius" : 0,
+        "h" : 34.332999999999998,
+        "intrinsic" : {
+          "h" : 34.332999999999998,
+          "w" : 75
+        },
+        "w" : 75
+      },
+      "glass.medium.dynamic" : {
+        "bg.cornerRadius" : 17,
+        "cornerRadius" : 0,
+        "h" : 34.332999999999998,
+        "intrinsic" : {
+          "h" : 34.332999999999998,
+          "w" : 75
+        },
+        "w" : 75
+      },
+      "glass.medium.fixed" : {
+        "bg.cornerRadius" : 5.9500000000000002,
+        "cornerRadius" : 0,
+        "h" : 34.332999999999998,
+        "intrinsic" : {
+          "h" : 34.332999999999998,
+          "w" : 75
+        },
+        "w" : 75
+      },
+      "glass.small.capsule" : {
+        "bg.cornerRadius" : 14,
+        "cornerRadius" : 0,
+        "h" : 28,
+        "intrinsic" : {
+          "h" : 28,
+          "w" : 65.667000000000002
+        },
+        "w" : 65.667000000000002
+      },
+      "glass.small.dynamic" : {
+        "bg.cornerRadius" : 14,
+        "cornerRadius" : 0,
+        "h" : 28,
+        "intrinsic" : {
+          "h" : 28,
+          "w" : 65.667000000000002
+        },
+        "w" : 65.667000000000002
+      },
+      "glass.small.fixed" : {
+        "bg.cornerRadius" : 14,
+        "cornerRadius" : 0,
+        "h" : 28,
+        "intrinsic" : {
+          "h" : 28,
+          "w" : 65.667000000000002
+        },
+        "w" : 65.667000000000002
+      },
+      "gray.large.capsule" : {
+        "bg.cornerRadius" : 8.75,
+        "cornerRadius" : 0,
+        "h" : 50.332999999999998,
+        "intrinsic" : {
+          "h" : 50.332999999999998,
+          "w" : 91
+        },
+        "w" : 91
+      },
+      "gray.large.dynamic" : {
+        "bg.cornerRadius" : 25,
+        "cornerRadius" : 0,
+        "h" : 50.332999999999998,
+        "intrinsic" : {
+          "h" : 50.332999999999998,
+          "w" : 91
+        },
+        "w" : 91
+      },
+      "gray.large.fixed" : {
+        "bg.cornerRadius" : 8.75,
+        "cornerRadius" : 0,
+        "h" : 50.332999999999998,
+        "intrinsic" : {
+          "h" : 50.332999999999998,
+          "w" : 91
+        },
+        "w" : 91
+      },
+      "gray.medium.capsule" : {
+        "bg.cornerRadius" : 5.9500000000000002,
+        "cornerRadius" : 0,
+        "h" : 34.332999999999998,
+        "intrinsic" : {
+          "h" : 34.332999999999998,
+          "w" : 75
+        },
+        "w" : 75
+      },
+      "gray.medium.dynamic" : {
+        "bg.cornerRadius" : 17,
+        "cornerRadius" : 0,
+        "h" : 34.332999999999998,
+        "intrinsic" : {
+          "h" : 34.332999999999998,
+          "w" : 75
+        },
+        "w" : 75
+      },
+      "gray.medium.fixed" : {
+        "bg.cornerRadius" : 5.9500000000000002,
+        "cornerRadius" : 0,
+        "h" : 34.332999999999998,
+        "intrinsic" : {
+          "h" : 34.332999999999998,
+          "w" : 75
+        },
+        "w" : 75
+      },
+      "gray.small.capsule" : {
+        "bg.cornerRadius" : 14,
+        "cornerRadius" : 0,
+        "h" : 28,
+        "intrinsic" : {
+          "h" : 28,
+          "w" : 65.667000000000002
+        },
+        "w" : 65.667000000000002
+      },
+      "gray.small.dynamic" : {
+        "bg.cornerRadius" : 14,
+        "cornerRadius" : 0,
+        "h" : 28,
+        "intrinsic" : {
+          "h" : 28,
+          "w" : 65.667000000000002
+        },
+        "w" : 65.667000000000002
+      },
+      "gray.small.fixed" : {
+        "bg.cornerRadius" : 14,
+        "cornerRadius" : 0,
+        "h" : 28,
+        "intrinsic" : {
+          "h" : 28,
+          "w" : 65.667000000000002
+        },
+        "w" : 65.667000000000002
+      },
+      "plain.large.capsule" : {
+        "bg.cornerRadius" : 8.75,
+        "cornerRadius" : 0,
+        "h" : 50.332999999999998,
+        "intrinsic" : {
+          "h" : 50.332999999999998,
+          "w" : 91
+        },
+        "w" : 91
+      },
+      "plain.large.dynamic" : {
+        "bg.cornerRadius" : 25,
+        "cornerRadius" : 0,
+        "h" : 50.332999999999998,
+        "intrinsic" : {
+          "h" : 50.332999999999998,
+          "w" : 91
+        },
+        "w" : 91
+      },
+      "plain.large.fixed" : {
+        "bg.cornerRadius" : 8.75,
+        "cornerRadius" : 0,
+        "h" : 50.332999999999998,
+        "intrinsic" : {
+          "h" : 50.332999999999998,
+          "w" : 91
+        },
+        "w" : 91
+      },
+      "plain.medium.capsule" : {
+        "bg.cornerRadius" : 5.9500000000000002,
+        "cornerRadius" : 0,
+        "h" : 34.332999999999998,
+        "intrinsic" : {
+          "h" : 34.332999999999998,
+          "w" : 75
+        },
+        "w" : 75
+      },
+      "plain.medium.dynamic" : {
+        "bg.cornerRadius" : 17,
+        "cornerRadius" : 0,
+        "h" : 34.332999999999998,
+        "intrinsic" : {
+          "h" : 34.332999999999998,
+          "w" : 75
+        },
+        "w" : 75
+      },
+      "plain.medium.fixed" : {
+        "bg.cornerRadius" : 5.9500000000000002,
+        "cornerRadius" : 0,
+        "h" : 34.332999999999998,
+        "intrinsic" : {
+          "h" : 34.332999999999998,
+          "w" : 75
+        },
+        "w" : 75
+      },
+      "plain.small.capsule" : {
+        "bg.cornerRadius" : 14,
+        "cornerRadius" : 0,
+        "h" : 28,
+        "intrinsic" : {
+          "h" : 28,
+          "w" : 65.667000000000002
+        },
+        "w" : 65.667000000000002
+      },
+      "plain.small.dynamic" : {
+        "bg.cornerRadius" : 14,
+        "cornerRadius" : 0,
+        "h" : 28,
+        "intrinsic" : {
+          "h" : 28,
+          "w" : 65.667000000000002
+        },
+        "w" : 65.667000000000002
+      },
+      "plain.small.fixed" : {
+        "bg.cornerRadius" : 14,
+        "cornerRadius" : 0,
+        "h" : 28,
+        "intrinsic" : {
+          "h" : 28,
+          "w" : 65.667000000000002
+        },
+        "w" : 65.667000000000002
+      },
+      "prominentGlass.large.capsule" : {
+        "bg.cornerRadius" : 8.75,
+        "cornerRadius" : 0,
+        "h" : 50.332999999999998,
+        "intrinsic" : {
+          "h" : 50.332999999999998,
+          "w" : 91
+        },
+        "w" : 91
+      },
+      "prominentGlass.large.dynamic" : {
+        "bg.cornerRadius" : 25,
+        "cornerRadius" : 0,
+        "h" : 50.332999999999998,
+        "intrinsic" : {
+          "h" : 50.332999999999998,
+          "w" : 91
+        },
+        "w" : 91
+      },
+      "prominentGlass.large.fixed" : {
+        "bg.cornerRadius" : 8.75,
+        "cornerRadius" : 0,
+        "h" : 50.332999999999998,
+        "intrinsic" : {
+          "h" : 50.332999999999998,
+          "w" : 91
+        },
+        "w" : 91
+      },
+      "prominentGlass.medium.capsule" : {
+        "bg.cornerRadius" : 5.9500000000000002,
+        "cornerRadius" : 0,
+        "h" : 34.332999999999998,
+        "intrinsic" : {
+          "h" : 34.332999999999998,
+          "w" : 75
+        },
+        "w" : 75
+      },
+      "prominentGlass.medium.dynamic" : {
+        "bg.cornerRadius" : 17,
+        "cornerRadius" : 0,
+        "h" : 34.332999999999998,
+        "intrinsic" : {
+          "h" : 34.332999999999998,
+          "w" : 75
+        },
+        "w" : 75
+      },
+      "prominentGlass.medium.fixed" : {
+        "bg.cornerRadius" : 5.9500000000000002,
+        "cornerRadius" : 0,
+        "h" : 34.332999999999998,
+        "intrinsic" : {
+          "h" : 34.332999999999998,
+          "w" : 75
+        },
+        "w" : 75
+      },
+      "prominentGlass.small.capsule" : {
+        "bg.cornerRadius" : 14,
+        "cornerRadius" : 0,
+        "h" : 28,
+        "intrinsic" : {
+          "h" : 28,
+          "w" : 65.667000000000002
+        },
+        "w" : 65.667000000000002
+      },
+      "prominentGlass.small.dynamic" : {
+        "bg.cornerRadius" : 14,
+        "cornerRadius" : 0,
+        "h" : 28,
+        "intrinsic" : {
+          "h" : 28,
+          "w" : 65.667000000000002
+        },
+        "w" : 65.667000000000002
+      },
+      "prominentGlass.small.fixed" : {
+        "bg.cornerRadius" : 14,
+        "cornerRadius" : 0,
+        "h" : 28,
+        "intrinsic" : {
+          "h" : 28,
+          "w" : 65.667000000000002
+        },
+        "w" : 65.667000000000002
+      },
+      "tinted.large.capsule" : {
+        "bg.cornerRadius" : 8.75,
+        "cornerRadius" : 0,
+        "h" : 50.332999999999998,
+        "intrinsic" : {
+          "h" : 50.332999999999998,
+          "w" : 91
+        },
+        "w" : 91
+      },
+      "tinted.large.dynamic" : {
+        "bg.cornerRadius" : 25,
+        "cornerRadius" : 0,
+        "h" : 50.332999999999998,
+        "intrinsic" : {
+          "h" : 50.332999999999998,
+          "w" : 91
+        },
+        "w" : 91
+      },
+      "tinted.large.fixed" : {
+        "bg.cornerRadius" : 8.75,
+        "cornerRadius" : 0,
+        "h" : 50.332999999999998,
+        "intrinsic" : {
+          "h" : 50.332999999999998,
+          "w" : 91
+        },
+        "w" : 91
+      },
+      "tinted.medium.capsule" : {
+        "bg.cornerRadius" : 5.9500000000000002,
+        "cornerRadius" : 0,
+        "h" : 34.332999999999998,
+        "intrinsic" : {
+          "h" : 34.332999999999998,
+          "w" : 75
+        },
+        "w" : 75
+      },
+      "tinted.medium.dynamic" : {
+        "bg.cornerRadius" : 17,
+        "cornerRadius" : 0,
+        "h" : 34.332999999999998,
+        "intrinsic" : {
+          "h" : 34.332999999999998,
+          "w" : 75
+        },
+        "w" : 75
+      },
+      "tinted.medium.fixed" : {
+        "bg.cornerRadius" : 5.9500000000000002,
+        "cornerRadius" : 0,
+        "h" : 34.332999999999998,
+        "intrinsic" : {
+          "h" : 34.332999999999998,
+          "w" : 75
+        },
+        "w" : 75
+      },
+      "tinted.small.capsule" : {
+        "bg.cornerRadius" : 14,
+        "cornerRadius" : 0,
+        "h" : 28,
+        "intrinsic" : {
+          "h" : 28,
+          "w" : 65.667000000000002
+        },
+        "w" : 65.667000000000002
+      },
+      "tinted.small.dynamic" : {
+        "bg.cornerRadius" : 14,
+        "cornerRadius" : 0,
+        "h" : 28,
+        "intrinsic" : {
+          "h" : 28,
+          "w" : 65.667000000000002
+        },
+        "w" : 65.667000000000002
+      },
+      "tinted.small.fixed" : {
+        "bg.cornerRadius" : 14,
+        "cornerRadius" : 0,
+        "h" : 28,
+        "intrinsic" : {
+          "h" : 28,
+          "w" : 65.667000000000002
+        },
+        "w" : 65.667000000000002
+      }
+    },
+    "UIDatePicker.compact" : {
+      "cornerRadius" : 0,
+      "h" : 34.332999999999998,
+      "intrinsic" : {
+        "h" : -1,
+        "w" : -1
+      },
+      "w" : 402
+    },
+    "UIPageControl" : {
+      "cornerRadius" : 0,
+      "h" : 25.667000000000002,
+      "intrinsic" : {
+        "h" : 25.667000000000002,
+        "w" : 108.333
+      },
+      "w" : 108.333
+    },
+    "UIProgressView" : {
+      "cornerRadius" : 0,
+      "h" : 4,
+      "intrinsic" : {
+        "h" : 4,
+        "w" : -1
+      },
+      "w" : 402
+    },
+    "UISegmentedControl" : {
+      "cornerRadius" : 0,
+      "h" : 32,
+      "intrinsic" : {
+        "h" : 31,
+        "w" : 165
+      },
+      "w" : 165
+    },
+    "UISlider" : {
+      "cornerRadius" : 0,
+      "h" : 34,
+      "intrinsic" : {
+        "h" : 34,
+        "w" : -1
+      },
+      "w" : 402
+    },
+    "UIStepper" : {
+      "cornerRadius" : 0,
+      "h" : 32,
+      "intrinsic" : {
+        "h" : 32,
+        "w" : 94
+      },
+      "w" : 94
+    },
+    "UISwitch" : {
+      "cornerRadius" : 0,
+      "h" : 28,
+      "intrinsic" : {
+        "h" : 28,
+        "w" : 61
+      },
+      "w" : 63
+    },
+    "UITextField.roundedRect" : {
+      "cornerRadius" : 0,
+      "h" : 34,
+      "intrinsic" : {
+        "h" : 34,
+        "w" : 60
+      },
+      "w" : 60
+    }
+  },
+  "insetGroupedList" : {
+    "cellCornerRadius" : 0,
+    "cellFrames" : [
+      {
+        "h" : 52,
+        "w" : 370,
+        "x" : 16,
+        "y" : 35
+      },
+      {
+        "h" : 52,
+        "w" : 370,
+        "x" : 16,
+        "y" : 87
+      },
+      {
+        "h" : 52,
+        "w" : 370,
+        "x" : 16,
+        "y" : 139
+      }
+    ]
+  },
+  "layoutMargins" : {
+    "left" : 16,
+    "top" : 62
+  },
+  "os" : "26.5",
+  "readableContentWidth" : 370,
+  "safeAreaInsets" : {
+    "bottom" : 34,
+    "top" : 62
+  },
+  "screen" : {
+    "h" : 874,
+    "scale" : 3,
+    "w" : 402
+  }
+}

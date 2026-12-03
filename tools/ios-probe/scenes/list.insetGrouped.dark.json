@@ -1,0 +1,119 @@
+{
+ "id": "list.insetGrouped.dark",
+ "canvas": {
+  "w": 402,
+  "h": 874
+ },
+ "density": 3,
+ "background": "systemGroupedBackground",
+ "elements": [
+  {
+   "id": "list",
+   "kind": "list",
+   "component": "swiftui-list",
+   "params": {
+    "style": "insetGrouped",
+    "sections": [
+     {
+      "header": "Header",
+      "rows": [
+       {
+        "kind": "text",
+        "title": "First row"
+       },
+       {
+        "kind": "chevron",
+        "title": "Second row"
+       },
+       {
+        "kind": "toggle",
+        "title": "Toggle row",
+        "on": true
+       }
+      ]
+     },
+     {
+      "rows": [
+       {
+        "kind": "value",
+        "title": "Value row",
+        "value": "Detail"
+       },
+       {
+        "kind": "check",
+        "title": "Checked row"
+       }
+      ]
+     },
+     {
+      "header": "Another section",
+      "footer": "Footer text for section",
+      "rows": [
+       {
+        "kind": "icon",
+        "title": "Icon row"
+       },
+       {
+        "kind": "text",
+        "title": "Last row"
+       }
+      ]
+     }
+    ]
+   },
+   "frame": [
+    0,
+    100,
+    402,
+    600
+   ],
+   "text": true
+  },
+  {
+   "id": "card1",
+   "kind": "card",
+   "frame": [
+    16,
+    140.33,
+    370,
+    157
+   ],
+   "text": true,
+   "fillPoint": [
+    300,
+    218.83
+   ]
+  },
+  {
+   "id": "card2",
+   "kind": "card",
+   "frame": [
+    16,
+    332.33,
+    370,
+    104.67
+   ],
+   "text": true,
+   "fillPoint": [
+    300,
+    384.66499999999996
+   ]
+  },
+  {
+   "id": "card3",
+   "kind": "card",
+   "frame": [
+    16,
+    495,
+    370,
+    104.67
+   ],
+   "text": true,
+   "fillPoint": [
+    300,
+    547.335
+   ]
+  }
+ ],
+ "appearance": "dark"
+}

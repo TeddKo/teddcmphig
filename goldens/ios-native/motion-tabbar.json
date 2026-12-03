@@ -1,0 +1,636 @@
+{
+  "springs": [
+    {
+      "marker": "tab.select1",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "UITableView",
+      "from": "1",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 2221.7717372529987,
+      "damping": 94.27134744455493,
+      "initialVelocity": 0,
+      "settlingDuration": 0.2,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 2221.772
+      },
+      "swiftui": {
+        "response": 0.1333,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "tab.select1",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "UITableView",
+      "from": "0",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 2221.7717372529987,
+      "damping": 94.27134744455493,
+      "initialVelocity": 0,
+      "settlingDuration": 0.2,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 2221.772
+      },
+      "swiftui": {
+        "response": 0.1333,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "tab.select2",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "UITableView",
+      "from": "1",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 2221.7717372529987,
+      "damping": 94.27134744455493,
+      "initialVelocity": 0,
+      "settlingDuration": 0.2,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 2221.772
+      },
+      "swiftui": {
+        "response": 0.1333,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "tab.select2",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "UITableView",
+      "from": "0",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 2221.7717372529987,
+      "damping": 94.27134744455493,
+      "initialVelocity": 0,
+      "settlingDuration": 0.2,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 2221.772
+      },
+      "swiftui": {
+        "response": 0.1333,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "tab.select0",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "UITableView",
+      "from": "1",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 2221.7717372529987,
+      "damping": 94.27134744455493,
+      "initialVelocity": 0,
+      "settlingDuration": 0.2,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 2221.772
+      },
+      "swiftui": {
+        "response": 0.1333,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "tab.select0",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "UITableView",
+      "from": "0",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 2221.7717372529987,
+      "damping": 94.27134744455493,
+      "initialVelocity": 0,
+      "settlingDuration": 0.2,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 2221.772
+      },
+      "swiftui": {
+        "response": 0.1333,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "tab.search",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "UITableView",
+      "from": "1",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 2221.7717372529987,
+      "damping": 94.27134744455493,
+      "initialVelocity": 0,
+      "settlingDuration": 0.2,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 2221.772
+      },
+      "swiftui": {
+        "response": 0.1333,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "tab.search",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "UITableView",
+      "from": "0",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 2221.7717372529987,
+      "damping": 94.27134744455493,
+      "initialVelocity": 0,
+      "settlingDuration": 0.2,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 2221.772
+      },
+      "swiftui": {
+        "response": 0.1333,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "tab.back0",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "UITableView",
+      "from": "1",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 2221.7717372529987,
+      "damping": 94.27134744455493,
+      "initialVelocity": 0,
+      "settlingDuration": 0.2,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 2221.772
+      },
+      "swiftui": {
+        "response": 0.1333,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "tab.back0",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "UITableView",
+      "from": "0",
+      "to": "nil",
+      "mass": 1,
+      "stiffness": 2221.7717372529987,
+      "damping": 94.27134744455493,
+      "initialVelocity": 0,
+      "settlingDuration": 0.2,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 2221.772
+      },
+      "swiftui": {
+        "response": 0.1333,
+        "dampingFraction": 1.0
+      }
+    }
+  ],
+  "tweens": [
+    {
+      "marker": "",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "_UIScrollViewScrollIndicator",
+      "from": "0",
+      "to": "nil",
+      "durationMs": 500,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "_UIScrollViewScrollIndicator",
+      "from": "1",
+      "to": "nil",
+      "durationMs": 500,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "tab.select1",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "_UIScrollViewScrollIndicator",
+      "from": "0",
+      "to": "nil",
+      "durationMs": 500,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "tab.select1",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "_UIScrollViewScrollIndicator",
+      "from": "1",
+      "to": "nil",
+      "durationMs": 500,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "tab.select2",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "_UIScrollViewScrollIndicator",
+      "from": "0",
+      "to": "nil",
+      "durationMs": 500,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "tab.select2",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "_UIScrollViewScrollIndicator",
+      "from": "1",
+      "to": "nil",
+      "durationMs": 500,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "tab.select0",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "_UIScrollViewScrollIndicator",
+      "from": "0",
+      "to": "nil",
+      "durationMs": 500,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "tab.select0",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "_UIScrollViewScrollIndicator",
+      "from": "1",
+      "to": "nil",
+      "durationMs": 500,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "tab.search",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "_UILiquidLensView",
+      "from": "1",
+      "to": "nil",
+      "durationMs": 250,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "tab.search",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "DestOutView",
+      "from": "1",
+      "to": "nil",
+      "durationMs": 250,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "tab.search",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "_UIScrollViewScrollIndicator",
+      "from": "0",
+      "to": "nil",
+      "durationMs": 500,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "tab.search",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "_UIScrollViewScrollIndicator",
+      "from": "1",
+      "to": "nil",
+      "durationMs": 500,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "tab.back0",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "_UILiquidLensView",
+      "from": "0",
+      "to": "nil",
+      "durationMs": 250,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "tab.back0",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "DestOutView",
+      "from": "0",
+      "to": "nil",
+      "durationMs": 250,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "tab.back0",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "_UIScrollViewScrollIndicator",
+      "from": "0",
+      "to": "nil",
+      "durationMs": 500,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "tab.back0",
+      "keyPath": "opacity",
+      "key": "opacity",
+      "view": "_UIScrollViewScrollIndicator",
+      "from": "1",
+      "to": "nil",
+      "durationMs": 500,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "minimize.scrollDown",
+      "keyPath": "position",
+      "key": "position",
+      "view": "",
+      "from": "NSPoint: {201, 143.79999999999995}",
+      "to": "nil",
+      "durationMs": 0,
+      "bezier": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ]
+    },
+    {
+      "marker": "minimize.scrollDown",
+      "keyPath": "position",
+      "key": "position",
+      "view": "",
+      "from": "NSPoint: {201, 143.79999999999998}",
+      "to": "nil",
+      "durationMs": 0,
+      "bezier": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ]
+    },
+    {
+      "marker": "minimize.scrollDown",
+      "keyPath": "position",
+      "key": "position",
+      "view": "",
+      "from": "NSPoint: {201, 143.79999999999998}",
+      "to": "nil",
+      "durationMs": 0,
+      "bezier": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ]
+    },
+    {
+      "marker": "minimize.scrollDown",
+      "keyPath": "bounds",
+      "key": "bounds",
+      "view": "",
+      "from": "NSRect: {{0, 0}, {532, 138}}",
+      "to": "nil",
+      "durationMs": 0,
+      "bezier": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ]
+    },
+    {
+      "marker": "minimize.scrollDown",
+      "keyPath": "bounds",
+      "key": "bounds",
+      "view": "",
+      "from": "NSRect: {{0, 0}, {532, 138}}",
+      "to": "nil",
+      "durationMs": 0,
+      "bezier": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ]
+    },
+    {
+      "marker": "minimize.scrollDown",
+      "keyPath": "position",
+      "key": "position",
+      "view": "",
+      "from": "NSPoint: {201, 143.80000000000001}",
+      "to": "nil",
+      "durationMs": 0,
+      "bezier": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ]
+    },
+    {
+      "marker": "minimize.scrollDown",
+      "keyPath": "bounds",
+      "key": "bounds",
+      "view": "",
+      "from": "NSRect: {{0, 0}, {532, 138}}",
+      "to": "nil",
+      "durationMs": 0,
+      "bezier": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ]
+    },
+    {
+      "marker": "minimize.scrollUp",
+      "keyPath": "position",
+      "key": "position",
+      "view": "",
+      "from": "NSPoint: {201, 143.80000000000001}",
+      "to": "nil",
+      "durationMs": 0,
+      "bezier": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ]
+    },
+    {
+      "marker": "minimize.scrollUp",
+      "keyPath": "position",
+      "key": "position",
+      "view": "",
+      "from": "NSPoint: {201, 143.80000000000004}",
+      "to": "nil",
+      "durationMs": 0,
+      "bezier": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ]
+    },
+    {
+      "marker": "minimize.scrollUp",
+      "keyPath": "bounds",
+      "key": "bounds",
+      "view": "",
+      "from": "NSRect: {{0, 0}, {532, 137.99999999999989}}",
+      "to": "nil",
+      "durationMs": 0,
+      "bezier": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ]
+    },
+    {
+      "marker": "minimize.scrollUp",
+      "keyPath": "position",
+      "key": "position",
+      "view": "",
+      "from": "NSPoint: {201, 143.80000000000004}",
+      "to": "nil",
+      "durationMs": 0,
+      "bezier": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ]
+    },
+    {
+      "marker": "minimize.scrollUp",
+      "keyPath": "position",
+      "key": "position",
+      "view": "",
+      "from": "NSPoint: {201, 143.80000000000007}",
+      "to": "nil",
+      "durationMs": 0,
+      "bezier": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ]
+    }
+  ]
+}

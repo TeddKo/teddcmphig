@@ -1,0 +1,2 @@
+{"id":"tabbar.minimized","canvas":{"w":402,"h":874},"density":3,"background":"systemBackground",
+ "elements":[{"id":"tb","kind":"tabbar","component":"uikit-tabbar","params":{"tabs":3,"selected":0,"badge":3,"search":true,"minimize":true,"scroll":300},"frame":[0,0,402,874],"text":true}]}

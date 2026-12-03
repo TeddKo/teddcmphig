@@ -1,0 +1,72 @@
+{
+ "id": "toolbar",
+ "canvas": {
+  "w": 402,
+  "h": 874
+ },
+ "density": 3,
+ "background": "systemBackground",
+ "elements": [
+  {
+   "id": "tb",
+   "kind": "toolbar",
+   "component": "uikit-toolbar",
+   "params": {
+    "title": "12 items",
+    "plain": true
+   },
+   "frame": [
+    0,
+    0,
+    402,
+    874
+   ],
+   "text": true
+  },
+  {
+   "id": "share",
+   "kind": "glass-circle",
+   "frame": [
+    28,
+    798,
+    48,
+    48
+   ],
+   "text": true,
+   "fillPoint": [
+    32,
+    822
+   ]
+  },
+  {
+   "id": "title",
+   "kind": "glass-capsule",
+   "frame": [
+    151.667,
+    798,
+    99,
+    48
+   ],
+   "text": true,
+   "fillPoint": [
+    158,
+    822
+   ]
+  },
+  {
+   "id": "trash",
+   "kind": "glass-circle",
+   "frame": [
+    326,
+    798,
+    48,
+    48
+   ],
+   "text": true,
+   "fillPoint": [
+    330,
+    822
+   ]
+  }
+ ]
+}

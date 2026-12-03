@@ -1,0 +1,27 @@
+{"class":"CAMatchPropertyAnimation","duration":"inf","key":"match-bounds","layer":"CASDFElementLayer","path":"CALayer>CABackdropLayer>CASDFLayer>CALayer>CASDFElementLayer","t":-0,"view":"UISDFElementView"}
+{"class":"CAMatchMoveAnimation","duration":"inf","key":"match-position","layer":"CASDFElementLayer","path":"CALayer>CABackdropLayer>CASDFLayer>CALayer>CASDFElementLayer","t":0.002,"view":"UISDFElementView"}
+{"class":"CAMatchPropertyAnimation","duration":"inf","key":"match-corner-radius","layer":"CASDFElementLayer","path":"CALayer>CABackdropLayer>CASDFLayer>CALayer>CASDFElementLayer","t":0.002,"view":"UISDFElementView"}
+{"class":"CAMatchPropertyAnimation","duration":"inf","key":"match-corner-radii","layer":"CASDFElementLayer","path":"CALayer>CABackdropLayer>CASDFLayer>CALayer>CASDFElementLayer","t":0.002,"view":"UISDFElementView"}
+{"class":"CAMatchPropertyAnimation","duration":"inf","key":"match-corner-curve","layer":"CASDFElementLayer","path":"CALayer>CABackdropLayer>CASDFLayer>CALayer>CASDFElementLayer","t":0.002,"view":"UISDFElementView"}
+{"class":"CAMatchPropertyAnimation","duration":"inf","key":"match-hidden","layer":"CASDFElementLayer","path":"CALayer>CABackdropLayer>CASDFLayer>CALayer>CASDFElementLayer","t":0.002,"view":"UISDFElementView"}
+{"class":"CAMatchPropertyAnimation","duration":"inf","key":"match-mesh","layer":"CASDFElementLayer","path":"CALayer>CABackdropLayer>CASDFLayer>CALayer>CASDFElementLayer","t":0.002,"view":"UISDFElementView"}
+{"marker":"switch.on","t":1.048}
+{"by":"nil","class":"CASpringAnimation","damping":18.47995678582231,"duration":0.99946517377923572,"from":"NSPoint: {-252, 15.5}","initialVelocity":0,"key":"SwitchWellPosition","keyPath":"position","layer":"CALayer","mass":1,"path":"CALayer>CALayer>CALayer>CALayer>CALayer","settlingDuration":0.99999999999999989,"stiffness":85.377200701465014,"t":1.048,"to":"NSPoint: {315, 15.5}","view":"UIImageView"}
+{"by":"nil","class":"CABasicAnimation","duration":0.20000000000000001,"from":"0","key":"opacity","keyPath":"opacity","layer":"CALayer","path":"CALayer>CALayer>CALayer>CALayer>CALayer","t":1.0489999999999999,"timingControlPoints":[0.25,0.10000000149011612,0.25,1],"to":"nil","view":"UIImageView"}
+{"by":"nil","class":"CABasicAnimation","duration":0.20000000000000001,"from":"1","key":"opacity","keyPath":"opacity","layer":"CALayer","path":"CALayer>CALayer>CALayer>CALayer>CALayer","t":1.0489999999999999,"timingControlPoints":[0.25,0.10000000149011612,0.25,1],"to":"nil","view":"UIImageView"}
+{"marker":"switch.off","t":2.627}
+{"by":"nil","class":"CASpringAnimation","damping":31.415926535897931,"duration":0.58792069045837381,"from":"NSPoint: {315, 15.5}","initialVelocity":0,"key":"SwitchWellPosition","keyPath":"position","layer":"CALayer","mass":1,"path":"CALayer>CALayer>CALayer>CALayer>CALayer","settlingDuration":0.59999999999999998,"stiffness":246.74011002723395,"t":2.6269999999999998,"to":"NSPoint: {-252, 15.5}","view":"UIImageView"}
+{"by":"nil","class":"CABasicAnimation","duration":0.20000000000000001,"from":"0","key":"opacity","keyPath":"opacity","layer":"CALayer","path":"CALayer>CALayer>CALayer>CALayer>CALayer","t":2.6280000000000001,"timingControlPoints":[0.25,0.10000000149011612,0.25,1],"to":"nil","view":"UIImageView"}
+{"by":"nil","class":"CABasicAnimation","duration":0.20000000000000001,"from":"1","key":"opacity","keyPath":"opacity","layer":"CALayer","path":"CALayer>CALayer>CALayer>CALayer>CALayer","t":2.6280000000000001,"timingControlPoints":[0.25,0.10000000149011612,0.25,1],"to":"nil","view":"UIImageView"}
+{"marker":"slider.set","t":4.202}
+{"marker":"segmented.select","t":5.777}
+{"class":"CAMatchMoveAnimation","duration":"inf","key":"_UILiquidLensView.punchout.matchPosition","layer":"CALayer","path":"CALayer>CALayer>CALayer>CALayer>CALayer","t":5.7789999999999999,"view":"DestOutView"}
+{"marker":"segmented.select2","t":7.348}
+{"marker":"uiview.spring","t":8.927}
+{"by":"nil","class":"CASpringAnimation","damping":17.592918860102841,"duration":0.8629552831744205,"from":"NSPoint: {-160, 0}","initialVelocity":0,"key":"position","keyPath":"position","layer":"CALayer","mass":1,"path":"CALayer>_UIMultiLayer>CALayer>CALayer>CALayer","settlingDuration":0.8629552831744205,"stiffness":157.91367041742973,"t":8.9269999999999996,"timingControlPoints":[0,0,1,1],"to":"NSPoint: {0, 0}","view":"UIView"}
+{"marker":"uiview.springDamped","t":10.498}
+{"by":"nil","class":"CASpringAnimation","damping":22.809738671803778,"duration":0.59999999999999998,"from":"NSPoint: {160, 0}","initialVelocity":0.5,"key":"position","keyPath":"position","layer":"CALayer","mass":1,"path":"CALayer>_UIMultiLayer>CALayer>CALayer>CALayer","settlingDuration":0.66366485625757032,"stiffness":265.45111136529641,"t":10.497999999999999,"timingControlPoints":[0,0,1,1],"to":"NSPoint: {0, 0}","view":"UIView"}
+{"marker":"uiview.ease","t":12.068}
+{"by":"nil","class":"CABasicAnimation","duration":0.29999999999999999,"from":"1","key":"opacity","keyPath":"opacity","layer":"CALayer","path":"CALayer>_UIMultiLayer>CALayer>CALayer>CALayer","t":12.068,"timingControlPoints":[0.41999998688697815,0,0.57999998331069946,1],"to":"nil","view":"UIView"}
+{"marker":"button.press","t":13.648}
+{"marker":"button.release","t":15.218}

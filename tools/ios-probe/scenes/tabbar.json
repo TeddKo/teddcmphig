@@ -1,0 +1,90 @@
+{
+ "id": "tabbar",
+ "canvas": {
+  "w": 402,
+  "h": 874
+ },
+ "density": 3,
+ "background": "systemBackground",
+ "elements": [
+  {
+   "id": "tb",
+   "kind": "tabbar",
+   "component": "uikit-tabbar",
+   "params": {
+    "tabs": 3,
+    "selected": 0,
+    "badge": 3,
+    "search": true,
+    "plain": true
+   },
+   "frame": [
+    0,
+    0,
+    402,
+    874
+   ],
+   "text": true
+  },
+  {
+   "id": "platter",
+   "kind": "glass-capsule",
+   "frame": [
+    21,
+    791,
+    290,
+    62
+   ],
+   "text": false,
+   "fillPoint": [
+    190,
+    798
+   ]
+  },
+  {
+   "id": "lens",
+   "kind": "glass-lens",
+   "frame": [
+    25,
+    795,
+    100.667,
+    54
+   ],
+   "text": true,
+   "fillPoint": [
+    32,
+    822
+   ]
+  },
+  {
+   "id": "search",
+   "kind": "glass-circle",
+   "frame": [
+    319,
+    791,
+    62,
+    62
+   ],
+   "text": true,
+   "fillPoint": [
+    326,
+    822
+   ]
+  },
+  {
+   "id": "badge",
+   "kind": "badge",
+   "frame": [
+    175,
+    797,
+    18.333,
+    18.333
+   ],
+   "text": true,
+   "fillPoint": [
+    177,
+    806
+   ]
+  }
+ ]
+}

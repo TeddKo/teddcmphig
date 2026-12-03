@@ -1,0 +1,4 @@
+{"id": "pagecontrol", "canvas": {"w": 402, "h": 874}, "density": 3, "background": "systemBackground",
+ "elements": [
+  {"id": "pagecontrol", "kind": "pagecontrol", "component": "pagecontrol", "params": {"pages": 5, "current": 2}, "frame": [146, 421, 108.333, 25.667], "text": false}
+ ]}

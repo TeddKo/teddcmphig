@@ -1,0 +1,40 @@
+{
+ "id": "list.noheader",
+ "canvas": {
+  "w": 402,
+  "h": 874
+ },
+ "density": 3,
+ "background": "systemGroupedBackground",
+ "elements": [
+  {
+   "id": "list",
+   "kind": "list",
+   "component": "swiftui-list",
+   "params": {
+    "style": "insetGrouped",
+    "sections": [
+     {
+      "rows": [
+       {
+        "kind": "text",
+        "title": "First row"
+       },
+       {
+        "kind": "text",
+        "title": "Second"
+       }
+      ]
+     }
+    ]
+   },
+   "frame": [
+    0,
+    100,
+    402,
+    600
+   ],
+   "text": true
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+  "cells" : [
+    [
+      26,
+      86,
+      288,
+      44
+    ],
+    [
+      26,
+      130,
+      288,
+      44
+    ],
+    [
+      26,
+      174,
+      288,
+      44
+    ],
+    [
+      26,
+      218,
+      288,
+      44
+    ],
+    [
+      26,
+      262,
+      288,
+      44
+    ]
+  ],
+  "displayMode" : 2,
+  "hSizeClass" : 2,
+  "isCollapsed" : false,
+  "primary" : [
+    10,
+    32,
+    320,
+    1133
+  ],
+  "primaryWidth" : 320,
+  "secondary" : [
+    0,
+    0,
+    820,
+    1180
+  ],
+  "split" : [
+    0,
+    0,
+    820,
+    1180
+  ],
+  "style" : 1,
+  "supplementary" : [
+
+  ],
+  "supplementaryWidth" : 0,
+  "tree" : [
+
+  ],
+  "vSizeClass" : 2
+}

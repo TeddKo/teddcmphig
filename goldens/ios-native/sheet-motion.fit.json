@@ -1,0 +1,2124 @@
+{
+  "springs": [
+    {
+      "marker": "sheet.present",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIDropShadowView",
+      "from": "NSPoint: {5.6843418860808015e-14, 469.66666666666674}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIDropShadowView",
+      "from": "NSSize: {1.1368683772161603e-13, -5.6843418860808015e-14}",
+      "to": "NSSize: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIDropShadowView",
+      "from": "NSPoint: {5.6843418860808015e-14, -2.8421709430404007e-14}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIDropShadowView",
+      "from": "NSSize: {1.1368683772161603e-13, -5.6843418860808015e-14}",
+      "to": "NSSize: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "position",
+      "key": "position",
+      "view": "_GlassGroupView",
+      "from": "NSPoint: {5.6843418860808015e-14, -2.8421709430404007e-14}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "_GlassGroupView",
+      "from": "NSSize: {1.1368683772161603e-13, -5.6843418860808015e-14}",
+      "to": "NSSize: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "filters.glassBackground.inputBlurDistance0",
+      "key": "filters.glassBackground.inputBlurDistance0",
+      "view": "UISDFBackdropView",
+      "from": "-201",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "filters.glassBackground.inputShadowHeight",
+      "key": "filters.glassBackground.inputShadowHeight",
+      "view": "UISDFBackdropView",
+      "from": "160.8",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "effect.maximum",
+      "key": "effect.maximum",
+      "view": "UISDFView",
+      "from": "34.46388080728225",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "effect.curvature",
+      "key": "effect.curvature",
+      "view": "UISDFView",
+      "from": "0.7",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "backgroundColor",
+      "key": "backgroundColor",
+      "view": "UIDimmingView",
+      "from": "<CGColor 0x105520e00> [<CGColorSpace 0x1054cc6c0> (kCGColorSpaceICCBased; kCGColorSpaceModelRGB; sRGB IEC61966-2.1; extended range)] headroom unknown ( 0.933333 0.933333 1 0 )",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "position",
+      "key": "position-2",
+      "view": "UIDropShadowView",
+      "from": "NSPoint: {-8.0000000000000568, -9.3466003316749493}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "bounds.size",
+      "key": "bounds.size-2",
+      "view": "UIDropShadowView",
+      "from": "NSSize: {-1.7053025658242404e-13, 5.6843418860808015e-14}",
+      "to": "NSSize: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "bounds.size",
+      "key": "bounds.size-2",
+      "view": "UIDropShadowView",
+      "from": "NSSize: {-1.7053025658242404e-13, 5.6843418860808015e-14}",
+      "to": "NSSize: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "position",
+      "key": "position-2",
+      "view": "UIDropShadowView",
+      "from": "NSPoint: {-8.5265128291212022e-14, 2.8421709430404007e-14}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "position",
+      "key": "position-2",
+      "view": "_GlassGroupView",
+      "from": "NSPoint: {-8.5265128291212022e-14, 2.8421709430404007e-14}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "bounds.size",
+      "key": "bounds.size-2",
+      "view": "_GlassGroupView",
+      "from": "NSSize: {-1.7053025658242404e-13, 5.6843418860808015e-14}",
+      "to": "NSSize: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "filters.glassBackground.inputShadowHeight",
+      "key": "filters.glassBackground.inputShadowHeight",
+      "view": "UISDFBackdropView",
+      "from": "160.8",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "filters.glassBackground.inputBlurDistance0",
+      "key": "filters.glassBackground.inputBlurDistance0",
+      "view": "UISDFBackdropView",
+      "from": "-200.9999999999999",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "effect.maximum",
+      "key": "effect.maximum",
+      "view": "UISDFView",
+      "from": "34.46388080728225",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "cornerRadii",
+      "key": "cornerRadii",
+      "view": "_GlassGroupView",
+      "from": "{length = 64, bytes = 0x00000000 00004840 00000000 00004840 ... 00000000 00004340 }",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "cornerRadii",
+      "key": "cornerRadii",
+      "view": "UIDropShadowView",
+      "from": "{length = 64, bytes = 0x00000000 00004840 00000000 00004840 ... 00000000 00004340 }",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "cornerRadii",
+      "key": "cornerRadii",
+      "view": "UIView",
+      "from": "{length = 64, bytes = 0x00000000 00004840 00000000 00004840 ... 00000000 00000000 }",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "transform",
+      "key": "transform",
+      "view": "UIDropShadowView",
+      "from": "{length = 128, bytes = 0xffffffff ffffef3f 00000000 00000000 ... 00000000 0000f03f }",
+      "to": "{length = 128, bytes = 0xffffffff ffffef3f 00000000 00000000 ... 00000000 0000f03f }",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "contents",
+      "key": "contents",
+      "view": "UILabel",
+      "from": "nil",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "position",
+      "key": "position",
+      "view": "_UIGrabber",
+      "from": "NSPoint: {-8.5265128291212022e-14, 0}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.present",
+      "keyPath": "position",
+      "key": "position",
+      "view": "_UIGrabber",
+      "from": "NSPoint: {-8.5265128291212022e-14, 5.6843418860808015e-14}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIDropShadowView",
+      "from": "NSPoint: {0, 171.16666666666663}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIDropShadowView",
+      "from": "NSSize: {0, -342.33333333333331}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIDropShadowView",
+      "from": "NSSize: {0, -342.33333333333331}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIDropShadowView",
+      "from": "NSPoint: {0, -171.16666666666666}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "position",
+      "key": "position",
+      "view": "_GlassGroupView",
+      "from": "NSPoint: {0, -171.16666666666666}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "_GlassGroupView",
+      "from": "NSSize: {0, -342.33333333333331}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "position",
+      "key": "position",
+      "view": "GlassGroupLayerView",
+      "from": "NSPoint: {0, -171.16666666666669}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "GlassGroupLayerView",
+      "from": "NSSize: {0, -342.33333333333337}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "position",
+      "key": "position",
+      "view": "_UIMaterialDefinitionView",
+      "from": "NSPoint: {0, -171.16666666666669}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "_UIMaterialDefinitionView",
+      "from": "NSSize: {0, -342.33333333333337}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UISDFView",
+      "from": "NSPoint: {0, -171.16666666666669}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UISDFView",
+      "from": "NSSize: {0, -342.33333333333337}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UISDFBackdropView",
+      "from": "NSPoint: {0, -171.16666666666669}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UISDFBackdropView",
+      "from": "NSSize: {0, -342.33333333333337}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UISDFView",
+      "from": "NSPoint: {0, -171.16666666666669}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UISDFView",
+      "from": "NSSize: {0, -342.33333333333337}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIView",
+      "from": "NSPoint: {0, -171.16666666666669}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIView",
+      "from": "NSSize: {0, -342.33333333333337}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIView",
+      "from": "NSPoint: {0, -171.16666666666669}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIView",
+      "from": "NSSize: {0, -342.33333333333337}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIView",
+      "from": "NSPoint: {0, -171.16666666666666}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIView",
+      "from": "NSSize: {0, -342.33333333333331}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "position",
+      "key": "position",
+      "view": "_UIRoundedRectShadowView",
+      "from": "NSPoint: {0, -171.16666666666669}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "_UIRoundedRectShadowView",
+      "from": "NSSize: {0, -342.33333333333337}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "position",
+      "key": "position",
+      "view": "_UIGrabber",
+      "from": "NSPoint: {0, -342.33333333333331}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "cornerRadii",
+      "key": "cornerRadii",
+      "view": "_GlassGroupView",
+      "from": "{length = 64, bytes = 0xab7024a5 75194c40 ab7024a5 75194c40 ... 00000000 00004340 }",
+      "to": "{length = 64, bytes = 0x00000000 00004f40 00000000 00004f40 ... 00000000 00004340 }",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "cornerRadii",
+      "key": "cornerRadii",
+      "view": "UIDropShadowView",
+      "from": "{length = 64, bytes = 0xab7024a5 75194c40 ab7024a5 75194c40 ... 00000000 00004340 }",
+      "to": "{length = 64, bytes = 0x00000000 00004f40 00000000 00004f40 ... 00000000 00004340 }",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "cornerRadii",
+      "key": "cornerRadii",
+      "view": "UIView",
+      "from": "{length = 64, bytes = 0xab7024a5 75194c40 ab7024a5 75194c40 ... 00000000 00000000 }",
+      "to": "{length = 64, bytes = 0x00000000 00004f40 00000000 00004f40 ... 00000000 00000000 }",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "backgroundColor",
+      "key": "backgroundColor",
+      "view": "UIDropShadowView",
+      "from": "<CGColor 0x10908cde0> [<CGColorSpace 0x1054cc600> (kCGColorSpaceICCBased; kCGColorSpaceModelMonochrome; Generic Gray Gamma 2.2 Profile; extended range)] ( 1 0 )",
+      "to": "<CGColor 0x1054f8840> [<CGColorSpace 0x1054cc600> (kCGColorSpaceICCBased; kCGColorSpaceModelMonochrome; Generic Gray Gamma 2.2 Profile; extended range)] ( 1 1 )",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "transform",
+      "key": "transform",
+      "view": "UIDropShadowView",
+      "from": "{length = 128, bytes = 0x06a38043 f3b9ee3f 00000000 00000000 ... 00000000 0000f03f }",
+      "to": "{length = 128, bytes = 0x00000000 0000f03f 00000000 00000000 ... 00000000 0000f03f }",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "filters.vibrantColorMatrix.inputColorMatrix",
+      "key": "filters.vibrantColorMatrix.inputColorMatrix",
+      "view": "UILabel",
+      "from": "{length = 80, bytes = 0x0000803f 00000000 00000000 00000000 ... 0000803f 00000000 }",
+      "to": "{length = 80, bytes = 0x0000803f 00000000 00000000 00000000 ... 0000803f 00000000 }",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIDropShadowView",
+      "from": "NSPoint: {0, -171.16666666666663}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIDropShadowView",
+      "from": "NSSize: {0, 342.33333333333331}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIDropShadowView",
+      "from": "NSPoint: {0, 171.16666666666666}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIDropShadowView",
+      "from": "NSSize: {0, 342.33333333333331}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIView",
+      "from": "NSPoint: {0, 171.16666666666669}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIView",
+      "from": "NSSize: {0, 342.33333333333337}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIView",
+      "from": "NSPoint: {0, 171.16666666666669}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIView",
+      "from": "NSSize: {0, 342.33333333333337}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIView",
+      "from": "NSPoint: {0, 171.16666666666669}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIView",
+      "from": "NSSize: {0, 342.33333333333337}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "position",
+      "key": "position",
+      "view": "_UIRoundedRectShadowView",
+      "from": "NSPoint: {0, 171.16666666666669}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "_UIRoundedRectShadowView",
+      "from": "NSSize: {0, 342.33333333333337}",
+      "to": "NSSize: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "position",
+      "key": "position",
+      "view": "_UIGrabber",
+      "from": "NSPoint: {0, 342.33333333333331}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "cornerRadii",
+      "key": "cornerRadii",
+      "view": "UIDropShadowView",
+      "from": "{length = 64, bytes = 0x00000000 00004f40 00000000 00004f40 ... 00000000 00004340 }",
+      "to": "{length = 64, bytes = 0xab7024a5 75194c40 ab7024a5 75194c40 ... 00000000 00004340 }",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "cornerRadii",
+      "key": "cornerRadii",
+      "view": "UIView",
+      "from": "{length = 64, bytes = 0x00000000 00004f40 00000000 00004f40 ... 00000000 00000000 }",
+      "to": "{length = 64, bytes = 0xab7024a5 75194c40 ab7024a5 75194c40 ... 00000000 00000000 }",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "backgroundColor",
+      "key": "backgroundColor",
+      "view": "UIDropShadowView",
+      "from": "<CGColor 0x1054f8840> [<CGColorSpace 0x1054cc600> (kCGColorSpaceICCBased; kCGColorSpaceModelMonochrome; Generic Gray Gamma 2.2 Profile; extended range)] ( 1 1 )",
+      "to": "<CGColor 0x10908c540> [<CGColorSpace 0x1054cc600> (kCGColorSpaceICCBased; kCGColorSpaceModelMonochrome; Generic Gray Gamma 2.2 Profile; extended range)] ( 1 0 )",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "transform",
+      "key": "transform",
+      "view": "UIDropShadowView",
+      "from": "{length = 128, bytes = 0x7fa0474a c8a9f03f 00000000 00000000 ... 00000000 0000f03f }",
+      "to": "{length = 128, bytes = 0xffffffff ffffef3f 00000000 00000000 ... 00000000 0000f03f }",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "effect.maximum",
+      "key": "effect.maximum",
+      "view": "UISDFView",
+      "from": "34.46388080728225",
+      "to": "34.46388080728225",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "effect.curvature",
+      "key": "effect.curvature",
+      "view": "UISDFView",
+      "from": "0.7",
+      "to": "0.7",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "contents",
+      "key": "contents",
+      "view": "UILabel",
+      "from": "nil",
+      "to": "<CABackingStore 0x109073a00 (buffer [1206 72] A8) (buffer [1206 72] A8)>",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "filters.vibrantColorMatrix.inputColorMatrix",
+      "key": "filters.vibrantColorMatrix.inputColorMatrix",
+      "view": "UILabel",
+      "from": "{length = 80, bytes = 0x0000803f 00000000 00000000 00000000 ... 0000803f 00000000 }",
+      "to": "{length = 80, bytes = 0x0000803f 00000000 00000000 00000000 ... 0000803f 00000000 }",
+      "mass": 1,
+      "stiffness": 333.3333332805039,
+      "damping": 36.51483716411749,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 1.0,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 1.0
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIDropShadowView",
+      "from": "NSPoint: {0, -458.97346600331673}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIDropShadowView",
+      "from": "NSSize: {5.6843418860808015e-14, 0}",
+      "to": "NSSize: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "position",
+      "key": "position",
+      "view": "UIDropShadowView",
+      "from": "NSPoint: {2.8421709430404007e-14, 0}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "UIDropShadowView",
+      "from": "NSSize: {5.6843418860808015e-14, 0}",
+      "to": "NSSize: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "position",
+      "key": "position",
+      "view": "_GlassGroupView",
+      "from": "NSPoint: {2.8421709430404007e-14, 0}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "_GlassGroupView",
+      "from": "NSSize: {5.6843418860808015e-14, 0}",
+      "to": "NSSize: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "position",
+      "key": "position",
+      "view": "GlassGroupLayerView",
+      "from": "NSPoint: {0, 2.8421709430404007e-14}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "GlassGroupLayerView",
+      "from": "NSSize: {0, 5.6843418860808015e-14}",
+      "to": "NSSize: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "position",
+      "key": "position",
+      "view": "_UIMaterialDefinitionView",
+      "from": "NSPoint: {0, 2.8421709430404007e-14}",
+      "to": "NSPoint: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "bounds.size",
+      "key": "bounds.size",
+      "view": "_UIMaterialDefinitionView",
+      "from": "NSSize: {0, 5.6843418860808015e-14}",
+      "to": "NSSize: {0, 0}",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "filters.glassBackground.inputShadowHeight",
+      "key": "filters.glassBackground.inputShadowHeight",
+      "view": "UISDFBackdropView",
+      "from": "160.8",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "filters.glassBackground.inputBlurDistance0",
+      "key": "filters.glassBackground.inputBlurDistance0",
+      "view": "UISDFBackdropView",
+      "from": "-201",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "effect.maximum",
+      "key": "effect.maximum",
+      "view": "UISDFView",
+      "from": "34.46388080728225",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "backgroundColor",
+      "key": "backgroundColor",
+      "view": "UIView",
+      "from": "nil",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "backgroundColor",
+      "key": "backgroundColor",
+      "view": "UIDimmingView",
+      "from": "<CGColor 0x1055221b0> [<CGColorSpace 0x1054cc6c0> (kCGColorSpaceICCBased; kCGColorSpaceModelRGB; sRGB IEC61966-2.1; extended range)] headroom unknown ( 0 0 0 0.2 )",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "cornerRadii",
+      "key": "cornerRadii",
+      "view": "_GlassGroupView",
+      "from": "{length = 64, bytes = 0xab7024a5 75194c40 ab7024a5 75194c40 ... 00000000 00004340 }",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "cornerRadii",
+      "key": "cornerRadii",
+      "view": "UIDropShadowView",
+      "from": "{length = 64, bytes = 0xab7024a5 75194c40 ab7024a5 75194c40 ... 00000000 00004340 }",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "cornerRadii",
+      "key": "cornerRadii",
+      "view": "UIView",
+      "from": "{length = 64, bytes = 0xab7024a5 75194c40 ab7024a5 75194c40 ... 00000000 00000000 }",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "contents",
+      "key": "contents",
+      "view": "UILabel",
+      "from": "nil",
+      "to": "nil",
+      "mass": 3,
+      "stiffness": 1000,
+      "damping": 500,
+      "initialVelocity": 0,
+      "settlingDuration": 0.6,
+      "compose": {
+        "dampingRatio": 4.5644,
+        "stiffness": 333.333
+      },
+      "swiftui": {
+        "response": 0.3441,
+        "dampingFraction": 4.5644
+      }
+    }
+  ],
+  "tweens": [
+    {
+      "marker": "sheet.present",
+      "keyPath": "uiFractionalProgress",
+      "key": "UIPacingAnimationForAnimatorsKey",
+      "view": "UIDropShadowView",
+      "from": "0",
+      "to": "100",
+      "durationMs": 400,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "sheet.medium->large",
+      "keyPath": "uiFractionalProgress",
+      "key": "UIPacingAnimationForAnimatorsKey",
+      "view": "UIDropShadowView",
+      "from": "0",
+      "to": "100",
+      "durationMs": 506,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "sheet.large->medium",
+      "keyPath": "uiFractionalProgress",
+      "key": "UIPacingAnimationForAnimatorsKey",
+      "view": "UIDropShadowView",
+      "from": "0",
+      "to": "100",
+      "durationMs": 506,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    },
+    {
+      "marker": "sheet.dismiss",
+      "keyPath": "uiFractionalProgress",
+      "key": "UIPacingAnimationForAnimatorsKey",
+      "view": "UIDropShadowView",
+      "from": "0",
+      "to": "100",
+      "durationMs": 400,
+      "bezier": [
+        0.42,
+        0,
+        0.58,
+        1
+      ]
+    }
+  ]
+}

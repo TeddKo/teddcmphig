@@ -1,0 +1,56 @@
+{
+ "id": "alert.three.light",
+ "canvas": {
+  "w": 402,
+  "h": 874
+ },
+ "density": 3,
+ "background": "systemGroupedBackground",
+ "appearance": "light",
+ "elements": [
+  {
+   "id": "alert.three.light",
+   "kind": "alert",
+   "component": "swiftui-alert",
+   "params": {
+    "title": "Save changes?",
+    "message": "Your edits will be lost if you do not save them.",
+    "buttons": [
+     {
+      "title": "Cancel",
+      "role": "cancel"
+     },
+     {
+      "title": "Delete",
+      "role": "destructive"
+     },
+     {
+      "title": "Save"
+     }
+    ]
+   },
+   "frame": [
+    0,
+    0,
+    402,
+    874
+   ],
+   "text": false
+  },
+  {
+   "id": "card",
+   "kind": "presentation-card",
+   "frame": [
+    41,
+    309,
+    320,
+    284
+   ],
+   "text": true,
+   "fillPoint": [
+    201.0,
+    315
+   ]
+  }
+ ]
+}

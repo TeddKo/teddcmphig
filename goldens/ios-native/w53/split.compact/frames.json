@@ -1,0 +1,26 @@
+{
+  "canvas" : {
+    "h" : 874,
+    "w" : 402
+  },
+  "density" : 2,
+  "elements" : [
+    {
+      "frame" : [
+        0,
+        0,
+        402,
+        874
+      ],
+      "id" : "split",
+      "intrinsic" : [
+        -1,
+        -1
+      ]
+    }
+  ],
+  "id" : "split.compact",
+  "skipped" : [
+
+  ]
+}

@@ -1,0 +1,123 @@
+package io.tedd.cmp.hig.components.presentation
+
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.WindowInsets
+import io.tedd.cmp.hig.components.foundation.HigAnchor
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import io.tedd.cmp.hig.components.foundation.higElevationShadow
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import io.tedd.cmp.hig.components.foundation.HigGlassShape
+import io.tedd.cmp.hig.components.foundation.HigOverlay
+import io.tedd.cmp.hig.tokens.material.HigMaterial
+import io.tedd.cmp.hig.tokens.motion.MotionToken
+import kotlin.math.roundToInt
+
+private val PopoverShadow = Color.Black.copy(alpha = 0.15f)
+
+/**
+ * iOS 26 팝오버(`.popover`). iOS 26 은 화살표 없는 둥근 글래스 상자라 꼬리는 그리지 않는다(실측: goldens/reports/popover.md) —
+ * [arrowEdge] 는 상자가 앵커의 어느 쪽에 놓이는지만 정한다([PopoverEdge.Top] = 앵커 아래). 자리가 없으면 반대편으로 뒤집고 화면 안으로 민다.
+ * 콤팩트 폭(< 600dp)에서는 [compactAdaptation] = Sheet 면 [HigSheet](detent medium/large)로 적응한다(HIG).
+ * 바깥 탭/뒤로가기/Esc = [onDismissRequest]. [content] 둘레에는 iOS 와 같이 13.5dp 안쪽 여백이 더해진다(콘텐츠 자체 여백은 호출 측).
+ */
+@Composable
+fun HigPopover(
+    visible: Boolean,
+    onDismissRequest: () -> Unit,
+    anchor: HigAnchor,
+    modifier: Modifier = Modifier,
+    arrowEdge: PopoverEdge = PopoverEdge.Top,
+    width: Dp = Dp.Unspecified,
+    compactAdaptation: PopoverCompactAdaptation = PopoverCompactAdaptation.Sheet,
+    content: @Composable () -> Unit,
+) {
+    val inset: @Composable () -> Unit = { Box(Modifier.padding(PopoverMetrics.ContentInset.dp)) { content() } }
+    val windowWidthDp = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp().value }
+    if (!usesPopover(windowWidthDp, compactAdaptation)) {
+        if (visible) {
+            val state = rememberHigSheetState(SheetDetent.Medium, listOf(SheetDetent.Medium, SheetDetent.Large))
+            HigSheet(state, onDismissRequest, modifier) { inset() }
+        }
+        return
+    }
+    val presence = rememberPresence(visible, MotionToken.PopoverOpen, MotionToken.PopoverClose)
+    HigOverlay(presence.registered, onDismissRequest, scrim = null, dismissOnScrimTap = true) {
+        PopoverPositioner(anchor.placedBounds, arrowEdge) {
+            PopoverCard(modifier.then(if (width != Dp.Unspecified) Modifier.width(width) else Modifier), presence.progress, arrowEdge, inset)
+        }
+    }
+}
+
+@Composable
+internal fun PopoverCard(modifier: Modifier, progress: Float, edge: PopoverEdge, content: @Composable () -> Unit) {
+    val origin = when (edge) {
+        PopoverEdge.Top -> TransformOrigin(0.5f, 0f)
+        PopoverEdge.Bottom -> TransformOrigin(0.5f, 1f)
+        PopoverEdge.Leading -> TransformOrigin(0f, 0.5f)
+        PopoverEdge.Trailing -> TransformOrigin(1f, 0.5f)
+    }
+    Box(
+        modifier
+            .graphicsLayer {
+                val s = 0.9f + 0.1f * progress
+                alpha = progress.coerceIn(0f, 1f); scaleX = s; scaleY = s; transformOrigin = origin
+            }
+            .higElevationShadow(40.dp, RoundedCornerShape(PopoverMetrics.Radius.dp), PopoverShadow, PopoverShadow)
+            .higPanel(HigGlassShape.Rounded(PopoverMetrics.Radius.dp), HigMaterial.GlassPopover)
+            .semantics { isTraversalGroup = true },
+    ) { content() }
+}
+
+/** 오버레이 전체 크기 안에 [content] 를 창 좌표 [anchor] 기준으로 놓는다. [anchor] 가 null 이면 가운데. */
+@Composable
+internal fun PopoverPositioner(anchor: Rect?, edge: PopoverEdge, content: @Composable () -> Unit) {
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    var origin by remember { mutableStateOf(Offset.Zero) }
+    Layout(content, Modifier.windowInsetsPadding(WindowInsets.safeDrawing).fillMaxSize().onGloballyPositioned { origin = it.positionInWindow() }) { ms, c ->
+        val margin = PopoverMetrics.Margin.dp.toPx()
+        val child = ms.first().measure(c.copy(minWidth = 0, minHeight = 0, maxWidth = (c.maxWidth - 2 * margin).roundToInt().coerceAtLeast(0), maxHeight = (c.maxHeight - 2 * margin).roundToInt().coerceAtLeast(0)))
+        val size = Size(child.width.toFloat(), child.height.toFloat())
+        val container = Size(c.maxWidth.toFloat(), c.maxHeight.toFloat())
+        val at = if (anchor == null) {
+            IntOffset(((container.width - size.width) / 2).roundToInt(), ((container.height - size.height) / 2).roundToInt())
+        } else {
+            val r = placePopover(anchor.translate(-origin), size, container, edge, rtl, margin, PopoverMetrics.Gap.dp.toPx()).rect
+            IntOffset(r.left.roundToInt(), r.top.roundToInt())
+        }
+        layout(c.maxWidth, c.maxHeight) { child.place(at) }
+    }
+}

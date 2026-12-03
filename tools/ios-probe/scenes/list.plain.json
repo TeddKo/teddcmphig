@@ -1,0 +1,73 @@
+{
+ "id": "list.plain",
+ "canvas": {
+  "w": 402,
+  "h": 874
+ },
+ "density": 3,
+ "background": "systemBackground",
+ "elements": [
+  {
+   "id": "list",
+   "kind": "list",
+   "component": "swiftui-list",
+   "params": {
+    "style": "plain",
+    "sections": [
+     {
+      "header": "Header",
+      "rows": [
+       {
+        "kind": "text",
+        "title": "First row"
+       },
+       {
+        "kind": "chevron",
+        "title": "Second row"
+       },
+       {
+        "kind": "toggle",
+        "title": "Toggle row",
+        "on": true
+       }
+      ]
+     },
+     {
+      "rows": [
+       {
+        "kind": "value",
+        "title": "Value row",
+        "value": "Detail"
+       },
+       {
+        "kind": "check",
+        "title": "Checked row"
+       }
+      ]
+     },
+     {
+      "header": "Another section",
+      "footer": "Footer text for section",
+      "rows": [
+       {
+        "kind": "icon",
+        "title": "Icon row"
+       },
+       {
+        "kind": "text",
+        "title": "Last row"
+       }
+      ]
+     }
+    ]
+   },
+   "frame": [
+    0,
+    100,
+    402,
+    600
+   ],
+   "text": true
+  }
+ ]
+}

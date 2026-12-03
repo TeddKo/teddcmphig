@@ -1,0 +1,66 @@
+{
+ "id": "datepicker",
+ "canvas": {
+  "w": 402,
+  "h": 874
+ },
+ "density": 3,
+ "background": "systemBackground",
+ "elements": [
+  {
+   "id": "inline",
+   "kind": "datepicker-inline",
+   "component": "datepicker",
+   "params": {
+    "style": "inline",
+    "mode": "date",
+    "date": "2026-11-20T09:41:00Z"
+   },
+   "frame": [
+    16,
+    80,
+    370,
+    360
+   ],
+   "text": true
+  },
+  {
+   "id": "compact",
+   "kind": "datepicker-compact",
+   "component": "datepicker",
+   "params": {
+    "style": "compact",
+    "mode": "dateAndTime",
+    "date": "2026-11-20T09:41:00Z"
+   },
+   "frame": [
+    16,
+    520,
+    215.67,
+    36.33
+   ],
+   "text": true
+  },
+  {
+   "id": "wheels",
+   "kind": "datepicker-wheels",
+   "component": "datepicker",
+   "params": {
+    "style": "wheels",
+    "mode": "date",
+    "date": "2026-11-20T09:41:00Z"
+   },
+   "frame": [
+    41,
+    590,
+    320,
+    216
+   ],
+   "text": true,
+   "fillPoint": [
+    60,
+    698
+   ]
+  }
+ ]
+}

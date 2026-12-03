@@ -1,0 +1,27 @@
+{
+ "id": "list.uikit.normal",
+ "canvas": {
+  "w": 402,
+  "h": 874
+ },
+ "density": 3,
+ "background": "systemGroupedBackground",
+ "elements": [
+  {
+   "id": "ul",
+   "kind": "list",
+   "component": "uikit-list",
+   "params": {
+    "rows": 3,
+    "highlight": -1
+   },
+   "frame": [
+    0,
+    100,
+    402,
+    300
+   ],
+   "text": true
+  }
+ ]
+}

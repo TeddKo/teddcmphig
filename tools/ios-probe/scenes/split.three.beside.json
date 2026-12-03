@@ -1,0 +1,1 @@
+{"id":"split.three.beside","canvas":{"w":820,"h":1180},"density":2,"background":"systemBackground","elements":[{"id":"split","kind":"splitview","component":"uikit-splitview","params":{"columns":3,"mode":"beside","select":1},"frame":[0,0,820,1180],"text":true}]}

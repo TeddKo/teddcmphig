@@ -1,0 +1,26 @@
+{
+ "id": "refresh.sweep",
+ "canvas": {
+  "w": 402,
+  "h": 874
+ },
+ "density": 3,
+ "background": "systemGroupedBackground",
+ "elements": [
+  {
+   "id": "tv",
+   "kind": "refresh",
+   "component": "uikit-refresh",
+   "params": {
+    "sweep": true
+   },
+   "frame": [
+    0,
+    0,
+    402,
+    874
+   ],
+   "text": true
+  }
+ ]
+}

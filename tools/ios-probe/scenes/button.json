@@ -1,0 +1,421 @@
+{
+ "id": "button",
+ "canvas": {
+  "w": 402,
+  "h": 874
+ },
+ "density": 3,
+ "background": "systemBackground",
+ "elements": [
+  {
+   "id": "filled.small",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "filled",
+    "size": "small",
+    "title": "Button"
+   },
+   "frame": [
+    20,
+    70,
+    65.667,
+    28
+   ],
+   "text": true
+  },
+  {
+   "id": "filled.medium",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "filled",
+    "size": "medium",
+    "title": "Button"
+   },
+   "frame": [
+    145,
+    70,
+    75,
+    34.333
+   ],
+   "text": true
+  },
+  {
+   "id": "filled.large",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "filled",
+    "size": "large",
+    "title": "Button"
+   },
+   "frame": [
+    270,
+    70,
+    91,
+    50.333
+   ],
+   "text": true
+  },
+  {
+   "id": "tinted.small",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "tinted",
+    "size": "small",
+    "title": "Button"
+   },
+   "frame": [
+    20,
+    145,
+    65.667,
+    28
+   ],
+   "text": true
+  },
+  {
+   "id": "tinted.medium",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "tinted",
+    "size": "medium",
+    "title": "Button"
+   },
+   "frame": [
+    145,
+    145,
+    75,
+    34.333
+   ],
+   "text": true
+  },
+  {
+   "id": "tinted.large",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "tinted",
+    "size": "large",
+    "title": "Button"
+   },
+   "frame": [
+    270,
+    145,
+    91,
+    50.333
+   ],
+   "text": true
+  },
+  {
+   "id": "gray.small",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "gray",
+    "size": "small",
+    "title": "Button"
+   },
+   "frame": [
+    20,
+    220,
+    65.667,
+    28
+   ],
+   "text": true
+  },
+  {
+   "id": "gray.medium",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "gray",
+    "size": "medium",
+    "title": "Button"
+   },
+   "frame": [
+    145,
+    220,
+    75,
+    34.333
+   ],
+   "text": true
+  },
+  {
+   "id": "gray.large",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "gray",
+    "size": "large",
+    "title": "Button"
+   },
+   "frame": [
+    270,
+    220,
+    91,
+    50.333
+   ],
+   "text": true
+  },
+  {
+   "id": "plain.small",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "plain",
+    "size": "small",
+    "title": "Button"
+   },
+   "frame": [
+    20,
+    295,
+    65.667,
+    28
+   ],
+   "text": true
+  },
+  {
+   "id": "plain.medium",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "plain",
+    "size": "medium",
+    "title": "Button"
+   },
+   "frame": [
+    145,
+    295,
+    75,
+    34.333
+   ],
+   "text": true
+  },
+  {
+   "id": "plain.large",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "plain",
+    "size": "large",
+    "title": "Button"
+   },
+   "frame": [
+    270,
+    295,
+    91,
+    50.333
+   ],
+   "text": true
+  },
+  {
+   "id": "glass.small",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "glass",
+    "size": "small",
+    "title": "Button"
+   },
+   "frame": [
+    20,
+    370,
+    65.667,
+    28
+   ],
+   "text": true
+  },
+  {
+   "id": "glass.medium",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "glass",
+    "size": "medium",
+    "title": "Button"
+   },
+   "frame": [
+    145,
+    370,
+    75,
+    34.333
+   ],
+   "text": true
+  },
+  {
+   "id": "glass.large",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "glass",
+    "size": "large",
+    "title": "Button"
+   },
+   "frame": [
+    270,
+    370,
+    91,
+    50.333
+   ],
+   "text": true
+  },
+  {
+   "id": "prominentGlass.small",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "prominentGlass",
+    "size": "small",
+    "title": "Button"
+   },
+   "frame": [
+    20,
+    445,
+    65.667,
+    28
+   ],
+   "text": true
+  },
+  {
+   "id": "prominentGlass.medium",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "prominentGlass",
+    "size": "medium",
+    "title": "Button"
+   },
+   "frame": [
+    145,
+    445,
+    75,
+    34.333
+   ],
+   "text": true
+  },
+  {
+   "id": "prominentGlass.large",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "prominentGlass",
+    "size": "large",
+    "title": "Button"
+   },
+   "frame": [
+    270,
+    445,
+    91,
+    50.333
+   ],
+   "text": true
+  },
+  {
+   "id": "filled.destructive",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "filled",
+    "size": "medium",
+    "destructive": true
+   },
+   "frame": [
+    20,
+    520,
+    75,
+    34.333
+   ],
+   "text": true
+  },
+  {
+   "id": "tinted.destructive",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "tinted",
+    "size": "medium",
+    "destructive": true
+   },
+   "frame": [
+    145,
+    520,
+    75,
+    34.333
+   ],
+   "text": true
+  },
+  {
+   "id": "filled.disabled",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "filled",
+    "size": "medium",
+    "disabled": true
+   },
+   "frame": [
+    270,
+    520,
+    75,
+    34.333
+   ],
+   "text": true
+  },
+  {
+   "id": "glass.icon",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "glass",
+    "size": "medium",
+    "symbol": "chevron.backward",
+    "iconOnly": true
+   },
+   "frame": [
+    20,
+    595,
+    34.333,
+    34.333
+   ],
+   "text": false
+  },
+  {
+   "id": "prominentGlass.icon",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "prominentGlass",
+    "size": "large",
+    "symbol": "plus",
+    "iconOnly": true
+   },
+   "frame": [
+    145,
+    595,
+    50.333,
+    50.333
+   ],
+   "text": false
+  },
+  {
+   "id": "filled.iconLabel",
+   "kind": "button",
+   "component": "button",
+   "params": {
+    "style": "filled",
+    "size": "medium",
+    "symbol": "plus"
+   },
+   "frame": [
+    270,
+    595,
+    98,
+    34.333
+   ],
+   "text": true
+  }
+ ]
+}

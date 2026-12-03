@@ -1,0 +1,139 @@
+{
+ "id": "shapes",
+ "canvas": {
+  "w": 402,
+  "h": 874
+ },
+ "density": 3,
+ "background": "white",
+ "elements": [
+  {
+   "id": "s64r10",
+   "kind": "shape",
+   "component": "shape",
+   "params": {
+    "radius": 10,
+    "curve": "continuous"
+   },
+   "frame": [
+    20,
+    70,
+    64,
+    64
+   ],
+   "text": false
+  },
+  {
+   "id": "s120r20",
+   "kind": "shape",
+   "component": "shape",
+   "params": {
+    "radius": 20,
+    "curve": "continuous"
+   },
+   "frame": [
+    110,
+    70,
+    120,
+    120
+   ],
+   "text": false
+  },
+  {
+   "id": "s130x100r26",
+   "kind": "shape",
+   "component": "shape",
+   "params": {
+    "radius": 26,
+    "curve": "continuous"
+   },
+   "frame": [
+    260,
+    70,
+    130,
+    100
+   ],
+   "text": false
+  },
+  {
+   "id": "s160r40",
+   "kind": "shape",
+   "component": "shape",
+   "params": {
+    "radius": 40,
+    "curve": "continuous"
+   },
+   "frame": [
+    20,
+    220,
+    160,
+    160
+   ],
+   "text": false
+  },
+  {
+   "id": "s100r50",
+   "kind": "shape",
+   "component": "shape",
+   "params": {
+    "radius": 50,
+    "curve": "continuous"
+   },
+   "frame": [
+    210,
+    220,
+    100,
+    100
+   ],
+   "text": false
+  },
+  {
+   "id": "s120x60r40",
+   "kind": "shape",
+   "component": "shape",
+   "params": {
+    "radius": 40,
+    "curve": "continuous"
+   },
+   "frame": [
+    20,
+    420,
+    120,
+    60
+   ],
+   "text": false
+  },
+  {
+   "id": "s340x200r100",
+   "kind": "shape",
+   "component": "shape",
+   "params": {
+    "radius": 100,
+    "curve": "continuous"
+   },
+   "frame": [
+    30,
+    520,
+    340,
+    200
+   ],
+   "text": false
+  },
+  {
+   "id": "s60r8",
+   "kind": "shape",
+   "component": "shape",
+   "params": {
+    "radius": 8,
+    "curve": "continuous"
+   },
+   "frame": [
+    160,
+    430,
+    60,
+    60
+   ],
+   "text": false
+  }
+ ]
+}
