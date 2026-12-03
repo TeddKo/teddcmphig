@@ -77,7 +77,7 @@ fun CatalogApp(scene: String? = null, variant: String? = null) {
                     HigNavigationStack(nav) { s ->
                         val bottom = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
                         when (s) {
-                            Screen.Home -> Box(Modifier.background(HigTheme.colors.systemGroupedBackground).then(bottom)) {
+                            Screen.Home -> Box(Modifier.fillMaxSize().background(HigTheme.colors.systemGroupedBackground)) {
                                 CatalogHome(onOpen = { nav.push(Screen.Page(it)) }, onSettings = { nav.push(Screen.Settings) })
                             }
                             Screen.Settings -> Box(bottom) { SettingsScreen(settings, onBack = nav::pop) }

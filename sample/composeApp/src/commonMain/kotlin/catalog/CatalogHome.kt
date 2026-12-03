@@ -1,10 +1,8 @@
 package io.tedd.cmp.hig.sample.catalog
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -17,6 +15,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import io.tedd.cmp.hig.components.foundation.HigScaffold
+import io.tedd.cmp.hig.components.navigation.HigNavigationBar
 import io.tedd.cmp.hig.components.foundation.HigText
 import io.tedd.cmp.hig.components.foundation.HigTheme
 import io.tedd.cmp.hig.components.foundation.higTouchTarget
@@ -39,19 +39,28 @@ fun CatalogHome(onOpen: (CatalogEntry) -> Unit, onSettings: () -> Unit) {
     val shown = remember(query) { CatalogEntries.filter { it.matches(query) } }
     val listState = rememberLazyListState()
     LaunchedEffect(query) { listState.scrollToItem(0) }
-    Column(Modifier.fillMaxSize()) {
-        Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            HigText("Catalog", Modifier.weight(1f), style = HigTextStyle.LargeTitle, emphasized = true)
-            Box(
-                Modifier.higDimClickable(debounce = true, onClick = onSettings).higTouchTarget().padding(horizontal = 8.dp),
-                contentAlignment = Alignment.Center,
-            ) { HigText("Settings", color = c.accent) }
-        }
-        HigSearchField(
-            search, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), placeholder = "Search 52 components",
-            active = searching, onActiveChange = { searching = it }, style = HigSearchFieldStyle.Fill,
-        )
-        HigList(Modifier.fillMaxWidth().weight(1f), state = listState) {
+    HigScaffold(
+        Modifier.fillMaxSize(),
+        topBar = {
+            HigNavigationBar(
+                "Catalog", windowInsets = WindowInsets(0),
+                trailing = {
+                    Box(
+                        Modifier.higDimClickable(debounce = true, onClick = onSettings).higTouchTarget().padding(horizontal = 8.dp),
+                        contentAlignment = Alignment.Center,
+                    ) { HigText("Settings", color = c.accent) }
+                },
+            )
+        },
+        background = c.systemGroupedBackground,
+    ) { pad ->
+        HigList(Modifier.fillMaxSize(), state = listState, contentPadding = pad) {
+            item("search") {
+                HigSearchField(
+                    search, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), placeholder = "Search 52 components",
+                    active = searching, onActiveChange = { searching = it }, style = HigSearchFieldStyle.Fill,
+                )
+            }
             if (shown.isEmpty()) item("empty") { HigText("No results", Modifier.padding(20.dp), color = c.secondaryLabel) }
             for (category in CatalogCategory.entries) {
                 val rows = shown.filter { it.category == category }
