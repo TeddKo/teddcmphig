@@ -127,6 +127,8 @@ object GlassPresets {
 
     private val dialogCache = HashMap<Pair<Boolean, CornerRadii>, GlassSpec>()
     private val panelCache = HashMap<CornerRadii, GlassSpec>()
+    private val sheetCache = HashMap<CornerRadii, GlassSpec>()
+    private val SheetSaturate = Adjust(0f, 1f, 1.87f)
 
     /** 버튼·내비게이션 바 그룹·툴바·검색 필드(부록 B). */
     fun button(): GlassSpec = button
@@ -159,6 +161,13 @@ object GlassPresets {
     fun panel(shape: CornerRadii): GlassSpec = panelCache.getOrPut(shape) {
         GlassSpec(
             shape, BodyEffects(Saturate, 4f, Lens(16f, 32f, 0f, false)), flatRim(), outerShadow(24f, 4f, 0.1f, 1f), null,
+        )
+    }
+
+    /** 시트 떠 있는 detent: iOS 26.5 `UISheetPresentationController` medium 을 줄무늬 배경 위에서 실측(면 가장자리 번짐 σ 약 6.3pt = 블러 9.5, 채도 1.87)한 패널. */
+    fun sheetPanel(shape: CornerRadii): GlassSpec = sheetCache.getOrPut(shape) {
+        GlassSpec(
+            shape, BodyEffects(SheetSaturate, 9.5f, Lens(16f, 32f, 0f, false)), flatRim(), outerShadow(24f, 4f, 0.1f, 1f), null,
         )
     }
 

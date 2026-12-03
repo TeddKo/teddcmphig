@@ -371,7 +371,7 @@ private fun sheetBottomRadius(floating: Float, flush: Boolean): Float =
 private fun floating(state: HigSheetState, m: SheetMetrics): Float = state.floatingFor(m)
 
 /**
- * 면: F17 패널 글래스. 형상은 [floating] 에 따라 위 48 -> 38, 아래 48 -> 62 로 변하고(2px 키 이내 양자화로 스펙 재사용),
+ * 면: 시트 전용 패널 글래스([GlassPresets.sheetPanel], 블러 σ 약 6.3pt·채도 1.87·[HigMaterials.sheetSurface] 면색). 형상은 [floating] 에 따라 위 48 -> 38, 아래 48 -> 62 로 변하고(2px 키 이내 양자화로 스펙 재사용),
  * 면색 위에 [floating] 이 줄수록 진해지는 불투명 systemBackground 를 덧그린다. 내용은 격리된 자식이라 본체가 재기록돼도 내용 draw 는 돌지 않는다.
  * 시트 면은 export 로 내보내져 시트 안 글래스가 페이지와 함께 읽는다.
  */
@@ -398,8 +398,8 @@ private fun BoxScope.SheetSurface(
         )
         return
     }
-    val memo = remember { RadiiSpecMemo { GlassPresets.panel(it) } }
-    val panel = remember(dark) { HigMaterials.panelSurface(dark) }
+    val memo = remember { RadiiSpecMemo { GlassPresets.sheetPanel(it) } }
+    val panel = remember(dark) { HigMaterials.sheetSurface(dark) }
     val step = 2f / density
     val spec: (Float) -> GlassSpec = remember(memo, flush, density, m) {
         { _ ->
@@ -408,7 +408,7 @@ private fun BoxScope.SheetSurface(
         }
     }
     val prewarmSpecs = remember(flush, density) {
-        val prewarmMemo = RadiiSpecMemo { GlassPresets.panel(it) }
+        val prewarmMemo = RadiiSpecMemo { GlassPresets.sheetPanel(it) }
         sheetPrewarmFloatings(
             sheetTopRadius(0f), sheetTopRadius(1f), sheetBottomRadius(0f, flush), sheetBottomRadius(1f, flush), step,
         ).map { prewarmMemo.at(sheetTopRadius(it), sheetBottomRadius(it, flush), step) }.distinct()
