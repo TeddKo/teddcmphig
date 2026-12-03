@@ -17,7 +17,7 @@ fun main(args: Array<String>) {
 private fun run(args: Array<String>) = application {
     val icon = BitmapPainter(useResource("icon.png", ::loadImageBitmap))
     val scene = args.firstOrNull()?.let { if (it.endsWith(".json")) File(it).readText() else it }
-    Window(onCloseRequest = ::exitApplication, title = "tedcmphig", icon = icon) {
+    Window(onCloseRequest = ::exitApplication, title = "teddcmphig", icon = icon) {
         HigTheme { CatalogApp(scene, args.getOrNull(1)) }
     }
 }

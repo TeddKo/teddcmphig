@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="docs/assets/logo.svg" alt="tedcmphig" width="420">
+<img src="docs/assets/logo.svg" alt="teddcmphig app icon" width="160">
+
+# teddcmphig
 
 **Compose Multiplatform 용 iOS 26 "Liquid Glass" 엔진과 Apple HIG 스타일 컴포넌트.**
 
@@ -10,11 +12,11 @@
 
 [English](README.md) | 한국어
 
-<img src="docs/assets/hero.png" alt="HigTabBar, HigSearchField and HigSheet rendered by tedcmphig on Android" width="860">
+<img src="docs/assets/hero.png" alt="HigTabBar, HigSearchField and HigSheet rendered by teddcmphig on Android" width="860">
 
 </div>
 
-> `tedcmphig` 는 독립 오픈소스 프로젝트이며 Apple Inc. 와 제휴·후원·승인 관계가 없습니다. "iOS", "Liquid Glass", "Human Interface Guidelines" 는 재현 대상 시각 스타일을 설명하기 위해서만 언급합니다.
+> `teddcmphig` 는 독립 오픈소스 프로젝트이며 Apple Inc. 와 제휴·후원·승인 관계가 없습니다. "iOS", "Liquid Glass", "Human Interface Guidelines" 는 재현 대상 시각 스타일을 설명하기 위해서만 언급합니다.
 
 ## 특징
 
@@ -38,7 +40,7 @@
 
 **iOS** (시뮬레이터, iOS 26.5): `HigTabBar`, `HigSegmentedControl`, `HigSlider`, `HigSearchField`.
 
-<img src="docs/assets/ios.png" alt="iOS 시뮬레이터의 tedcmphig: 탭 바, 세그먼티드 컨트롤, 슬라이더, 검색 필드" width="860">
+<img src="docs/assets/ios.png" alt="iOS 시뮬레이터의 teddcmphig: 탭 바, 세그먼티드 컨트롤, 슬라이더, 검색 필드" width="860">
 
 `hig-components` 의 그 외 컴포넌트: `HigButton`, `HigIconButton`, `HigFloatingButton`, `HigBackButton`, `HigStepper`, `HigPageControl`, `HigCheckbox`, `HigRadioGroup`, `HigTextField`, `HigSecureField`, `HigTextEditor`, `HigWheelPicker`, date picker, `HigColorPicker`, `HigColorWell`, `HigList`, `HigSwipeActions`, `HigRefreshBox`, `HigAlert`, `HigConfirmationDialog`, `HigPopover`, `HigPullDownButton`, `HigPopUpButton`, `HigProgressBar`, `HigActivityIndicator`, `HigBadge`, 내비게이션 스택, 툴바, 사이드바, 분할 뷰, 적응형 탭 뷰.
 
@@ -68,11 +70,11 @@
 
 ```toml
 [versions]
-tedcmphig = "0.1.0"
+teddcmphig = "0.1.0"
 
 [libraries]
-tedcmphig-components = { module = "io.github.teddko:hig-components", version.ref = "tedcmphig" }
-tedcmphig-glass = { module = "io.github.teddko:glass-engine", version.ref = "tedcmphig" }
+teddcmphig-components = { module = "io.github.teddko:hig-components", version.ref = "teddcmphig" }
+teddcmphig-glass = { module = "io.github.teddko:glass-engine", version.ref = "teddcmphig" }
 ```
 
 ```kotlin
@@ -80,7 +82,7 @@ tedcmphig-glass = { module = "io.github.teddko:glass-engine", version.ref = "ted
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation(libs.tedcmphig.components)
+            implementation(libs.teddcmphig.components)
         }
     }
 }

@@ -7,7 +7,7 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
-rootProject.name = "tedcmphig"
+rootProject.name = "teddcmphig"
 include(
     ":glass:engine",
     ":hig:tokens",

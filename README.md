@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="docs/assets/logo.svg" alt="tedcmphig" width="420">
+<img src="docs/assets/logo.svg" alt="teddcmphig app icon" width="160">
+
+# teddcmphig
 
 **iOS 26 "Liquid Glass" engine and Apple HIG-style components for Compose Multiplatform.**
 
@@ -10,11 +12,11 @@
 
 English | [한국어](README.ko.md)
 
-<img src="docs/assets/hero.png" alt="HigTabBar, HigSearchField and HigSheet rendered by tedcmphig on Android" width="860">
+<img src="docs/assets/hero.png" alt="HigTabBar, HigSearchField and HigSheet rendered by teddcmphig on Android" width="860">
 
 </div>
 
-> `tedcmphig` is an independent open-source project. It is not affiliated with, endorsed by, or sponsored by Apple Inc. "iOS", "Liquid Glass" and "Human Interface Guidelines" are referenced only to describe the visual style being reproduced.
+> `teddcmphig` is an independent open-source project. It is not affiliated with, endorsed by, or sponsored by Apple Inc. "iOS", "Liquid Glass" and "Human Interface Guidelines" are referenced only to describe the visual style being reproduced.
 
 ## Features
 
@@ -38,7 +40,7 @@ Captured from the sample app (`sample/`). Each page of the catalog is opened dir
 
 **iOS** (simulator, iOS 26.5): `HigTabBar`, `HigSegmentedControl`, `HigSlider`, `HigSearchField`.
 
-<img src="docs/assets/ios.png" alt="tedcmphig on iOS simulator: tab bar, segmented control, slider, search field" width="860">
+<img src="docs/assets/ios.png" alt="teddcmphig on iOS simulator: tab bar, segmented control, slider, search field" width="860">
 
 Other components in `hig-components`: `HigButton`, `HigIconButton`, `HigFloatingButton`, `HigBackButton`, `HigStepper`, `HigPageControl`, `HigCheckbox`, `HigRadioGroup`, `HigTextField`, `HigSecureField`, `HigTextEditor`, `HigWheelPicker`, date picker, `HigColorPicker`, `HigColorWell`, `HigList`, `HigSwipeActions`, `HigRefreshBox`, `HigAlert`, `HigConfirmationDialog`, `HigPopover`, `HigPullDownButton`, `HigPopUpButton`, `HigProgressBar`, `HigActivityIndicator`, `HigBadge`, navigation stack, toolbar, sidebar, split view and adaptive tab view.
 
@@ -68,11 +70,11 @@ Most apps only need `hig-components`.
 
 ```toml
 [versions]
-tedcmphig = "0.1.0"
+teddcmphig = "0.1.0"
 
 [libraries]
-tedcmphig-components = { module = "io.github.teddko:hig-components", version.ref = "tedcmphig" }
-tedcmphig-glass = { module = "io.github.teddko:glass-engine", version.ref = "tedcmphig" }
+teddcmphig-components = { module = "io.github.teddko:hig-components", version.ref = "teddcmphig" }
+teddcmphig-glass = { module = "io.github.teddko:glass-engine", version.ref = "teddcmphig" }
 ```
 
 ```kotlin
@@ -80,7 +82,7 @@ tedcmphig-glass = { module = "io.github.teddko:glass-engine", version.ref = "ted
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation(libs.tedcmphig.components)
+            implementation(libs.teddcmphig.components)
         }
     }
 }

@@ -9,7 +9,7 @@ mavenPublishing {
     publishToMavenCentral()
     if (providers.gradleProperty("signingInMemoryKey").isPresent) signAllPublications()
     pom {
-        url.set("https://github.com/TeddKo/tedcmphig")
+        url.set("https://github.com/TeddKo/teddcmphig")
         inceptionYear.set("2026")
         licenses {
             license {
@@ -26,9 +26,9 @@ mavenPublishing {
             }
         }
         scm {
-            url.set("https://github.com/TeddKo/tedcmphig")
-            connection.set("scm:git:git://github.com/TeddKo/tedcmphig.git")
-            developerConnection.set("scm:git:ssh://git@github.com/TeddKo/tedcmphig.git")
+            url.set("https://github.com/TeddKo/teddcmphig")
+            connection.set("scm:git:git://github.com/TeddKo/teddcmphig.git")
+            developerConnection.set("scm:git:ssh://git@github.com/TeddKo/teddcmphig.git")
         }
     }
 }

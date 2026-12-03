@@ -14,7 +14,7 @@ kotlin {
 mavenPublishing {
     coordinates(artifactId = "hig-icons")
     pom {
-        name.set("tedcmphig HIG Icons")
+        name.set("teddcmphig HIG Icons")
         description.set("HIG-style vector icon set for Compose Multiplatform.")
     }
 }

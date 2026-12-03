@@ -20,7 +20,7 @@ kotlin {
 mavenPublishing {
     coordinates(artifactId = "glass-engine")
     pom {
-        name.set("tedcmphig Glass Engine")
+        name.set("teddcmphig Glass Engine")
         description.set("Kotlin Multiplatform Liquid Glass rendering engine for Compose Multiplatform.")
     }
 }

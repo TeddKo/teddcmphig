@@ -41,7 +41,7 @@ tasks.withType<Test>().configureEach {
 mavenPublishing {
     coordinates(artifactId = "hig-tokens")
     pom {
-        name.set("tedcmphig HIG Tokens")
+        name.set("teddcmphig HIG Tokens")
         description.set("Apple HIG design tokens (colors, motion, shapes, material fills) for Compose Multiplatform.")
     }
 }

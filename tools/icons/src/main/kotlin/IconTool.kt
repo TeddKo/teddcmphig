@@ -322,8 +322,8 @@ private fun writeRasters() {
         web.resolve("manifest.webmanifest"),
         """
         {
-          "name": "tedcmphig",
-          "short_name": "tedcmphig",
+          "name": "teddcmphig",
+          "short_name": "teddcmphig",
           "start_url": ".",
           "display": "standalone",
           "background_color": "#0C1A55",

@@ -64,7 +64,7 @@ tasks.withType<Test>().configureEach {
 mavenPublishing {
     coordinates(artifactId = "hig-components")
     pom {
-        name.set("tedcmphig HIG Components")
+        name.set("teddcmphig HIG Components")
         description.set("Apple HIG-style Liquid Glass UI components for Compose Multiplatform.")
     }
 }

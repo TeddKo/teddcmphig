@@ -34,7 +34,7 @@ compose.desktop {
     application {
         mainClass = "io.tedd.cmp.hig.sample.MainKt"
         nativeDistributions {
-            packageName = "tedcmphig"
+            packageName = "teddcmphig"
             macOS { iconFile.set(project.file("icons/icon.icns")) }
             windows { iconFile.set(project.file("icons/icon.ico")) }
             linux { iconFile.set(project.file("icons/icon.png")) }
