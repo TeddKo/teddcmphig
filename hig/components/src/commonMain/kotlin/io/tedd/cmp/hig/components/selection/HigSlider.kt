@@ -220,7 +220,8 @@ internal fun SliderCore(
     var pressedIndex by remember { mutableIntStateOf(-1) }
     var lastActive by remember { mutableIntStateOf(n - 1) }
     val hold = rememberGlassWindowHold()
-    val lenses = List(n) { rememberLensProgress(pressedIndex == it, hold) }
+    val scales = List(n) { remember { mutableFloatStateOf(0f) } }
+    val lenses = List(n) { rememberLensProgress(pressedIndex == it, hold, rawOut = scales[it]) }
     val overs = List(n) { remember { mutableFloatStateOf(0f) } }
     val overJobs = remember { arrayOfNulls<Job>(2) }
     val scope = rememberCoroutineScope()
@@ -281,7 +282,6 @@ internal fun SliderCore(
                 var index = nearestThumb(sliderPointerFraction(down.position.x, 0f, w, tw, rtl), start)
                 val onThumb = abs(down.position.x - sliderThumbCenterX(start[index], w, tw, rtl)) <= tw / 2
                 if (!onThumb) return@awaitEachGesture
-                val grab = down.position.x - sliderThumbCenterX(start[index], w, tw, rtl)
                 try {
                     pressedIndex = index
                     lastActive = index
@@ -293,12 +293,21 @@ internal fun SliderCore(
                             pressedIndex = index
                             lastActive = index
                         }
+                        val sign = if (slop.position.x >= down.position.x) 1f else -1f
+                        val baseline = down.position.x + sign * SliderMetrics.SlopDp * density
+                        val startCenter = sliderThumbCenterX(start[index], w, tw, rtl)
+                        var engaged = false
                         var cur = start[index]
-                        cur = moveTo(index, sliderPointerFraction(slop.position.x, grab, w, tw, rtl), cur)
-                        overdrag(index, sliderOverdrag(slop.position.x - grab, w, tw, density))
+                        fun drag(x: Float) {
+                            if (!engaged && sign * (x - baseline) < 0f) return
+                            engaged = true
+                            val target = sliderDragTargetX(startCenter, baseline, x, w, tw)
+                            cur = moveTo(index, sliderPointerFraction(target, 0f, w, tw, rtl), cur)
+                            overdrag(index, sliderOverdrag(target, w, tw, density))
+                        }
+                        drag(slop.position.x)
                         horizontalDrag(slop.id) { c ->
-                            cur = moveTo(index, sliderPointerFraction(c.position.x, grab, w, tw, rtl), cur)
-                            overdrag(index, sliderOverdrag(c.position.x - grab, w, tw, density))
+                            drag(c.position.x)
                             c.consume()
                         }
                         finished()
@@ -318,6 +327,7 @@ internal fun SliderCore(
         count = n,
         fraction = { current[it] },
         lens = { lenses[it].value },
+        scale = { scales[it].floatValue },
         over = { overs[it].floatValue },
         tint = tint,
         enabled = enabled,
@@ -339,6 +349,7 @@ internal fun SliderBody(
     enabled: Boolean,
     modifier: Modifier = Modifier,
     over: (Int) -> Float = { 0f },
+    scale: (Int) -> Float = lens,
     zIndex: (Int) -> Float = { 0f },
     thumbModifier: (Int) -> Modifier = { Modifier },
     hold: GlassWindowHold? = null,
@@ -384,7 +395,7 @@ internal fun SliderBody(
                             spec = SliderThumbSpec, progress = { lens(i).coerceIn(0f, 1f) }, hold = hold, fill = GlassWhite,
                             surface = { pi -> drawRect(GlassWhite, alpha = GlassPresets.thumbSurfaceAlpha(pi)) },
                             layerBlock = {
-                                val l = lens(i).coerceIn(0f, 1f)
+                                val l = scale(i)
                                 scaleX = lensScale(l, SliderMetrics.ThumbWidthDp, SliderMetrics.LensWidthDp)
                                 scaleY = lensScale(l, SliderMetrics.ThumbHeightDp, SliderMetrics.LensHeightDp)
                             },

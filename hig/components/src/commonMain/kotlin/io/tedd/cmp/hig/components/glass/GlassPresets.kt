@@ -83,14 +83,14 @@ object GlassPresets {
         Capsule, BodyEffects(Saturate, 2f, Lens(12f, 24f, 0f, false)), litRim(1f), outerShadow(24f, 4f, 0.1f, 1f), null,
     )
 
-    private val slider = PiSpecs { pi -> thumbBuild(pi, 10f, 14f, outerShadow(SliderRestShadowRadius, SliderRestShadowOffsetY, SliderRestShadowColor, 1f)) }
+    private val slider = PiSpecs { pi -> thumbBuild(pi, 7f, 10f, outerShadow(SliderRestShadowRadius, SliderRestShadowOffsetY, SliderRestShadowColor, 1f), dispersion = false) }
     private val toggle = PiSpecs { pi -> thumbBuild(pi, 5f, 10f) }
     private val chip = PiSpecs { pi -> tabChipBuild(pi) }
     private val segment = PiSpecs { pi -> segmentBuild(pi) }
 
-    private fun thumbBuild(pi: Float, depth: Float, amount: Float, rest: Shadow = outerShadow(4f, 4f / 6f, 0.05f, 1f)) = GlassSpec(
+    private fun thumbBuild(pi: Float, depth: Float, amount: Float, rest: Shadow = outerShadow(4f, 4f / 6f, 0.05f, 1f), dispersion: Boolean = true) = GlassSpec(
         Capsule,
-        BodyEffects(null, 8f * (1f - pi), Lens(depth * pi, amount * pi, 0f, true)),
+        BodyEffects(null, 8f * (1f - pi), Lens(depth * pi, amount * pi, 0f, dispersion)),
         Rim(RimStyle.Ambient, AmbientRimWidth, AmbientRimSoftness, pi),
         rest,
         Shadow(4f * pi, 0f, 4f * pi, ShadowBlack.copy(alpha = 0.15f), pi),

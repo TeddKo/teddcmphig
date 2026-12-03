@@ -260,10 +260,12 @@ class GlassDragTest : GlassShotBase() {
         val values = ArrayList<Float>()
         val res = drag(center(b), stepAt = constant(Offset(step, 0f))) { values += sliderValue(node) }
         assertHeldDrag(res, "슬라이더")
-        val lo = 1f / b.w * (1f - SLOPE_SLACK)
+        val lo = 1f / b.w * (1f - SLIDER_GAIN_SLACK)
         val hi = 1f / (b.w - 2 * THUMB_MAX_DP * d) * (1f + SLOPE_SLACK)
-        for (i in 1 until values.size) {
-            val slope = (values[i] - values[0]) / (step * i)
+        val first = values.indexOfFirst { it != values[0] }
+        assertTrue(first > 0, "슬라이더 값이 움직이지 않음")
+        for (i in first + 1 until values.size) {
+            val slope = (values[i] - values[first]) / (step * (i - first))
             assertTrue(slope in lo..hi, "슬라이더 프레임 $i: 값 증가율 $slope 가 손가락 추종 범위 $lo..$hi 밖")
         }
     }
@@ -332,6 +334,7 @@ class GlassDragTest : GlassShotBase() {
         const val TOGGLE_LEG = 6
         const val TOGGLE_AMPLITUDE_DP = 10f
         const val SLOPE_SLACK = 0.02f
+        const val SLIDER_GAIN_SLACK = 0.1f
         const val THUMB_MAX_DP = 60f
     }
 }

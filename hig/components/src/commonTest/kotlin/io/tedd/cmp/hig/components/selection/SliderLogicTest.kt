@@ -159,4 +159,12 @@ class SliderLogicTest {
         assertTrue(sliderHaptic(0.25f, 0.5f, 3))
         assertFalse(sliderHaptic(0.5f, 0.5f, 3))
     }
+
+    @Test fun dragTargetFollowsFingerAtTravelOverWidthRatio() {
+        val w = 306f
+        val tw = 37f
+        assertEquals(126.5f, sliderDragTargetX(126.5f, 136f, 136f, w, tw), 1e-4f)
+        assertEquals(126.5f + 0.8791f * 100f, sliderDragTargetX(126.5f, 136f, 236f, w, tw), 1e-2f)
+        assertEquals(126.5f - 0.8791f * 100f, sliderDragTargetX(126.5f, 136f, 36f, w, tw), 1e-2f)
+    }
 }
