@@ -64,6 +64,7 @@ internal class GlassNode(
     private var tileRetry = false
     private var size = Size.Zero
     private var placedRoot: Offset? = null
+    private var coordinates: LayoutCoordinates? = null
     private var placedSize = Size.Zero
     private var drawScope: ContentDrawScope? = null
     private val contentBlock: DrawScope.() -> Unit = { drawScope?.drawContent() }
@@ -96,6 +97,7 @@ internal class GlassNode(
             }
         }
         built.params = params
+        built.currentRoot = { coordinates?.takeIf { it.isAttached }?.positionInRoot() }
         built.memberSources = { membership?.sources ?: emptyList() }
         bindExport(built, context)
         pipeline = built
@@ -183,6 +185,7 @@ internal class GlassNode(
     }
 
     override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
+        this.coordinates = coordinates
         val root = coordinates.positionInRoot()
         val placed = coordinates.size.toSize()
         placedRoot = root

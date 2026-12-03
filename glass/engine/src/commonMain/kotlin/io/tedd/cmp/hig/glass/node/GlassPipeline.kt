@@ -74,6 +74,9 @@ private val EmptyParams = GlassParams(
 private const val DispersionReach = 5f / 3f
 private const val SampleMargin = 2f
 
+/** 상대 위치 변화 판정 허용 오차(px). 같은 이동을 더한 두 좌표 뺄셈의 부동소수 오차를 흡수. */
+private const val RelativeEpsilon = 0.01f
+
 /**
  * 글래스 한 노드의 조립 로직(플랫폼 중립, Compose 노드와 분리되어 호스트에서 대역으로 시험).
  * 합성 순서는 SPEC F13: `shadowLayer`(마스크 밖) → 마스크 본체 `bodyLayer`[under → content → over] → `decorLayer`(림 → 안쪽 그림자).
@@ -140,7 +143,22 @@ internal class GlassPipeline(
         return false
     }
 
+    /**
+     * 노드가 연결하는 이 노드의 현재 루트 좌표 조회(배치 콜백 이전에도 최신). 소스 노드 위치 콜백이 멤버보다 먼저 불리므로
+     * 소스 이동 통지 때 멤버의 낡은 좌표로 상대 위치를 재지 않고 현재 좌표로 판정하는 데 쓴다. 조회 불가면 null.
+     */
+    var currentRoot: () -> Offset? = { null }
+    private var placedSize = Size.Zero
+
+    /**
+     * 소스 이동 통지. 멤버가 소스와 함께 움직이는 전환(페이지 슬라이드)에서는 멤버의 현재 좌표로 판정한 소스 기준 상대 위치가 그대로라 창 재계산도 다시 그리기도 하지 않는다.
+     */
     override fun onSourceMoved() {
+        val now = if (positioned) currentRoot() else null
+        if (now != null) {
+            if (onPositioned(now, placedSize, lastDensity)) onInvalidate()
+            return
+        }
         resizeWindow()
         onInvalidate()
     }
@@ -271,9 +289,33 @@ internal class GlassPipeline(
         stampTy = stampScope.translationY
         stampPivotShiftX = stampScope.transformOrigin.pivotFractionX * size.width * (1f - stampScope.scaleX)
         stampPivotShiftY = stampScope.transformOrigin.pivotFractionY * size.height * (1f - stampScope.scaleY)
-        val changed = root != prevRoot || stampTx != prevTx || stampTy != prevTy ||
+        placedSize = size
+        val relChanged = relativeChanged(root, prevRoot)
+        val changed = relChanged || stampTx != prevTx || stampTy != prevTy ||
             stampPivotShiftX != prevPx || stampPivotShiftY != prevPy
-        if (first || root != prevRoot) resizeWindow()
+        if (first || relChanged) resizeWindow()
+        return changed
+    }
+
+    /** 읽는 소스 각각의 원점 기준 이 노드 위치(마지막으로 변화로 판정한 값). */
+    private var relative = FloatArray(0)
+
+    /** 소스 기준 상대 위치가 [RelativeEpsilon] 넘게 바뀌었는지. 읽는 소스가 없으면 루트 좌표 변화. 소스와 함께 층이 통째로 움직이는 전환에서는 변하지 않는다. */
+    private fun relativeChanged(root: Offset, prevRoot: Offset): Boolean {
+        val n = readSources.size
+        if (n == 0) return root != prevRoot
+        var changed = relative.size != 2 * n
+        if (changed) relative = FloatArray(2 * n)
+        for (i in 0 until n) {
+            val origin = readSources[i].rootOrigin
+            val dx = root.x - origin.x
+            val dy = root.y - origin.y
+            if (abs(dx - relative[2 * i]) > RelativeEpsilon || abs(dy - relative[2 * i + 1]) > RelativeEpsilon) {
+                relative[2 * i] = dx
+                relative[2 * i + 1] = dy
+                changed = true
+            }
+        }
         return changed
     }
 

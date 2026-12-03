@@ -683,6 +683,51 @@ class GlassPipelineTest {
     }
 
     @Test
+    fun 소스_통지가_먼저여도_멤버가_함께_움직이면_변화_없음() {
+        val e = Env(live = true)
+        e.configure()
+        e.page.moveTo(Offset(0f, 0f))
+        e.place(100f, 60f)
+        var live = Offset(100f, 60f)
+        e.pipeline.currentRoot = { live }
+        var invalidations = 0
+        e.pipeline.onInvalidate = { invalidations++ }
+        live = Offset(130f, 60f)
+        e.page.moveTo(Offset(30f, 0f))
+        assertEquals(0, invalidations)
+        assertFalse(e.pipeline.onPositioned(Offset(130f, 60f), Size24, 1f))
+        assertEquals(0, invalidations)
+    }
+
+    @Test
+    fun 소스만_움직이고_멤버는_제자리면_다시_그린다() {
+        val e = Env(live = true)
+        e.configure()
+        e.page.moveTo(Offset(0f, 0f))
+        e.place(100f, 60f)
+        e.pipeline.currentRoot = { Offset(100f, 60f) }
+        var invalidations = 0
+        e.pipeline.onInvalidate = { invalidations++ }
+        e.page.moveTo(Offset(30f, 0f))
+        assertEquals(1, invalidations)
+    }
+
+    @Test
+    fun 함께_움직인_뒤_G는_소스_기준_그대로다() {
+        val e = Env(live = true)
+        e.configure()
+        e.page.moveTo(Offset(0f, 0f))
+        e.place(100f, 60f)
+        e.pipeline.currentRoot = { Offset(130f, 60f) }
+        e.page.moveTo(Offset(30f, 0f))
+        e.place(130f, 60f)
+        e.draw()
+        val g = e.renderer.lastGs.single()
+        assertEquals(100f, g.first, 1e-3f)
+        assertEquals(60f, g.second, 1e-3f)
+    }
+
+    @Test
     fun 소스만_움직여도_읽는_글래스_다시_그리기_훅이_즉시_불린다() {
         val e = Env(live = true)
         e.configure()
