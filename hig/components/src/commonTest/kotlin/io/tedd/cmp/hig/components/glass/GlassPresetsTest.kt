@@ -54,8 +54,9 @@ class GlassPresetsTest {
     @Test
     fun sliderThumbLens() {
         val press = GlassPresets.sliderThumb(1f)
-        assertF(10f, checkNotNull(press.body.lens).depth)
-        assertF(14f, checkNotNull(press.body.lens).amount)
+        assertF(7f, checkNotNull(press.body.lens).depth)
+        assertF(10f, checkNotNull(press.body.lens).amount)
+        assertF(0f, if (checkNotNull(press.body.lens).dispersion) 1f else 0f)
         assertF(8f, GlassPresets.sliderThumb(0f).body.blur)
     }
 
