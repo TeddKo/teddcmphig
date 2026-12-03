@@ -5,9 +5,13 @@ import androidx.compose.ui.node.DelegatableNode
 import androidx.compose.ui.node.traverseAncestors
 import io.tedd.cmp.hig.glass.ExperimentalGlassApi
 
-/** 알파만 다루는 숨김 대상 층 시임. */
+/** 숨김 대상 층 시임. 렌더 효과가 걸린 층은 알파 0 만으로는 효과 연산이 남으므로 [effectSuppressed] 로 숨김 동안 효과도 끈다. */
 internal interface HideableLayer {
     var alpha: Float
+
+    var effectSuppressed: Boolean
+        get() = false
+        set(_) {}
 }
 
 internal fun GraphicsLayer.asHideable(): HideableLayer {

@@ -8,7 +8,9 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class GlassSourceTest {
-    private class FakeLayer(override var alpha: Float = 1f) : HideableLayer
+    private class FakeLayer(override var alpha: Float = 1f) : HideableLayer {
+        override var effectSuppressed = false
+    }
 
     private class FakeMember(override val hiddenLayers: List<HideableLayer>) : GlassMember
 
@@ -122,6 +124,17 @@ class GlassSourceTest {
             }
         }
         assertTrue(m.hiddenLayers.all { it.alpha == 1f })
+    }
+
+    @Test
+    fun hideMembers_숨김_동안만_효과_끔() {
+        val s = source()
+        val m = FakeMember(List(3) { FakeLayer() })
+        s.register(m)
+        var inside = false
+        s.hideMembers { inside = m.hiddenLayers.all { (it as FakeLayer).effectSuppressed } }
+        assertTrue(inside)
+        assertTrue(m.hiddenLayers.none { (it as FakeLayer).effectSuppressed })
     }
 
     @Test

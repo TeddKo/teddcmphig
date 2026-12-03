@@ -158,6 +158,7 @@ class GlassSource internal constructor(internal val base: Color, layer: Graphics
             for (j in 0 until layers.size) {
                 savedAlphas[k++] = layers[j].alpha
                 layers[j].alpha = 0f
+                layers[j].effectSuppressed = true
             }
         }
     }
@@ -167,7 +168,10 @@ class GlassSource internal constructor(internal val base: Color, layer: Graphics
         for (i in 0 until members.size) {
             if (!members[i].readsSource(this)) continue
             val layers = members[i].hiddenLayers
-            for (j in 0 until layers.size) layers[j].alpha = savedAlphas[k++]
+            for (j in 0 until layers.size) {
+                layers[j].effectSuppressed = false
+                layers[j].alpha = savedAlphas[k++]
+            }
         }
     }
 
