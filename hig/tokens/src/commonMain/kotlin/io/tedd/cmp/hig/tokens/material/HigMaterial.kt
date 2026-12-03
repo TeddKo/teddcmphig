@@ -48,6 +48,8 @@ object HigMaterials {
     private val BarLight = Color(red = 0.896f, green = 0.896f, blue = 0.896f, alpha = 0.736f)
     /** 검색 필드 라이트 면색: iOS 26.5 UISearchTextField 를 단색 배경 158 → 223, 255 → 253 로 실측한 값에 맞춘 흰색 알파. */
     private val SearchLight = rgb(255, 255, 255).copy(alpha = 0.62f)
+    private val SheetLight = rgb(255, 255, 255).copy(alpha = 0.68f)
+    private val SheetDark = rgb(39, 39, 39).copy(alpha = 0.76f)
     private val DarkSurface = rgb(18, 18, 18).copy(alpha = 0.4f)
 
     internal fun blurStyle(material: HigMaterial, dark: Boolean): BlurMaterial? = when (material) {
@@ -61,6 +63,9 @@ object HigMaterials {
 
     /** 패널(메뉴·팝오버·시트·사이드바) 면색(F17 패널 + 부록 D). */
     fun panelSurface(dark: Boolean): Color = if (dark) DarkSurface else PanelLight
+
+    /** 시트 떠 있는 detent 면색: iOS 26.5 medium 을 검정·회색·채색 줄무늬 위에서 실측(라이트 검정 → 173, 회색 197 → 236 = 흰색 α0.68, 다크 검정 → 30, 회색 130 → 61 = (39,39,39) α0.76). */
+    fun sheetSurface(dark: Boolean): Color = if (dark) SheetDark else SheetLight
 
     /** 확인 대화상자 면색(F17 대화상자). */
     fun dialogSurface(dark: Boolean): Color = if (dark) DarkSurface else DialogLight

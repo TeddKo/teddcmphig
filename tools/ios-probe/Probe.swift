@@ -412,6 +412,10 @@ func presentSheet(_ win: UIWindow, _ sh: [String: Any], _ sc: [String: Any]) {
     let host = win.rootViewController!
     let vc = SheetVC(sh["title"] as? String ?? "Sheet")
     _ = configSheet(vc, sh)
+    if sh["stripes"] as? Bool == true {
+        let cols: [UIColor] = [.systemRed, .systemGreen, .systemBlue, .systemYellow, .black, .white]
+        for (i, c) in cols.enumerated() { let v = UIView(frame: CGRect(x: 0, y: 400 + CGFloat(i) * 80, width: 402, height: 80)); v.backgroundColor = c; host.view.addSubview(v) }
+    }
     host.present(vc, animated: false) {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
             let pv = vc.view.superview ?? vc.view!
