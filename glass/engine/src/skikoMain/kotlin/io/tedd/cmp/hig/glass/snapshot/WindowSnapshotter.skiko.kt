@@ -10,7 +10,8 @@ import androidx.compose.ui.unit.LayoutDirection
 internal actual fun createWindowSnapshotter(context: GraphicsContext): Snapshotter = LayerImageSnapshotter(context)
 
 /**
- * Skia 타깃: 임시 층에 소스를 메인 동기 구간에서 기록하고(숨김 alpha 가 기록에 반영) 이미지 변환만 [Pending.await] 로 미룬다.
+ * Skia 타깃: 임시 층에 소스를 메인 동기 구간에서 기록하고 이미지 변환만 [Pending.await] 로 미룬다.
+ * 중첩 층의 알파·효과는 기록 시점이 아니라 변환(래스터) 시점 값으로 그려지므로, 멤버 숨김은 변환 동안에도 유지한다. 숨기지 않으면 멤버 렌즈 셰이더가 CPU 로 한 번 더 돌아 메인 스레드를 수백 ms 점유한다. 변환은 중단 지점 없이 끝나는 동기 래스터라 숨김이 프레임 그리기로 새지 않는다.
  * 층은 결과를 받은 뒤 반납하며 비트맵에 `recycle()` 은 부르지 않는다.
  */
 internal class LayerImageSnapshotter(private val context: GraphicsContext) : Snapshotter {
@@ -31,7 +32,9 @@ internal class LayerImageSnapshotter(private val context: GraphicsContext) : Sna
         return object : Pending {
             override suspend fun await(): Snapshot {
                 try {
-                    return Snapshot(layer.toImageBitmap(), origin, scale)
+                    val hide = job.hideSource
+                    val bitmap = if (hide != null) hide.hideMembers { layer.toImageBitmap() } else layer.toImageBitmap()
+                    return Snapshot(bitmap, origin, scale)
                 } finally {
                     context.releaseGraphicsLayer(layer)
                 }

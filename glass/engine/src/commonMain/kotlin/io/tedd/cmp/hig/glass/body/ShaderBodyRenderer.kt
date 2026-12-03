@@ -34,7 +34,30 @@ internal class GraphicsImageLayerHost(
     private val layer: GraphicsLayer,
     private val context: GraphicsContext,
 ) : ImageLayerHost<RenderEffect> {
-    override val hideable: HideableLayer = layer.asHideable()
+    private var held: RenderEffect? = null
+
+    override val hideable: HideableLayer = object : HideableLayer {
+        private val base = layer.asHideable()
+
+        override var alpha: Float
+            get() = base.alpha
+            set(value) {
+                base.alpha = value
+            }
+
+        override var effectSuppressed = false
+            set(value) {
+                if (value == field) return
+                field = value
+                if (value) {
+                    held = layer.renderEffect
+                    layer.renderEffect = null
+                } else {
+                    layer.renderEffect = held
+                    held = null
+                }
+            }
+    }
 
     override var effect: RenderEffect?
         get() = layer.renderEffect
