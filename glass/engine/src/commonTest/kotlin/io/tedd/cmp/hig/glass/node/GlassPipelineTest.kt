@@ -8,6 +8,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.GraphicsLayerScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import io.tedd.cmp.hig.glass.body.SourceInput
@@ -66,7 +67,7 @@ private class Env(live: Boolean, minIntervalMs: Long = 0, readsEveryLive: Boolea
     val masks = CornerMaskCache(rasterizer, CoroutineScope(main), worker, ::FakePaint)
     val decorations = DecorationCache(rasterizer, CoroutineScope(main), worker, ::FakePaint)
     val rims = RimCache(rasterizer, CoroutineScope(main), worker, ::FakePaint)
-    val pipeline = GlassPipeline(renderer, layers, window, masks, decorations, rims)
+    val pipeline = GlassPipeline(renderer, layers, window, masks, decorations, rims) { _, _, _ -> Path() }
     val page = GlassSource()
     val exportSource = GlassSource()
     val progress = mutableFloatStateOf(0f)

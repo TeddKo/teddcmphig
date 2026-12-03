@@ -8,7 +8,9 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntRect
@@ -30,6 +32,7 @@ import io.tedd.cmp.hig.glass.model.RecordingLayerScope
 import io.tedd.cmp.hig.glass.model.SourceLayer
 import io.tedd.cmp.hig.glass.model.snapshotVariants
 import io.tedd.cmp.hig.glass.shape.CornerMaskCache
+import io.tedd.cmp.hig.glass.shape.continuousOutlinePath
 import io.tedd.cmp.hig.glass.snapshot.GlassWindowState
 import io.tedd.cmp.hig.glass.snapshot.Snapshot
 import io.tedd.cmp.hig.glass.snapshot.SnapshotLifecycle
@@ -86,6 +89,7 @@ internal class GlassPipeline(
     private val masks: CornerMaskCache,
     private val decorations: DecorationCache,
     private val rims: RimCache,
+    private val newOutline: (Float, Float, CornerRadii) -> Path = ::continuousOutlinePath,
 ) : GlassMember, SourceReader {
     var params: GlassParams = EmptyParams
         set(value) {
@@ -192,6 +196,19 @@ internal class GlassPipeline(
     private var rimSoftnessPx = 0f
     private var rimInsetPx = 0f
 
+    private var clipPathCache: Path? = null
+    private var clipPathSize = Size.Unspecified
+    private var clipPathRadii: CornerRadii? = null
+
+    /** 면색·눌림 광을 본체 모양으로 자르는 윤곽. 층 배율로 변이 소수 화소에 놓일 때 코너 마스크가 지우지 못하는 가장자리 화소가 사각형 머리카락 선으로 남는 것을 막는다. */
+    private fun surfaceClip(): Path {
+        val cached = clipPathCache
+        if (cached != null && frameSize == clipPathSize && frameRadii == clipPathRadii) return cached
+        clipPathSize = frameSize
+        clipPathRadii = frameRadii
+        return newOutline(frameSize.width, frameSize.height, frameRadii).also { clipPathCache = it }
+    }
+
     private val recordContent: DrawScope.() -> Unit = { frameContent(this) }
     private val recordShadow: DrawScope.() -> Unit = {
         val s = frameSpec?.shadow
@@ -200,7 +217,8 @@ internal class GlassPipeline(
     }
     private val recordUnder: DrawScope.() -> Unit = {
         if (!live) renderer.draw(this, inputs, transform, framePi, params.behind)
-        params.surface?.invoke(this)
+        val surface = params.surface
+        if (surface != null) clipPath(surfaceClip(), block = surface)
     }
     private val recordOver: DrawScope.() -> Unit = { params.front?.invoke(this) }
     private val recordBody: DrawScope.() -> Unit = {

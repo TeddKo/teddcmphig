@@ -65,6 +65,7 @@ object GlassPresets {
     private const val TabChipRimWidth = 1.25f
     private const val TabChipRimSoftness = 0.25f
     private const val RimSoftness = 0.25f
+    private const val PopoverBlur = 40f
 
     private fun flatRim() = Rim(RimStyle.Flat, RimWidth, RimSoftness, 1f)
     private fun litRim(alpha: Float) = Rim(RimStyle.Lit, RimWidth, RimSoftness, alpha)
@@ -160,6 +161,13 @@ object GlassPresets {
         GlassSpec(
             shape, BodyEffects(Saturate, 4f, Lens(16f, 32f, 0f, false)), flatRim(), outerShadow(24f, 4f, 0.1f, 1f), null,
         )
+    }
+
+    private val popoverCache = HashMap<CornerRadii, GlassSpec>()
+
+    /** 팝오버: 패널과 같은 림·그림자에 굴절 없이 블러만 키워 뒤 글자가 가장자리에 비치지 않게 한 면. */
+    fun popover(shape: CornerRadii): GlassSpec = popoverCache.getOrPut(shape) {
+        GlassSpec(shape, BodyEffects(Saturate, PopoverBlur, null), flatRim(), outerShadow(24f, 4f, 0.1f, 1f), null)
     }
 
     private val search = GlassSpec(
