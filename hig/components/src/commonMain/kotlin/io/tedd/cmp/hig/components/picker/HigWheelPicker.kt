@@ -28,6 +28,8 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -65,8 +67,8 @@ import kotlinx.coroutines.launch
 @Stable
 class HigWheelState(initialIndex: Int = 0) {
     internal var position by mutableFloatStateOf(initialIndex.toFloat())
-    internal var itemCount = 0
-    internal var cyclic = false
+    internal var itemCount by mutableIntStateOf(0)
+    internal var cyclic by mutableStateOf(false)
     internal var rowPx = 1f
 
     private val selectedIndexState = derivedStateOf { WheelMath.indexAt(position, itemCount, cyclic) }
