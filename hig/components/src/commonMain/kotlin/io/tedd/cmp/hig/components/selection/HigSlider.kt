@@ -84,6 +84,9 @@ private const val SliderDisabledAlpha = 0.33f
 /** iOS 26.5 UISlider 실측: 탭이 아무리 짧아도 누른 지 약 0.22s 뒤에 축소가 시작된다(down 0.05·0.1·0.25s 탭에서 0.217·0.245·0.30s). */
 private val SliderLensMinHold = 220.milliseconds
 
+/** 눌린 렌즈 안쪽 면의 검정 알파: iOS 26.5 실측 렌즈 아래쪽 평탄부 255 -> 247. */
+private const val SliderLensVeilAlpha = 0.031f
+
 /** 미채움 트랙: 라이트 검정, 다크 흰색 각 알파 0.10(K §3, 실측 #DADADE / #191919 on 배경). */
 private const val TrackAlpha = 0.10f
 
@@ -365,7 +368,10 @@ internal fun SliderBody(
     val reachOf = remember(density) { { bar: Rect -> sliderThumbReach(bar, density) } }
     ControlGlassBox(
         glass,
-        modifier.fillMaxWidth().height(SliderMetrics.HeightDp.dp).graphicsLayer { alpha = if (enabled) 1f else SliderDisabledAlpha },
+        modifier.fillMaxWidth().height(SliderMetrics.HeightDp.dp).graphicsLayer { alpha = if (enabled) 1f else SliderDisabledAlpha }.drawBehind {
+            val th = SliderMetrics.TrackHeightDp * density
+            drawRoundRect(trackColor, Offset(0f, (size.height - th) / 2), Size(size.width, th), CornerRadius(th / 2))
+        },
         bleed = bleed,
         source = {
             Box(
@@ -376,15 +382,13 @@ internal fun SliderBody(
                     val th = SliderMetrics.TrackHeightDp * d
                     val top = (size.height - th) / 2
                     val rtl = layoutDirection == LayoutDirection.Rtl
-                    val r = CornerRadius(th / 2)
-                    drawRoundRect(trackColor, Offset(left, top), Size(w, th), r)
                     val tw = SliderMetrics.ThumbWidthDp * d
                     val ends = (0 until count).map {
                         left + sliderFillEndX(sliderThumbCenterX(fraction(it).coerceIn(0f, 1f), w, tw, rtl) + over(it), w, tw, rtl)
                     }
                     val a = if (count == 1) (if (rtl) left + w else left) else ends[0]
                     val b = ends.last()
-                    drawRoundRect(tint, Offset(minOf(a, b), top), Size(abs(b - a), th), r)
+                    drawRoundRect(tint, Offset(minOf(a, b), top), Size(abs(b - a), th), CornerRadius(th / 2))
                 },
             )
         },
@@ -397,7 +401,10 @@ internal fun SliderBody(
                     Box(
                         thumbModifier(i).higLens(
                             spec = SliderThumbSpec, progress = { lens(i).coerceIn(0f, 1f) }, hold = hold, fill = GlassWhite,
-                            surface = { pi -> drawRect(GlassWhite, alpha = GlassPresets.thumbSurfaceAlpha(pi)) },
+                            surface = { pi ->
+                                drawRect(GlassWhite, alpha = GlassPresets.thumbSurfaceAlpha(pi))
+                                drawRect(GlassBlack, alpha = SliderLensVeilAlpha * pi)
+                            },
                             layerBlock = {
                                 val l = scale(i)
                                 scaleX = lensScale(l, SliderMetrics.ThumbWidthDp, SliderMetrics.LensWidthDp)
