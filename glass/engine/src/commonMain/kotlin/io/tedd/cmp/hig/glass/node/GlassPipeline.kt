@@ -200,7 +200,7 @@ internal class GlassPipeline(
     private var clipPathSize = Size.Unspecified
     private var clipPathRadii: CornerRadii? = null
 
-    /** 면색·눌림 광을 본체 모양으로 자르는 윤곽. 눌림 배율로 변이 소수 화소에 놓일 때 코너 마스크가 지우지 못하는 가장자리 화소가 사각형 머리카락 선으로 남는 것을 막는다. 눌림 진행도가 0 보다 클 때와, 면색이 본체 코너 마스크 밖에서 그려지는 GL 경로에서만 적용한다. */
+    /** 면색·눌림 광을 본체 모양으로 자르는 윤곽. 눌림 배율로 변이 소수 화소에 놓일 때 코너 마스크가 지우지 못하는 가장자리 화소가 사각형 머리카락 선으로 남는 것을 막는다. 층 배율이 1 이 아닐 때(눌림 중)와, 면색이 본체 코너 마스크 밖에서 그려지는 GL 경로에서만 적용한다. */
     private fun surfaceClip(): Path {
         val cached = clipPathCache
         if (cached != null && frameSize == clipPathSize && frameRadii == clipPathRadii) return cached
@@ -219,7 +219,7 @@ internal class GlassPipeline(
         if (!live) renderer.draw(this, inputs, transform, framePi, params.behind)
         val surface = params.surface
         if (surface != null) {
-            if (framePi > 0f || renderer.readsEverySourceLive) clipPath(surfaceClip(), block = surface) else surface()
+            if (transform.scaleX != 1f || transform.scaleY != 1f || renderer.readsEverySourceLive) clipPath(surfaceClip(), block = surface) else surface()
         }
     }
     private val recordOver: DrawScope.() -> Unit = { params.front?.invoke(this) }
