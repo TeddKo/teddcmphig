@@ -44,4 +44,10 @@ class SearchFieldLogicTest {
         searchSubmit(s) { sent = it }
         assertEquals("  query ", sent)
     }
+
+    @Test fun cancelOffsetSlidesFromRowEdge() {
+        assertEquals(-SearchCancelGapDp, searchCancelOffsetDp(0f))
+        assertEquals(0f, searchCancelOffsetDp(1f))
+        assertEquals(-SearchCancelGapDp / 2, searchCancelOffsetDp(0.5f), 1e-6f)
+    }
 }

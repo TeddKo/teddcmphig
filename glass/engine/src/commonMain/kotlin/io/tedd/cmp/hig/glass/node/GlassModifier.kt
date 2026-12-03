@@ -27,6 +27,7 @@ internal val EmptyLayerBlock: GraphicsLayerScope.() -> Unit = {}
  * - [hold]: attach 때 멤버 소스·export 를 등록할 창 홀드.
  * - [behind]·[surface]·[front]: 본체 아래·위·맨 앞 그리기. 눌림 광은 [surface] 의 마지막 항목(내용 아래)에 그린다.
  * - [staticShadow]: 켜면 바깥 그림자를 [layerBlock] 배율의 역으로 그려 눌림 배율에도 그림자 크기가 변하지 않는다(그림자는 노드 층 안에서 기록되어 층 배율을 따라가므로).
+ * - [hideOwnContent]: 켜면 소스 사본을 뜰 때 이 글래스의 자식(content 층)도 숨겨, 자기 글리프가 자기 렌즈 배경에 남아 이동 중 낡은 사본으로 따라붙는 잔상을 막는다. 렌즈가 형제 내용을 굴절해야 하는 면(탭 바 등)은 켜지 않는다.
  * - [sourceOnly]: 켜면 이 노드 출력이 화면에 직접 보이지 않고 조상 소스를 읽는 다른 글래스에만 쓰임을 뜻한다. 그런 글래스가 모두 비활성(스펙 null)이면 GL 본체 렌더를 건너뛴다.
  */
 @ExperimentalGlassApi
@@ -44,7 +45,8 @@ fun Modifier.glass(
     front: (DrawScope.() -> Unit)? = null,
     staticShadow: Boolean = false,
     sourceOnly: Boolean = false,
-): Modifier = glassReporting(sources, progress, spec, layerBlock, reach, export, exportDraw, hold, behind, surface, front, staticShadow, sourceOnly, null)
+    hideOwnContent: Boolean = false,
+): Modifier = glassReporting(sources, progress, spec, layerBlock, reach, export, exportDraw, hold, behind, surface, front, staticShadow, sourceOnly, null, hideOwnContent)
 
 /**
  * [glass] 와 같되 본체 출력이 지금 그릴 수 있는 상태인지를 [outputReady] 에 알린다. 값은 그리기 단계에서 갱신되며 읽는 쪽도 그리기 람다 안에서만 읽어야 재구성이 없다.
@@ -66,6 +68,7 @@ fun Modifier.glassReporting(
     staticShadow: Boolean,
     sourceOnly: Boolean,
     outputReady: MutableState<Boolean>?,
+    hideOwnContent: Boolean = false,
 ): Modifier {
-    return this.graphicsLayer(layerBlock ?: EmptyLayerBlock) then GlassElement(sources, progress, spec, layerBlock, reach, export, exportDraw, hold, behind, surface, front, staticShadow, sourceOnly, outputReady)
+    return this.graphicsLayer(layerBlock ?: EmptyLayerBlock) then GlassElement(sources, progress, spec, layerBlock, reach, export, exportDraw, hold, behind, surface, front, staticShadow, sourceOnly, outputReady, hideOwnContent)
 }

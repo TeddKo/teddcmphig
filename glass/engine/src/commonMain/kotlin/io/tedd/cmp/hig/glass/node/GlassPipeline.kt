@@ -65,6 +65,7 @@ internal class GlassParams(
     val staticShadow: Boolean = false,
     val sourceOnly: Boolean = false,
     val outputReady: MutableState<Boolean>? = null,
+    val hideOwnContent: Boolean = false,
 )
 
 private val EmptyParams = GlassParams(
@@ -163,7 +164,11 @@ internal class GlassPipeline(
         onInvalidate()
     }
 
-    override val hiddenLayers: List<HideableLayer> = layers.hidden + renderer.hiddenLayers
+    private val hiddenBase: List<HideableLayer> = layers.hidden + renderer.hiddenLayers
+    private val hiddenWithContent: List<HideableLayer> = hiddenBase + layers.content.hideable
+
+    /** 기본은 노드 소유 층 − content − body. [GlassParams.hideOwnContent] 면 content 도 숨겨 이 글래스의 자식(글리프 등)이 소스 사본에 남아 자기 렌즈에 읽히지 않게 한다. */
+    override val hiddenLayers: List<HideableLayer> get() = if (params.hideOwnContent) hiddenWithContent else hiddenBase
 
     override fun readsSource(source: GlassSource): Boolean = params.sources.layers.any { it.source === source }
 

@@ -12,6 +12,8 @@ import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.toRect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Density
@@ -36,7 +38,12 @@ import io.tedd.cmp.hig.tokens.material.HigMaterials
  * 패널·대화상자 프리셋을 쓰고 면색은 [HigMaterials] 가 정한다. 알림 스크림은 호스트가 글래스 소스 안에 그린다.
  */
 @Composable
-internal fun Modifier.higPanel(shape: HigGlassShape, material: HigMaterial): Modifier {
+internal fun Modifier.higPanel(
+    shape: HigGlassShape,
+    material: HigMaterial,
+    layerBlock: (GraphicsLayerScope.() -> Unit)? = null,
+    hideOwnContent: Boolean = false,
+): Modifier {
     val acc = HigTheme.accessibility
     val colors = HigTheme.colors
     val sources = rememberLocalGlassSources()
@@ -46,7 +53,7 @@ internal fun Modifier.higPanel(shape: HigGlassShape, material: HigMaterial): Mod
         is HigGlassShape.Rounded -> RoundedCornerShape(shape.radius)
     }
     val base = if (acc.increaseContrast) border(1.dp, colors.opaqueSeparator, s) else this
-    if (acc.reduceTransparency || sources == null) return base.background(HigMaterials.opaque(material, colors.isDark), s)
+    if (acc.reduceTransparency || sources == null) return base.then(if (layerBlock == null) Modifier else Modifier.graphicsLayer(layerBlock)).background(HigMaterials.opaque(material, colors.isDark), s)
     val dark = colors.isDark
     val own = rememberOwnReach()
     val spec = remember(shape, material, dark) {
@@ -58,7 +65,7 @@ internal fun Modifier.higPanel(shape: HigGlassShape, material: HigMaterial): Mod
         }
     }
     val fill = remember(material, dark) { surfaceFill(HigMaterials.surface(material, dark)) }
-    return base.then(own.modifier).glass(sources, ZeroProgress, { spec }, reach = own.reach, surface = fill)
+    return base.then(own.modifier).glass(sources, ZeroProgress, { spec }, layerBlock = layerBlock, reach = own.reach, surface = fill, hideOwnContent = hideOwnContent)
 }
 
 /** 그리기 단계에 [radiusDp] 를 읽어 반경이 매 프레임 바뀌는 둥근 사각형. 반경은 짧은 변의 절반으로 제한한다. */

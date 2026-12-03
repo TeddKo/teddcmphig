@@ -94,6 +94,7 @@ private class Env(live: Boolean, minIntervalMs: Long = 0, readsEveryLive: Boolea
         exportDraw: (DrawScope.(Float) -> Unit)? = null,
         outputReady: MutableState<Boolean>? = null,
         sourceOnly: Boolean = false,
+        hideOwnContent: Boolean = false,
     ) {
         pipeline.params = GlassParams(
             sources = sources,
@@ -112,6 +113,7 @@ private class Env(live: Boolean, minIntervalMs: Long = 0, readsEveryLive: Boolea
             staticShadow = staticShadow,
             sourceOnly = sourceOnly,
             outputReady = outputReady,
+            hideOwnContent = hideOwnContent,
         )
         pipeline.refresh(Size24, 1f)
     }
@@ -432,6 +434,22 @@ class GlassPipelineTest {
         assertEquals(1, seen.size)
         assertTrue(seen.single().all { it == 0f })
         assertTrue(e.pipeline.hiddenLayers.all { (it as FakeHiddenLayer).alpha == 1f })
+        assertEquals(1f, e.layer("content").hidden.alpha)
+    }
+
+    @Test
+    fun i_hideOwnContent_addsContentLayerToHidden_alphaZeroOnlyDuringSubmit() {
+        val e = Env(live = true)
+        e.page.register(e.pipeline)
+        val seen = ArrayList<List<Float>>()
+        e.snapshotter.onSubmit = { seen += e.pipeline.hiddenLayers.map { (it as FakeHiddenLayer).alpha } }
+        e.configure(hideOwnContent = true)
+        e.place(0f)
+        e.tick(4)
+        assertEquals(6, e.pipeline.hiddenLayers.size)
+        assertTrue(e.pipeline.hiddenLayers.contains(e.layer("content").hidden))
+        assertFalse(e.pipeline.hiddenLayers.contains(e.layer("body").hidden))
+        assertTrue(seen.single().all { it == 0f })
         assertEquals(1f, e.layer("content").hidden.alpha)
     }
 

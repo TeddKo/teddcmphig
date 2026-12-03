@@ -234,8 +234,9 @@ internal data class GlassElement(
     val staticShadow: Boolean = false,
     val sourceOnly: Boolean = false,
     val outputReady: MutableState<Boolean>? = null,
+    val hideOwnContent: Boolean = false,
 ) : ModifierNodeElement<GlassNode>() {
-    private fun toParams() = GlassParams(sources, progress, spec, layerBlock, reach, export, exportDraw, behind, surface, front, staticShadow, sourceOnly, outputReady)
+    private fun toParams() = GlassParams(sources, progress, spec, layerBlock, reach, export, exportDraw, behind, surface, front, staticShadow, sourceOnly, outputReady, hideOwnContent)
 
     override fun create() = GlassNode(toParams(), hold)
 
