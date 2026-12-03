@@ -23,3 +23,9 @@ internal fun searchClearVisible(hasText: Boolean): Boolean = hasText
 internal fun searchCancelSlotDp(active: Boolean): Float = if (active) SearchCancelSizeDp + SearchCancelGapDp else 0f
 
 internal fun searchSubmit(state: TextFieldState, onSubmit: (String) -> Unit) = onSubmit(state.text.toString())
+
+/**
+ * 취소 버튼의 가로 오프셋(dp). 진행도 [slot] 0 에서 행 오른쪽 가장자리(필드 끝 + 간격에서 간격만큼 되돌림), 1 에서 필드 끝 + 간격.
+ * iOS 26.5 실측: 버튼은 크기를 유지한 채 오른쪽 가장자리에서 44 슬라이드하고 필드는 55 줄어든다(버튼 x = 필드 끝 + 11 * 진행도).
+ */
+internal fun searchCancelOffsetDp(slot: Float): Float = SearchCancelGapDp * (slot - 1f)
