@@ -410,7 +410,7 @@ internal fun SliderBody(
                                 scaleX = lensScale(l, SliderMetrics.ThumbWidthDp, SliderMetrics.LensWidthDp)
                                 scaleY = lensScale(l, SliderMetrics.ThumbHeightDp, SliderMetrics.LensHeightDp)
                             },
-                            overlay = glass.track, overlayTransform = SliderTrackTransform,
+                            overlay = glass.track,
                             container = glass.bounds, reachOf = reachOf, outputReady = lensReady,
                         ),
                     )
@@ -437,11 +437,3 @@ internal fun SliderBody(
 }
 
 private val SliderThumbSpec: (Float) -> GlassSpec = { GlassPresets.sliderThumb(it) }
-
-/** 트랙 층 배율(F17 슬라이더 썸): x lerp(2/3, 1, π), y lerp(0, 1, π). */
-private val SliderTrackTransform: GraphicsLayerScope.(Float) -> Unit = { pi ->
-    scaleX = TrackScaleXRest + (1f - TrackScaleXRest) * pi
-    scaleY = pi
-}
-
-private const val TrackScaleXRest = 2f / 3f
