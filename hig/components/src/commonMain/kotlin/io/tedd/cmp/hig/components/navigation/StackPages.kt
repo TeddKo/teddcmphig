@@ -13,6 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
@@ -48,12 +49,15 @@ internal class StackMotion(private val scope: CoroutineScope) {
     /** 정착 중인 pop 의 스택 축소. 애니메이션이 끊겨도 잃지 않도록 따로 보관. */
     private var pendingCommit: (() -> Unit)? = null
 
-    /** [apply] 로 새 페이지를 얹고 진행 1 에서 0 으로 정착(위 페이지가 시작 가장자리 반대쪽에서 들어옴). 정착 중인 pop 은 먼저 끝낸다. */
+    /**
+     * [apply] 로 새 페이지를 얹고 진행 1 에서 0 으로 정착(위 페이지가 시작 가장자리 반대쪽에서 들어옴). 정착 중인 pop 은 먼저 끝낸다.
+     * 새 페이지를 처음 조성·그리는 프레임이 끝난 다음 프레임부터 스프링 시계 시작. 첫 프레임 비용만큼 시계가 앞서 슬라이드 앞부분을 건너뛰는 것을 막는 처리.
+     */
     fun push(apply: () -> Unit) {
         pendingCommit?.let { commit -> pendingCommit = null; job?.cancel(); commit() }
         apply()
         progress = 1f
-        settle(0f)
+        settle(0f, afterFirstFrame = true)
     }
 
     /** 진행 1 로 정착한 뒤 [commit] 으로 스택을 줄이고 진행을 0 으로 되돌린다. */
@@ -72,9 +76,10 @@ internal class StackMotion(private val scope: CoroutineScope) {
         if (commit) pop(onCommit) else settle(0f)
     }
 
-    private fun settle(target: Float, after: () -> Unit = {}) {
+    private fun settle(target: Float, afterFirstFrame: Boolean = false, after: () -> Unit = {}) {
         job?.cancel()
         job = scope.launch {
+            if (afterFirstFrame && !reduceMotion) withFrameNanos {}
             if (reduceMotion) progress = target
             else Animatable(progress).animateTo(
                 target, spring(EdgeSwipeMetrics.SettleDamping, EdgeSwipeMetrics.SettleStiffness, visibilityThreshold = 0.0005f),
