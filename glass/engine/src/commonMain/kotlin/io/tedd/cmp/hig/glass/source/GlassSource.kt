@@ -146,6 +146,8 @@ class GlassSource internal constructor(internal val base: Color, layer: Graphics
     }
 
     private var savedAlphas = FloatArray(0)
+    private var hideDepth = 0
+    private var suppressDepth = 0
 
     private fun hideSavingAlphas() {
         var total = 0
@@ -158,7 +160,6 @@ class GlassSource internal constructor(internal val base: Color, layer: Graphics
             for (j in 0 until layers.size) {
                 savedAlphas[k++] = layers[j].alpha
                 layers[j].alpha = 0f
-                layers[j].effectSuppressed = true
             }
         }
     }
@@ -168,28 +169,43 @@ class GlassSource internal constructor(internal val base: Color, layer: Graphics
         for (i in 0 until members.size) {
             if (!members[i].readsSource(this)) continue
             val layers = members[i].hiddenLayers
-            for (j in 0 until layers.size) {
-                layers[j].effectSuppressed = false
-                layers[j].alpha = savedAlphas[k++]
-            }
+            for (j in 0 until layers.size) layers[j].alpha = savedAlphas[k++]
         }
     }
 
-    /** 동기 제출 구간 전용: 블록 동안 멤버의 숨김 층 alpha 를 0 으로 두고 예외에도 저장해 둔 값으로 복원. */
-    internal inline fun <T> hideMembers(block: () -> T): T {
-        hideMembersStart()
+    private fun setEffectsSuppressed(value: Boolean) {
+        for (i in 0 until members.size) {
+            if (!members[i].readsSource(this)) continue
+            val layers = members[i].hiddenLayers
+            for (j in 0 until layers.size) layers[j].effectSuppressed = value
+        }
+    }
+
+    /**
+     * 동기 제출 구간 전용: 블록 동안 멤버의 숨김 층 alpha 를 0 으로 두고 예외에도 저장해 둔 값으로 복원.
+     * 중첩 호출은 가장 바깥 호출만 저장·복원하므로 안쪽 호출이 저장값을 0 으로 덮지 않는다.
+     * [suppressEffects] 는 블록이 렌더 효과를 동기 래스터화하는 Skia 스냅샷 경로에서만 켜서 숨김 층의 효과도 함께 끈다.
+     */
+    internal inline fun <T> hideMembers(suppressEffects: Boolean = false, block: () -> T): T {
+        hideMembersStart(suppressEffects)
         try {
             return block()
         } finally {
-            hideMembersEnd()
+            hideMembersEnd(suppressEffects)
         }
     }
 
     @PublishedApi
-    internal fun hideMembersStart() = hideSavingAlphas()
+    internal fun hideMembersStart(suppressEffects: Boolean) {
+        if (hideDepth++ == 0) hideSavingAlphas()
+        if (suppressEffects && suppressDepth++ == 0) setEffectsSuppressed(true)
+    }
 
     @PublishedApi
-    internal fun hideMembersEnd() = restoreSavedAlphas()
+    internal fun hideMembersEnd(suppressEffects: Boolean) {
+        if (suppressEffects && --suppressDepth == 0) setEffectsSuppressed(false)
+        if (--hideDepth == 0) restoreSavedAlphas()
+    }
 }
 
 /** 서브트리를 기록해 소스로 만드는 상태 생성. `base` 는 스냅샷 불투명화 색. */

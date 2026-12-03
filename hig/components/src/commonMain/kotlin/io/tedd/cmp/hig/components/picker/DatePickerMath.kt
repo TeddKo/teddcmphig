@@ -38,6 +38,10 @@ internal object DatePickerMath {
     fun normalize(value: HigDateTime, range: ClosedRange<CivilDate>?, minuteInterval: Int): HigDateTime =
         HigDateTime(CalendarMath.clampDate(value.date, range), CivilTime(value.time.hour, snapMinute(value.time.minute, minuteInterval)))
 
+    /** 최신 [latest] 가 아직 [normalized] 로 정규화될 때만 true. 그 사이 값이 바뀌었다면 낡은 정규화 값으로 덮어쓰지 않는다. */
+    fun shouldNotifyNormalized(latest: HigDateTime, normalized: HigDateTime, range: ClosedRange<CivilDate>?, minuteInterval: Int): Boolean =
+        latest != normalized && normalize(latest, range, minuteInterval) == normalized
+
     fun yearBounds(range: ClosedRange<CivilDate>?, around: Int): IntRange =
         if (range != null) range.start.year..range.endInclusive.year else (around - 100)..(around + 100)
 

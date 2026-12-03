@@ -81,7 +81,10 @@ fun HigDatePicker(
     val is24 = use24Hour ?: PlatformCalendar.uses24Hour(localeTag)
     val current = remember(value, range, minuteInterval) { DatePickerMath.normalize(value, range, minuteInterval) }
     val latestChange = rememberUpdatedState(onValueChange)
-    LaunchedEffect(current) { if (current != value) latestChange.value(current) }
+    val latestValue = rememberUpdatedState(value)
+    LaunchedEffect(value, current) {
+        if (DatePickerMath.shouldNotifyNormalized(latestValue.value, current, range, minuteInterval)) latestChange.value(current)
+    }
     when (style) {
         DatePickerStyle.Wheels -> DateWheels(current, onValueChange, components, range, minuteInterval, is24, localeTag, modifier)
         DatePickerStyle.Graphical -> GraphicalDatePicker(current, onValueChange, components, range, minuteInterval, is24, localeTag, today, modifier)

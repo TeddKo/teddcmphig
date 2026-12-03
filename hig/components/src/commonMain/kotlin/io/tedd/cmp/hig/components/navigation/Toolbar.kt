@@ -179,12 +179,13 @@ private fun GroupCapsule(g: ToolbarDecl.Group) {
     ) {
         g.buttons.forEach { b ->
             val modifier = Modifier.higDebounceClickable(source, indication = null, role = Role.Button, onClick = b.onClick)
+            val pressModifier = if (single) Modifier.graphicsLayer(pressLayer) else Modifier
             when (b) {
                 is ToolbarButton.Icon -> Box(
-                    modifier.size(ToolbarMetrics.ItemHeight.dp).semantics { contentDescription = b.description }.graphicsLayer(pressLayer),
+                    modifier.size(ToolbarMetrics.ItemHeight.dp).semantics { contentDescription = b.description }.then(pressModifier),
                     contentAlignment = Alignment.Center,
                 ) { HigIcon(b.glyph, null, size = 24.dp, tint = content, weight = SymbolWeight.Regular) }
-                is ToolbarButton.Text -> Box(modifier.height(ToolbarMetrics.ItemHeight.dp).padding(horizontal = ToolbarMetrics.TextPadding.dp).graphicsLayer(pressLayer), contentAlignment = Alignment.Center) {
+                is ToolbarButton.Text -> Box(modifier.height(ToolbarMetrics.ItemHeight.dp).padding(horizontal = ToolbarMetrics.TextPadding.dp).then(pressModifier), contentAlignment = Alignment.Center) {
                     HigText(b.text, style = HigTextStyle.Body, color = content, maxLines = 1)
                 }
             }

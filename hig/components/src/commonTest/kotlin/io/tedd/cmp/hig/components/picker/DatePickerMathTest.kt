@@ -5,6 +5,7 @@ import io.tedd.cmp.hig.tokens.date.CivilTime
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class DatePickerMathTest {
@@ -77,5 +78,16 @@ class DatePickerMathTest {
     fun dateTimeOrdering() {
         assertTrue(HigDateTime(CivilDate(2026, 1, 1), CivilTime(23, 0)) < HigDateTime(CivilDate(2026, 1, 2), CivilTime(0, 0)))
         assertTrue(HigDateTime(CivilDate(2026, 1, 1), CivilTime(9, 0)) < HigDateTime(CivilDate(2026, 1, 1), CivilTime(9, 5)))
+    }
+
+    @Test
+    fun shouldNotifyNormalized_판정() {
+        val r = CivilDate(2026, 11, 10)..CivilDate(2026, 11, 20)
+        val out = HigDateTime(CivilDate(2026, 11, 25), CivilTime(9, 0))
+        val clamped = DatePickerMath.normalize(out, r, 1)
+        assertTrue(DatePickerMath.shouldNotifyNormalized(out, clamped, r, 1))
+        assertFalse(DatePickerMath.shouldNotifyNormalized(clamped, clamped, r, 1))
+        val newer = HigDateTime(CivilDate(2026, 11, 15), CivilTime(9, 0))
+        assertFalse(DatePickerMath.shouldNotifyNormalized(newer, clamped, r, 1))
     }
 }

@@ -183,6 +183,7 @@ fun HigSwipeActionsBox(
         if (initiallyOpen != null) {
             val onRight = (initiallyOpen == SwipeEdge.Trailing) != rtl
             x = (if (onRight) -1f else 1f) * openWidthPx(initiallyOpen)
+            coordinator?.opened(close) { rowBounds[0] }
         }
     }
     DisposableEffect(coordinator) { onDispose { coordinator?.released(close) } }

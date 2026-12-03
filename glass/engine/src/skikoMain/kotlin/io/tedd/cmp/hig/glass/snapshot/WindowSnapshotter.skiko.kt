@@ -33,7 +33,7 @@ internal class LayerImageSnapshotter(private val context: GraphicsContext) : Sna
             override suspend fun await(): Snapshot {
                 try {
                     val hide = job.hideSource
-                    val bitmap = if (hide != null) hide.hideMembers { layer.toImageBitmap() } else layer.toImageBitmap()
+                    val bitmap = if (hide != null) hide.hideMembers(suppressEffects = true) { layer.toImageBitmap() } else layer.toImageBitmap()
                     return Snapshot(bitmap, origin, scale)
                 } finally {
                     context.releaseGraphicsLayer(layer)

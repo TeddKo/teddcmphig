@@ -60,9 +60,9 @@ internal class GraphicsImageLayerHost(
     }
 
     override var effect: RenderEffect?
-        get() = layer.renderEffect
+        get() = if (hideable.effectSuppressed) held else layer.renderEffect
         set(value) {
-            layer.renderEffect = value
+            if (hideable.effectSuppressed) held = value else layer.renderEffect = value
         }
 
     override fun record(scope: DrawScope, size: IntSize, block: DrawScope.() -> Unit) {

@@ -31,7 +31,7 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import io.tedd.cmp.hig.components.foundation.HigTheme
@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
@@ -113,11 +114,13 @@ internal fun PopoverCard(
                 val s = 0.9f + 0.1f * progress
                 alpha = progress.coerceIn(0f, 1f); scaleX = s; scaleY = s; transformOrigin = origin
             }
-            .drawWithContent {
-                val a = arrow()
-                if (a != null) drawPopoverArrow(a, null)
-                drawContent()
-                if (a != null) drawPopoverArrow(a, arrowColor)
+            .drawWithCache {
+                val path = arrow()?.let { popoverArrowPath(it, size) }
+                onDrawWithContent {
+                    if (path != null) drawPopoverArrow(path, null)
+                    drawContent()
+                    if (path != null) drawPopoverArrow(path, arrowColor)
+                }
             }
             .higElevationShadow(40.dp, RoundedCornerShape(PopoverMetrics.Radius.dp), PopoverShadow, PopoverShadow)
             .higPanel(HigGlassShape.Rounded(PopoverMetrics.Radius.dp), HigMaterial.GlassPopover)
@@ -149,8 +152,8 @@ internal fun PopoverPositioner(anchor: Rect?, edge: PopoverEdge, onArrow: (Popov
     }
 }
 
-/** 상자 변 바깥으로 솟은 둥근 끝 화살표. 밑변은 상자 안쪽으로 1dp 겹쳐 이음매가 비치지 않는다. [color] 가 null 이면 상자 뒤에 깔 번진 그림자만 그린다. */
-internal fun DrawScope.drawPopoverArrow(arrow: PopoverArrow, color: Color?) {
+/** 상자 변 바깥으로 솟은 둥근 끝 화살표 윤곽. 밑변은 상자 안쪽으로 1dp 겹쳐 이음매가 비치지 않는다. */
+internal fun Density.popoverArrowPath(arrow: PopoverArrow, size: Size): Path {
     val h = PopoverMetrics.ArrowHeight.dp.toPx()
     val half = PopoverMetrics.ArrowWidth.dp.toPx() / 2f
     val overlap = 1.dp.toPx()
@@ -161,7 +164,7 @@ internal fun DrawScope.drawPopoverArrow(arrow: PopoverArrow, color: Color?) {
         PopoverArrowSide.Left -> Offset(-v, a + u)
         PopoverArrowSide.Right -> Offset(size.width + v, a + u)
     }
-    val path = Path().apply {
+    return Path().apply {
         moveTo(at(-half, -overlap))
         lineTo(at(-half, 0f))
         cubicTo(at(-half * 0.45f, 0f), at(-half * 0.2f, h), at(0f, h))
@@ -169,6 +172,10 @@ internal fun DrawScope.drawPopoverArrow(arrow: PopoverArrow, color: Color?) {
         lineTo(at(half, -overlap))
         close()
     }
+}
+
+/** [path] 를 [color] 로 채운다. [color] 가 null 이면 상자 뒤에 깔 번진 그림자만 그린다. */
+internal fun DrawScope.drawPopoverArrow(path: Path, color: Color?) {
     if (color != null) {
         drawPath(path, color)
         return

@@ -132,9 +132,32 @@ class GlassSourceTest {
         val m = FakeMember(List(3) { FakeLayer() })
         s.register(m)
         var inside = false
-        s.hideMembers { inside = m.hiddenLayers.all { (it as FakeLayer).effectSuppressed } }
+        s.hideMembers(suppressEffects = true) { inside = m.hiddenLayers.all { (it as FakeLayer).effectSuppressed } }
         assertTrue(inside)
         assertTrue(m.hiddenLayers.none { (it as FakeLayer).effectSuppressed })
+    }
+
+    @Test
+    fun hideMembers_기본은_효과_유지() {
+        val s = source()
+        val m = FakeMember(List(2) { FakeLayer() })
+        s.register(m)
+        var inside = true
+        s.hideMembers { inside = m.hiddenLayers.any { (it as FakeLayer).effectSuppressed } }
+        assertFalse(inside)
+    }
+
+    @Test
+    fun hideMembers_중첩은_저장_alpha_를_덮지_않음() {
+        val s = source()
+        val m = FakeMember(listOf(FakeLayer(0.5f)))
+        s.register(m)
+        s.hideMembers {
+            s.hideMembers(suppressEffects = true) { assertEquals(0f, m.hiddenLayers[0].alpha) }
+            assertEquals(0f, m.hiddenLayers[0].alpha)
+            assertFalse((m.hiddenLayers[0] as FakeLayer).effectSuppressed)
+        }
+        assertEquals(0.5f, m.hiddenLayers[0].alpha)
     }
 
     @Test

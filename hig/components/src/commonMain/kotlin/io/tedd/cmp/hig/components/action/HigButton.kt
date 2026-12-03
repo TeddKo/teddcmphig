@@ -93,7 +93,7 @@ internal fun buttonColors(style: HigButtonStyle, tint: Color?, role: HigButtonRo
     }
 }
 
-internal val PressDim = 0.75f
+internal const val PressDim = 0.75f
 private val PlainPressDim = 0.2f
 
 private val Glassy = setOf(HigButtonStyle.Glass, HigButtonStyle.ProminentGlass)
