@@ -19,6 +19,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -94,7 +101,16 @@ fun HigList(
             snapshotFlow { state.isScrollInProgress }.collect { if (it) coordinator.closeAll() }
         }
         CompositionLocalProvider(LocalSwipeCoordinator provides coordinator) {
-            LazyColumn(Modifier.fillMaxWidth(), state, contentPadding) { ListBuilder(style, this).content() }
+            val origin = remember { arrayOf(Offset.Zero) }
+            LazyColumn(
+                Modifier.fillMaxWidth().onGloballyPositioned { origin[0] = it.positionInRoot() }.pointerInput(coordinator) {
+                    awaitEachGesture {
+                        val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                        if (coordinator.dismissOutside(origin[0] + down.position)) down.consume()
+                    }
+                },
+                state, contentPadding,
+            ) { ListBuilder(style, this).content() }
         }
     }
 }

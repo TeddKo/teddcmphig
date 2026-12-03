@@ -34,6 +34,12 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
@@ -90,21 +96,33 @@ class HigSwipeActions(
 @Stable
 class SwipeCoordinator {
     private var open: (() -> Unit)? = null
+    private var openBounds: (() -> Rect?)? = null
 
-    internal fun opened(close: () -> Unit) {
+    internal fun opened(close: () -> Unit, bounds: () -> Rect? = { null }) {
         val prev = open
         open = close
+        openBounds = bounds
         if (prev != null && prev !== close) prev()
     }
 
     internal fun released(close: () -> Unit) {
-        if (open === close) open = null
+        if (open === close) { open = null; openBounds = null }
     }
 
     fun closeAll() {
         val prev = open
         open = null
+        openBounds = null
         prev?.invoke()
+    }
+
+    /** 열린 행이 있고 루트 좌표 [position] 이 그 행 밖이면 모두 닫고 true(호출자가 터치를 소비). 행 안쪽 터치는 행이 직접 처리한다. */
+    internal fun dismissOutside(position: Offset): Boolean {
+        if (open == null) return false
+        val b = openBounds?.invoke()
+        if (b != null && b.contains(position)) return false
+        closeAll()
+        return true
     }
 
     /** [except] 가 아닌 열린 행만 닫는다. */
@@ -116,8 +134,7 @@ class SwipeCoordinator {
 val LocalSwipeCoordinator = staticCompositionLocalOf<SwipeCoordinator?> { null }
 
 /**
- * [content] 를 좌우로 끌어 [actions] 를 드러낸다. iOS 목록 셀처럼 카드 면([surface], [shape])은 제자리에서 폭만 줄고(가장자리 고정, 반대쪽 모서리가 둥글게 따라옴)
- * (이동 중인 셀은 systemGray5 로 칠해진다: 실측 #E5E5EA) 내용은 `offset {}` 레이아웃으로 밀려난다(글래스 기록 호환). 놓으면 열림 정지 또는 닫힘,
+ * [content] 를 좌우로 끌어 [actions] 를 드러낸다. iOS 목록 셀처럼 카드 면([surface], [shape])은 제자리에서 폭만 줄고(가장자리 고정, 반대쪽 모서리가 둥글게 따라옴, 면 색 유지) 내용은 `offset {}` 레이아웃으로 밀려난다(글래스 기록 호환). 놓으면 열림 정지 또는 닫힘,
  * 행 폭의 1/3 넘게 끌거나 빠르게 던지면 전체 스와이프(첫 액션 실행). 열림 폭 밖은 [HigSwipeActions.allowsFullSwipe] 가 false 일 때 고무줄 저항.
  * [initiallyOpen] 은 해당 쪽을 연 채로 시작한다(상태 복원·스냅샷용). [revealedShape] 는 열린 동안의 면 모양(드러난 쪽 모서리가 둥글게). [edgeInset] 은 카드 좌우 마진: 액션 알약은 카드의 원래 범위 안에 놓인다.
  * 접근성: 스와이프가 유일한 경로가 되지 않도록 모든 액션을 `customActions` 로도 노출한다. RTL 에서는 리딩/트레일링 방향이 반전된다.
@@ -147,6 +164,7 @@ fun HigSwipeActionsBox(
     var x by remember { mutableFloatStateOf(0f) }
     var width by remember { mutableFloatStateOf(0f) }
     val anim = remember { arrayOfNulls<Job>(1) }
+    val rowBounds = remember { arrayOfNulls<Rect>(1) }
 
     fun actionsFor(edge: SwipeEdge) = if (edge == SwipeEdge.Leading) current.leading else current.trailing
     fun edgeOf(v: Float) = swipeEdgeFor(if (v < 0f) -1 else 1, rtl)
@@ -184,7 +202,7 @@ fun HigSwipeActionsBox(
         )
         when (settle) {
             SwipeSettle.Closed -> { coordinator?.released(close); settleTo(0f) }
-            SwipeSettle.Open -> { coordinator?.opened(close); settleTo(dir * open) }
+            SwipeSettle.Open -> { coordinator?.opened(close) { rowBounds[0] }; settleTo(dir * open) }
             SwipeSettle.Full -> { coordinator?.released(close); commitFull(edge) }
         }
     }
@@ -193,18 +211,19 @@ fun HigSwipeActionsBox(
         (actions.leading + actions.trailing).map { a -> CustomAccessibilityAction(a.label) { a.onClick(); true } }
     }
 
-    Box(modifier.clipToBounds().onSizeChanged { width = it.width.toFloat() }) {
+    Box(modifier.clipToBounds().onSizeChanged { width = it.width.toFloat() }.onGloballyPositioned { rowBounds[0] = it.boundsInRoot() }) {
         Box(
             Modifier
                 .semantics { this.customActions = customActions }
                 .pointerInput(rtl, density) {
                     awaitEachGesture {
-                        val down = awaitFirstDown(requireUnconsumed = false)
+                        val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
                         anim[0]?.cancel()
                         coordinator?.closeOthers(close)
                         val tracker = VelocityTracker()
                         tracker.addPosition(down.uptimeMillis, down.position)
                         val start = x
+                        if (start != 0f) down.consume()
                         var sum = 0f
                         val slop = awaitHorizontalTouchSlopOrCancellation(down.id) { c, over -> c.consume(); sum += over }
                         if (slop == null) {
@@ -239,12 +258,12 @@ fun HigSwipeActionsBox(
             ) {
                 val cardW = with(LocalDensity.current) { (width - 2 * edgeInset.toPx()).coerceAtLeast(0f).toDp() }
                 CardSurface(
-                    if (x != 0f && surface != Color.Unspecified) HigTheme.colors.systemGray5 else surface,
+                    surface,
                     if (x != 0f && revealedShape != null) revealedShape((edgeOf(x) == SwipeEdge.Trailing) != rtl) else shape,
                     Modifier.fillMaxWidth(),
                 ) {
                     Box(Modifier.fillMaxWidth().clipToBounds()) {
-                        Box(Modifier.requiredWidth(cardW).offset { IntOffset(if (x < 0f) x.roundToInt() else 0, 0) }) {
+                        Box(Modifier.wrapContentWidth(Alignment.Start, unbounded = true).width(cardW).offset { IntOffset(if (x < 0f) x.roundToInt() else 0, 0) }) {
                             content()
                         }
                     }
