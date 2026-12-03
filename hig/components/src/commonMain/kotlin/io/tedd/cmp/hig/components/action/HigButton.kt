@@ -20,12 +20,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -41,12 +44,14 @@ import io.tedd.cmp.hig.components.foundation.HigGlassMaterial
 import io.tedd.cmp.hig.components.foundation.higGlassSurface
 import io.tedd.cmp.hig.components.foundation.rememberPressGlow
 import io.tedd.cmp.hig.components.foundation.trackPressGlow
+import io.tedd.cmp.hig.components.foundation.glassPressScale
 import io.tedd.cmp.hig.components.foundation.higTouchTarget
 import io.tedd.cmp.hig.icons.HigGlyph
 import io.tedd.cmp.hig.icons.HigIcons
 import io.tedd.cmp.hig.icons.SymbolWeight
 import io.tedd.cmp.hig.tokens.color.HigColors
 import io.tedd.cmp.hig.tokens.haptics.HigImpact
+import io.tedd.cmp.hig.tokens.motion.HigDurations
 import io.tedd.cmp.hig.tokens.motion.MotionToken
 import io.tedd.cmp.hig.tokens.type.HigTextStyle
 
@@ -88,11 +93,7 @@ internal fun buttonColors(style: HigButtonStyle, tint: Color?, role: HigButtonRo
     }
 }
 
-/** 글래스 눌림 확대량(실측 K§7: 폭 +17pt, 높이 +8.5pt, 원형은 +12.5pt 동일). [p] 0..1(스프링 오버슈트 허용). */
-internal fun glassGrow(p: Float, circle: Boolean): Pair<Dp, Dp> =
-    if (circle) (12.5f * p).dp to (12.5f * p).dp else (17f * p).dp to (8.5f * p).dp
-
-private val PressDim = 0.75f
+internal val PressDim = 0.75f
 private val PlainPressDim = 0.2f
 
 private val Glassy = setOf(HigButtonStyle.Glass, HigButtonStyle.ProminentGlass)
@@ -142,16 +143,17 @@ private fun ButtonSurface(
             .higTouchTarget(),
         contentAlignment = Alignment.Center,
     ) {
-        Box(sizeMod.then(if (glass) Modifier.trackPressGlow(glow) else Modifier)) {
+        var boxWidth by remember { mutableFloatStateOf(0f) }
+        Box(sizeMod.onSizeChanged { boxWidth = it.width.toFloat() }.then(if (glass) Modifier.trackPressGlow(glow) else Modifier)) {
             if (glass) {
                 Box(
                     Modifier.matchParentSize().higGlassSurface(
                         if (circle) HigGlassShape.Circle else HigGlassShape.Capsule, HigGlassMaterial.Regular,
                         colors.container.takeIf { it != Color.Transparent },
                         layerBlock = {
-                            val (dw, dh) = glassGrow(p, circle)
-                            scaleX = 1f + dw.toPx() / size.width
-                            scaleY = 1f + dh.toPx() / size.height
+                            val s = glassPressScale(p, size.width, HigDurations.GlassPressGrow.dp.toPx())
+                            scaleX = s
+                            scaleY = s
                         },
                         glow = glow,
                         surfaceColor = colors.container,
@@ -165,7 +167,16 @@ private fun ButtonSurface(
                 LocalHigTextStyle provides HigTheme.typography[textStyle],
             ) {
                 Row(
-                    contentPadding.alpha(1f - (1f - dim) * p).align(Alignment.Center),
+                    contentPadding
+                        .graphicsLayer {
+                            if (glass) {
+                                val s = glassPressScale(p, boxWidth, HigDurations.GlassPressGrow.dp.toPx())
+                                scaleX = s
+                                scaleY = s
+                            }
+                            alpha = 1f - (1f - dim) * p
+                        }
+                        .align(Alignment.Center),
                     horizontalArrangement = Arrangement.spacedBy(0.dp, Alignment.CenterHorizontally),
                     verticalAlignment = Alignment.CenterVertically,
                     content = content,
@@ -178,7 +189,7 @@ private fun ButtonSurface(
 /**
  * iOS 26 버튼. [content] 는 [LocalHigContentColor]/[LocalHigTextStyle] 이 스타일에 맞게 설정된 Row.
  * 글래스 스타일은 [io.tedd.cmp.hig.components.foundation.HigGlassContainer]/스캐폴드 백드롭 안에서 굴절하고, 밖이면 불투명 폴백.
- * [haptic] null 이면 햅틱 없음. 눌림: 글래스는 폭 +17pt 스프링(ω24.5 ζ0.625, 해제 ζ0.35), 그 외는 라벨 불투명도 0.75(Plain 0.2).
+ * [haptic] null 이면 햅틱 없음. 눌림: 글래스는 내용까지 폭 +16.5pt 균일 확대([HigDurations.GlassPressGrow], 누름 ω120 ζ1, 해제 ω18.4 ζ0.52), 그 외는 라벨 불투명도 0.75(Plain 0.2).
  */
 @Composable
 fun HigButton(

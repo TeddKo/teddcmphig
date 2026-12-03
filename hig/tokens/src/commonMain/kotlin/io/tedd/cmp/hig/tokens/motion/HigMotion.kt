@@ -79,10 +79,10 @@ enum class MotionToken(val spring: MotionSpring, val fades: Boolean = false) {
     SliderThumbPress(MotionSpring.fromOmega(28f, 0.55f)),
     /** 실측(fit): 슬라이더 썸 릴리스 축소 ω16.5 ζ0.70 */
     SliderThumbRelease(MotionSpring.fromOmega(16.5f, 0.7f)),
-    /** 실측(fit): 글래스 버튼 누름 ω24.5 ζ0.625 */
-    GlassPress(MotionSpring.fromOmega(24.5f, 0.625f)),
-    /** 실측(fit): 글래스 버튼 릴리스 ω16 ζ0.35(언더슈트 7%, 오버슈트 2%) */
-    GlassRelease(MotionSpring.fromOmega(16f, 0.35f)),
+    /** 실측(60fps 녹화): iOS 26.5 글래스 버튼 누름은 1프레임 안에 최종 크기에 도달하는 거의 즉시 전환이라 ω120 ζ1 임계감쇠(33ms 에 90%) */
+    GlassPress(MotionSpring.fromOmega(120f, 1f)),
+    /** 실측(60fps 녹화 폭 궤적 fit): 글래스 버튼 릴리스 ω18.4 ζ0.52(0 통과 8프레임·최저 12프레임, 언더슈트 눌림량의 약 15%) */
+    GlassRelease(MotionSpring.fromOmega(18.4f, 0.52f)),
     /** 실측(fit): 페이지 스냅 ω16 ζ0.875(초기 속도는 호출 측) */
     PageSnap(MotionSpring.fromOmega(16f, 0.875f)),
     /** 실측 적합: iOS 바운스 릴리스(glass 설계 H §3) */
@@ -98,6 +98,12 @@ object HigDurations {
     const val ReduceMotionFade = 200
     val DefaultEasing = CubicBezierEasing(0.25f, 0.1f, 0.25f, 1f)
     val EaseInOutEasing = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)
+
+    /**
+     * 글래스 버튼 눌림 확대량 dp: iOS 26.5 실측 결과 버튼 크기와 무관하게 폭이 이만큼 늘고 높이는 같은 배율로 따라 늘어난다
+     * (폭 90·120·160·300pt 에서 +17.3·+16·+16·+17.3, 지름 48pt 원 +16). 배율 = 1 + 이 값 / 폭.
+     */
+    const val GlassPressGrow = 16.5f
 
     /** 알림 등장 시작 스케일(1.2 -> 1, [MotionToken.AlertAppear] 스프링). */
     const val AlertScaleFrom = 1.2f

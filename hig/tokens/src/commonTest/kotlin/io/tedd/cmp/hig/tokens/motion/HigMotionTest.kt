@@ -55,8 +55,8 @@ class HigMotionTest {
     fun fittedTokensUseOmegaZeta() {
         assertSpring(MotionToken.Selection, 0.9f, 225f)
         assertSpring(MotionToken.SliderThumbPress, 0.55f, 784f)
-        assertSpring(MotionToken.GlassPress, 0.625f, 600.25f)
-        assertSpring(MotionToken.GlassRelease, 0.35f, 256f)
+        assertSpring(MotionToken.GlassPress, 1f, 14400f)
+        assertSpring(MotionToken.GlassRelease, 0.52f, 338.56f)
         assertSpring(MotionToken.PageSnap, 0.875f, 256f)
         assertEquals(1.2f, HigDurations.AlertScaleFrom)
         assertEquals(50, HigDurations.ActivityIndicatorRevolution / HigDurations.ActivityIndicatorFrames)

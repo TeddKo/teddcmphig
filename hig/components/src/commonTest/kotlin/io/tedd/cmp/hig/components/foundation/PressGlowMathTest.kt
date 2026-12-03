@@ -29,4 +29,13 @@ class PressGlowMathTest {
         assertEquals(57.4f / 37f, lensScale(1f, 37f, 57.4f), tol)
         assertEquals(1f + (57.4f / 37f - 1f) / 2f, lensScale(0.5f, 37f, 57.4f), tol)
     }
+
+    @Test
+    fun glassPressScaleGrowsWidthByFixedAmountAtAnySize() {
+        assertEquals(1f, glassPressScale(0f, 360f, 50f), tol)
+        assertEquals(408f / 360f, glassPressScale(1f, 360f, 48f), tol)
+        assertEquals(192f / 144f, glassPressScale(1f, 144f, 48f), tol)
+        assertEquals(1f - 0.15f * 48f / 360f, glassPressScale(-0.15f, 360f, 48f), tol)
+        assertEquals(1f, glassPressScale(1f, 0f, 48f), tol)
+    }
 }

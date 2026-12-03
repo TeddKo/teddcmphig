@@ -80,6 +80,10 @@ internal fun Modifier.trackPressGlow(state: PressGlowState): Modifier = pointerI
     }
 }
 
+/** 글래스 눌림 배율: 폭 [widthPx] 가 [growPx] 만큼 늘어나는 균일 배율. [progress] 는 0..1(릴리스 스프링의 언더슈트·오버슈트 허용). */
+internal fun glassPressScale(progress: Float, widthPx: Float, growPx: Float): Float =
+    if (widthPx <= 0f) 1f else 1f + progress * growPx / widthPx
+
 /** 부드러운 단계 S(x) = x²(3 − 2x). */
 internal fun smoothStep(x: Float): Float {
     val t = x.coerceIn(0f, 1f)
