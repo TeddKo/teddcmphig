@@ -52,6 +52,7 @@ internal fun Modifier.higPanel(shape: HigGlassShape, material: HigMaterial): Mod
     val spec = remember(shape, material, dark) {
         when (material) {
             HigMaterial.GlassDialog -> GlassPresets.dialog(dark, shape.radii())
+            HigMaterial.GlassPopover -> GlassPresets.popover(shape.radii())
             HigMaterial.GlassSearch -> GlassPresets.searchField()
             else -> GlassPresets.panel(shape.radii())
         }

@@ -58,4 +58,20 @@ class PopoverPlacementTest {
         assertEquals(true, usesPopover(390f, PopoverCompactAdaptation.Popover))
         assertEquals(true, usesPopover(820f, PopoverCompactAdaptation.Sheet))
     }
+
+    @Test fun arrowPointsAtAnchorCenterAndClampsToCardEdges() {
+        val placed = placePopover(anchor, size, container, PopoverEdge.Top)
+        val centered = popoverArrow(anchor, placed.rect, placed.edge, false, 20f)
+        assertEquals(PopoverArrowSide.Top, centered.side)
+        assertEquals(100f, centered.along)
+        val clamped = popoverArrow(Rect(0f, 300f, 20f, 340f), placed.rect, placed.edge, false, 20f)
+        assertEquals(20f, clamped.along)
+    }
+
+    @Test fun arrowSideFollowsRtlAndFlip() {
+        val rect = Rect(0f, 0f, 200f, 100f)
+        assertEquals(PopoverArrowSide.Left, popoverArrow(anchor, rect, PopoverEdge.Leading, false, 20f).side)
+        assertEquals(PopoverArrowSide.Right, popoverArrow(anchor, rect, PopoverEdge.Leading, true, 20f).side)
+        assertEquals(PopoverArrowSide.Bottom, popoverArrow(anchor, rect, PopoverEdge.Bottom, false, 20f).side)
+    }
 }
