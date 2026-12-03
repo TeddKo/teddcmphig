@@ -76,9 +76,13 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.milliseconds
 
 /** 비활성 컨트롤 전체에 적용하는 알파(HigToggle 과 동일). */
 private const val SliderDisabledAlpha = 0.33f
+
+/** iOS 26.5 UISlider 실측: 탭이 아무리 짧아도 누른 지 약 0.22s 뒤에 축소가 시작된다(down 0.05·0.1·0.25s 탭에서 0.217·0.245·0.30s). */
+private val SliderLensMinHold = 220.milliseconds
 
 /** 미채움 트랙: 라이트 검정, 다크 흰색 각 알파 0.10(K §3, 실측 #DADADE / #191919 on 배경). */
 private const val TrackAlpha = 0.10f
@@ -221,7 +225,7 @@ internal fun SliderCore(
     var lastActive by remember { mutableIntStateOf(n - 1) }
     val hold = rememberGlassWindowHold()
     val scales = List(n) { remember { mutableFloatStateOf(0f) } }
-    val lenses = List(n) { rememberLensProgress(pressedIndex == it, hold, rawOut = scales[it]) }
+    val lenses = List(n) { rememberLensProgress(pressedIndex == it, hold, rawOut = scales[it], minHold = SliderLensMinHold) }
     val overs = List(n) { remember { mutableFloatStateOf(0f) } }
     val overJobs = remember { arrayOfNulls<Job>(2) }
     val scope = rememberCoroutineScope()
@@ -280,7 +284,7 @@ internal fun SliderCore(
                 val tw = SliderMetrics.ThumbWidthDp * density
                 val start = current
                 var index = nearestThumb(sliderPointerFraction(down.position.x, 0f, w, tw, rtl), start)
-                val onThumb = abs(down.position.x - sliderThumbCenterX(start[index], w, tw, rtl)) <= tw / 2
+                val onThumb = abs(down.position.x - sliderThumbCenterX(start[index], w, tw, rtl)) <= SliderMetrics.HitRadiusDp * density
                 if (!onThumb) return@awaitEachGesture
                 try {
                     pressedIndex = index

@@ -255,18 +255,20 @@ class GlassDragTest : GlassShotBase() {
         reveal()
         val node = rule.onNode(matcher)
         val b = node.pxBounds()
-        val d = density
         val step = b.w * 0.4f / (WARM + FRAMES)
         val values = ArrayList<Float>()
         val res = drag(center(b), stepAt = constant(Offset(step, 0f))) { values += sliderValue(node) }
         assertHeldDrag(res, "슬라이더")
-        val lo = 1f / b.w * (1f - SLIDER_GAIN_SLACK)
-        val hi = 1f / (b.w - 2 * THUMB_MAX_DP * d) * (1f + SLOPE_SLACK)
+        val perFrame = step / b.w
         val first = values.indexOfFirst { it != values[0] }
         assertTrue(first > 0, "슬라이더 값이 움직이지 않음")
         for (i in first + 1 until values.size) {
-            val slope = (values[i] - values[first]) / (step * (i - first))
-            assertTrue(slope in lo..hi, "슬라이더 프레임 $i: 값 증가율 $slope 가 손가락 추종 범위 $lo..$hi 밖")
+            val moved = values[i] - values[first]
+            val expected = perFrame * (i - first)
+            assertTrue(
+                abs(moved - expected) <= perFrame * (1f + SLOPE_SLACK),
+                "슬라이더 프레임 $i: 이동 $moved 가 기대 $expected(프레임당 손가락 변위 / 폭, 지연 1프레임 허용) 에서 벗어남",
+            )
         }
     }
 
@@ -334,7 +336,5 @@ class GlassDragTest : GlassShotBase() {
         const val TOGGLE_LEG = 6
         const val TOGGLE_AMPLITUDE_DP = 10f
         const val SLOPE_SLACK = 0.02f
-        const val SLIDER_GAIN_SLACK = 0.1f
-        const val THUMB_MAX_DP = 60f
     }
 }

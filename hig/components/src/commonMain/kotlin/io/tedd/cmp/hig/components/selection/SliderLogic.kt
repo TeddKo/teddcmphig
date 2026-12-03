@@ -17,6 +17,7 @@ internal object SliderMetrics {
     const val BleedDp = 12f
     const val IconGapDp = 8f
     const val SlopDp = 10f
+    const val HitRadiusDp = 22f
 }
 
 /** 값 -> 0..1 위치. 범위가 퇴화(min == max)하면 0. */
