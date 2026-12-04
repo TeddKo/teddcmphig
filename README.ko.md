@@ -31,12 +31,13 @@
 
 샘플 앱(`sample/`)에서 캡처했습니다. 카탈로그 각 페이지는 `--es scene page:<ID>` 로 바로 열 수 있습니다.
 
-**Android** (API 24 에뮬레이터):
+**Android** (API 37 에뮬레이터):
 
-| | | |
-|:--:|:--:|:--:|
-| <img src="docs/assets/android-tabbar.gif" width="300"><br>`HigTabBar` | <img src="docs/assets/android-segmented.gif" width="300"><br>`HigSegmentedControl` | <img src="docs/assets/android-slider.gif" width="300"><br>`HigSlider` / `HigRangeSlider` |
-| <img src="docs/assets/android-toggle.gif" width="300"><br>`HigToggle` | <img src="docs/assets/android-sheet.gif" width="180"><br>`HigSheet` | <img src="docs/assets/android-search.gif" width="300"><br>`HigSearchField` |
+| | |
+|:--:|:--:|
+| <img src="docs/assets/android-tabbar.gif" width="360"><br>`HigTabBar` | <img src="docs/assets/android-segmented.gif" width="360"><br>`HigSegmentedControl` |
+| <img src="docs/assets/android-slider.gif" width="360"><br>`HigSlider` / `HigRangeSlider` | <img src="docs/assets/android-toggle.gif" width="360"><br>`HigToggle` |
+| <img src="docs/assets/android-sheet.gif" width="220"><br>`HigSheet` | <img src="docs/assets/android-search.gif" width="360"><br>`HigSearchField` |
 
 **iOS** (시뮬레이터, iOS 26.5): `HigTabBar`, `HigSegmentedControl`, `HigSlider`, `HigSearchField`.
 
