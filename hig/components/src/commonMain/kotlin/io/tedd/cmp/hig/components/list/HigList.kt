@@ -186,10 +186,7 @@ private class ListBuilder(override val style: HigListStyle, private val lazy: La
             val userKey = run.key
             lazy.items(run.count, userKey?.let { uk -> { i: Int -> sectionKey to uk(i) } }) { i ->
                 val scope = HigRowScope(style, rowPosition(start + i, total))
-                /**
-                 * 행 높이가 제각각인 목록에서 위치 이동 애니메이션을 켜면 스크롤로 다시 들어오는 항목이 옛 오프셋에서 날아와 깜빡임이 생겨 페이드만 쓴다.
-                 */
-                RowContainer(scope, Modifier.animateItem(placementSpec = null), run.swipe) { run.content(scope, i) }
+                RowContainer(scope, Modifier.animateItem(), run.swipe) { run.content(scope, i) }
             }
             base += run.count
         }
