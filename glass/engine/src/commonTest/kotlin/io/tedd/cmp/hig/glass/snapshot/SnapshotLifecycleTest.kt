@@ -872,4 +872,60 @@ class SnapshotLifecycleTest {
         assertTrue(e.snapshotter.jobs.drop(before).any { it.variant.pi == 1f })
         assertNotNull(l.current(l.variantAt(1)))
     }
+
+    @Test
+    fun w_소스가_눌림_내내_계속_바뀌어도_눌림_뒤_제출된_첫_구움이_도착하면_렌즈가_나온다() {
+        val e = Env()
+        val src = GlassSource()
+        val l = e.lc(src, both(src))
+        e.frame(60)
+        l.onEpoch(1)
+        e.frame(1)
+        l.setWanted(displayed = true, pressing = true)
+        GlassWindowHold(e.window).press()
+        assertNull(l.current(l.variantAt(1)))
+        e.snapshotter.auto = false
+        val before = e.snapshotter.jobs.size
+        var epoch = 2
+        while (e.snapshotter.jobs.size == before && epoch < 40) {
+            l.onEpoch(epoch++)
+            e.frame(1)
+        }
+        assertTrue(e.snapshotter.jobs.size > before, "눌림 뒤 제출 없음")
+        l.onEpoch(epoch)
+        e.snapshotter.complete()
+        assertNotNull(l.current(l.variantAt(1)))
+    }
+
+    @Test
+    fun w_눌림_시작에_낡은_공유_Rest_풀은_눌린_멤버만_가리고_다른_멤버는_그대로_쓴다() {
+        val e = Env()
+        val src = GlassSource()
+        val pressing = e.lc(src, both(src))
+        val other = e.lc(src, listOf(rest(src)))
+        e.frame(60)
+        e.snapshotter.auto = false
+        pressing.onEpoch(1)
+        other.onEpoch(1)
+        e.frame(1)
+        pressing.setWanted(displayed = true, pressing = true)
+        GlassWindowHold(e.window).press()
+        assertNull(pressing.current(pressing.variantAt(0)))
+        assertNotNull(other.current(other.variantAt(0)))
+    }
+
+    @Test
+    fun w_재시도를_소진한_풀은_눌림이_시작돼도_옛_사본을_가리지_않는다() {
+        val e = Env()
+        val src = GlassSource()
+        val l = e.lc(src, both(src))
+        e.frame(60)
+        e.snapshotter.fails = { true }
+        l.onEpoch(1)
+        e.frame(60)
+        assertTrue(e.counters.giveUps > 0)
+        l.setWanted(displayed = true, pressing = true)
+        GlassWindowHold(e.window).press()
+        assertNotNull(l.current(l.variantAt(1)))
+    }
 }

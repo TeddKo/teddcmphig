@@ -110,8 +110,8 @@ internal class SnapshotLifecycle(private val window: GlassWindowState) {
             val sub = subs[i]
             val now = if (subs.size < 2 || i == 0) displayed else pressing
             if (now && !sub.wanted && sub.snapshot == null) window.queue.onResized(sub.pool)
-            else if (now && !sub.wanted && i > 0 && subs.size >= 2) window.queue.onPressWanted(sub.pool)
-            if (now && !sub.wanted && i > 0 && subs.size >= 2) window.queue.onPressRestStale(subs[0].pool)
+            else if (now && !sub.wanted && i > 0 && subs.size >= 2) window.queue.onPressWanted(sub)
+            if (now && !sub.wanted && i > 0 && subs.size >= 2) window.queue.onPressWanted(subs[0])
             sub.wanted = now
         }
     }
@@ -123,7 +123,7 @@ internal class SnapshotLifecycle(private val window: GlassWindowState) {
     }
 
     /** 눌림이 시작될 때 낡아 다시 굽는 중인 사본은 내보내지 않는다(렌즈가 직전 내용을 비추지 않고, 도착할 때까지 일반 썸으로 남는다). */
-    private fun shown(i: Int): Snapshot? = if (subs[i].pool.pressWaiting) null else subs[i].snapshot
+    private fun shown(i: Int): Snapshot? = if (subs[i].pressWaiting) null else subs[i].snapshot
 
     fun blend(pi: Float): Blend {
         val rest = subs.isNotEmpty() && subs[0].snapshot != null
