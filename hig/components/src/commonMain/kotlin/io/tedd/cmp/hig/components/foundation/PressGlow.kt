@@ -10,6 +10,9 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -34,26 +37,41 @@ private const val GlowThreshold = 0.001f
  */
 @Stable
 internal class PressGlowState(private val scope: CoroutineScope) {
-    private val progress = Animatable(0f)
-    private val place = Animatable(Offset.Zero, Offset.VectorConverter)
+    private class Springs {
+        val progress = Animatable(0f)
+        val place = Animatable(Offset.Zero, Offset.VectorConverter)
+    }
+
+    private var springs: Springs? = null
     private var origin = Offset.Zero
 
-    val g: Float get() = progress.value
-    val position: Offset get() = place.value
+    /** 스프링 상태를 처음 눌릴 때 만들므로, 만들어진 시점을 그리기가 알아채도록 읽는 쪽이 구독하는 값. */
+    private var created by mutableStateOf(false)
+
+    val g: Float get() = if (created) springs?.progress?.value ?: 0f else 0f
+    val position: Offset get() = if (created) springs?.place?.value ?: Offset.Zero else Offset.Zero
+
+    private fun ensure(): Springs = springs ?: Springs().also {
+        springs = it
+        created = true
+    }
 
     fun down(at: Offset) {
+        val s = ensure()
         origin = at
-        scope.launch { place.snapTo(at) }
-        scope.launch { progress.animateTo(1f, spring(GlowDamping, GlowStiffness, GlowThreshold)) }
+        scope.launch { s.place.snapTo(at) }
+        scope.launch { s.progress.animateTo(1f, spring(GlowDamping, GlowStiffness, GlowThreshold)) }
     }
 
     fun move(to: Offset) {
-        scope.launch { place.snapTo(to) }
+        val s = ensure()
+        scope.launch { s.place.snapTo(to) }
     }
 
     fun up() {
-        scope.launch { progress.animateTo(0f, spring(GlowDamping, GlowStiffness, GlowThreshold)) }
-        scope.launch { place.animateTo(origin, spring(GlowDamping, GlowStiffness, Offset.VisibilityThreshold)) }
+        val s = ensure()
+        scope.launch { s.progress.animateTo(0f, spring(GlowDamping, GlowStiffness, GlowThreshold)) }
+        scope.launch { s.place.animateTo(origin, spring(GlowDamping, GlowStiffness, Offset.VisibilityThreshold)) }
     }
 }
 

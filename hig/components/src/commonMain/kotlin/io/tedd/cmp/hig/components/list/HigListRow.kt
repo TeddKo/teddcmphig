@@ -48,6 +48,7 @@ import io.tedd.cmp.hig.components.foundation.HigIcon
 import io.tedd.cmp.hig.components.foundation.HigText
 import io.tedd.cmp.hig.components.foundation.HigTheme
 import io.tedd.cmp.hig.components.foundation.higTouchTarget
+import io.tedd.cmp.hig.components.foundation.rememberLazyPressProgress
 import io.tedd.cmp.hig.components.selection.HigToggle
 import io.tedd.cmp.hig.icons.HigGlyph
 import io.tedd.cmp.hig.icons.HigIcons
@@ -101,7 +102,7 @@ fun HigRowScope.HigListRow(
     val colors = HigTheme.colors
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
-    val highlight by animateFloatAsState(if (pressed) 1f else 0f, if (pressed) snap() else tween(HighlightFadeMs), label = "rowHighlight")
+    val highlight by rememberLazyPressProgress(if (pressed) 1f else 0f, if (pressed) snap() else tween(HighlightFadeMs))
     val sidebarSelected = selected && style == HigListStyle.Sidebar
     val semantic = when {
         onClick != null && accessory is RowAccessory.Checkmark ->
