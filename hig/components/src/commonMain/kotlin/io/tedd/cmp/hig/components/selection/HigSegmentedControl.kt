@@ -76,6 +76,12 @@ import io.tedd.cmp.hig.glass.model.GlassSpec
 import io.tedd.cmp.hig.glass.node.rememberGlassWindowHold
 import io.tedd.cmp.hig.glass.snapshot.GlassWindowHold
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.graphics.ClipOp
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.geometry.RoundRect
 import io.tedd.cmp.hig.components.foundation.higTouchTarget
 import io.tedd.cmp.hig.components.foundation.rememberControlGlass
 import io.tedd.cmp.hig.icons.HigGlyph
@@ -226,6 +232,7 @@ internal fun SegmentedBody(
     val trackColor = colors.tertiaryFill
     val pillColor = if (colors.isDark) SegmentedPillDark else Color.White
     val count = items.size
+    val densityScale = LocalDensity.current.density
     val background = LocalHigBackground.current
     val glassOn = !HigTheme.accessibility.reduceTransparency && LocalGlassSource.current != null
     val lensReady = remember { mutableStateOf(false) }
@@ -319,11 +326,14 @@ internal fun SegmentedBody(
                     Box(
                         Modifier.higLens(
                             spec = SegmentChipSpec, progress = { lens().coerceIn(0f, 1f) }, hold = hold, fill = pillColor,
-                            surface = { pi -> drawRect(GlassBlack, alpha = GlassPresets.chipPressedVeilAlpha(pi)) },
+                            surface = { pi ->
+                                drawRect(GlassBlack, alpha = GlassPresets.chipPressedVeilAlpha(pi))
+                                drawLensMarginTint(pillColor, pi, densityScale)
+                            },
                             layerBlock = {
                                 val l = lens().coerceIn(0f, 1f)
-                                scaleX = 1f + (SegmentedMetrics.LensWidthScale - 1f) * l
-                                scaleY = 1f + (SegmentedMetrics.LensHeightScale - 1f) * l
+                                scaleX = segmentLensScale(l, size.width, SegmentedMetrics.LensGrowWidthDp, density)
+                                scaleY = segmentLensScale(l, size.height, SegmentedMetrics.LensGrowHeightDp, density)
                                 if (lensFadeCrossover) alpha = lensFadeAlpha(l)
                             },
                             overlay = glass.track,
@@ -353,6 +363,21 @@ private fun pillBounds(widths: IntArray, position: Float, total: Int, height: In
     val visualCenter = if (rtl) total - centerX else centerX
     val left = (visualCenter - w / 2f).roundToInt()
     return IntRect(left, (height - h) / 2, left + w, (height - h) / 2 + h)
+}
+
+/** 렌즈 노드 좌표에서 필 자리(배율의 역수만큼 안쪽)를 뺀 돌출 띠를 [color] 로 [SegmentedMetrics.LensMarginTintAlpha]·[pi] 만큼 밝힌다. */
+private fun DrawScope.drawLensMarginTint(color: Color, pi: Float, density: Float) {
+    if (pi <= 0f) return
+    val sx = segmentLensScale(pi, size.width, SegmentedMetrics.LensGrowWidthDp, density)
+    val sy = segmentLensScale(pi, size.height, SegmentedMetrics.LensGrowHeightDp, density)
+    val dx = size.width * (1f - 1f / sx) / 2f
+    val dy = size.height * (1f - 1f / sy) / 2f
+    val inner = Path().apply {
+        addRoundRect(RoundRect(dx, dy, size.width - dx, size.height - dy, CornerRadius((size.height - 2 * dy) / 2f)))
+    }
+    clipPath(inner, ClipOp.Difference) {
+        drawRect(color, alpha = SegmentedMetrics.LensMarginTintAlpha * pi)
+    }
 }
 
 private val SegmentChipSpec: (Float) -> GlassSpec? = { pi -> if (pi <= 0f) null else GlassPresets.segmentChip(pi) }

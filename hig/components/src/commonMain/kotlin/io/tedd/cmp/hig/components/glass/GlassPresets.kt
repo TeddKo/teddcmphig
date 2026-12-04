@@ -108,7 +108,13 @@ object GlassPresets {
         1f,
     )
 
-    private val toggle = PiSpecs { pi -> thumbBuild(pi, 5f, 10f) }
+    /**
+     * 토글 썸 렌즈 굴절 세기: iOS 26.5 UISwitch 눌림 영상 실측에서 렌즈 안쪽 트랙 초록 높이 약 29pt(트랙 28pt)로 거의 확대 없음.
+     * 세기 10 은 안쪽이 약 1.3 배로 부풀어 트랙이 렌즈 가장자리까지 차올라 흰 테두리가 사라졌다.
+     */
+    private const val ToggleLensAmount = 4f
+
+    private val toggle = PiSpecs { pi -> thumbBuild(pi, 5f, ToggleLensAmount) }
     private val chip = PiSpecs { pi -> tabChipBuild(pi) }
     private val segment = PiSpecs { pi -> segmentBuild(pi) }
 

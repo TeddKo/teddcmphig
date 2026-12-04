@@ -10,9 +10,15 @@ internal object SegmentedMetrics {
     const val IconSizeDp = 17f
     const val DisabledAlpha = 0.33f
 
-    /** 눌림·드래그 렌즈 정점 배율. 시뮬레이터 영상 실측: 필 116.7x28 -> 140.7x43 이며 트랙 위아래로 각 6pt 돌출. */
-    const val LensWidthScale = 1.21f
-    const val LensHeightScale = 1.55f
+    /**
+     * 눌림·드래그 렌즈 정점의 필 대비 증가량(dp). 시뮬레이터 영상 실측: 필 116.7x28 -> 140.7x43 이며 트랙 위아래로 각 6pt 돌출,
+     * 필 98 폭 컨트롤에서는 좌우 각 약 13pt 돌출이라 배율이 아닌 필 폭과 무관한 가산량으로 둔다.
+     */
+    const val LensGrowWidthDp = 28f
+    const val LensGrowHeightDp = 15f
+
+    /** 눌린 렌즈에서 필 자리 바깥 돌출 띠의 밝힘 알파: iOS 26.5 영상 실측, 트랙 236 위 돌출 띠 243 (흰색 α 약 0.37), 필 자리는 변화 없음. */
+    const val LensMarginTintAlpha = 0.37f
 }
 
 /** 논리 순서(LTR 기준) 세그먼트 영역: 왼쪽 가장자리 [left], 폭 [width] (px). */
@@ -88,3 +94,7 @@ internal fun segmentRect(position: Float, widths: IntArray): SegmentRect {
     val b = SegmentRect(left + widths[i], widths[i + 1].toFloat())
     return SegmentRect(a.left + (b.left - a.left) * f, a.width + (b.width - a.width) * f)
 }
+
+/** 눌림 진행도 [l] 에서 필 한 변 [sizePx] 가 [growDp] 만큼 커지는 렌즈 배율. 크기를 모르면 1. */
+internal fun segmentLensScale(l: Float, sizePx: Float, growDp: Float, density: Float): Float =
+    if (sizePx <= 0f) 1f else 1f + growDp * density * l / sizePx
