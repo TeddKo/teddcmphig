@@ -18,7 +18,7 @@ class NavigationPrefetchTest {
         assertNotNull(s.prefetchId)
         assertEquals(1, s.size)
         assertEquals("home", s.top)
-        assertEquals("detail", s.keyOf(s.prefetchId!!))
+        assertEquals("detail", s.keyOf(checkNotNull(s.prefetchId)))
     }
 
     @Test fun prefetch_sameKeyKeepsId() {
@@ -44,7 +44,7 @@ class NavigationPrefetchTest {
         val removed = ArrayList<Int>()
         s.onRemoved = { removed += it }
         s.prefetch("detail")
-        val id = s.prefetchId!!
+        val id = checkNotNull(s.prefetchId)
         s.push("other")
         assertNull(s.prefetchId)
         assertEquals("other", s.top)
@@ -56,7 +56,7 @@ class NavigationPrefetchTest {
         val removed = ArrayList<Int>()
         s.onRemoved = { removed += it }
         s.prefetch("detail")
-        val id = s.prefetchId!!
+        val id = checkNotNull(s.prefetchId)
         s.cancelPrefetch()
         assertNull(s.prefetchId)
         assertEquals(listOf(id), removed)
