@@ -112,7 +112,7 @@ fun HigSearchField(
     val height = if (style == HigSearchFieldStyle.Glass) SearchGlassHeight else SearchFillHeight
     val cancelSize = minOf(SearchCancelSizeDp.dp, height)
     val fieldModifier = when (style) {
-        HigSearchFieldStyle.Glass -> Modifier.higPanel(HigGlassShape.Capsule, HigMaterial.GlassSearch)
+        HigSearchFieldStyle.Glass -> Modifier.higPanel(HigGlassShape.Capsule, HigMaterial.GlassSearch, hideOwnContent = true)
         HigSearchFieldStyle.Fill -> Modifier.background(colors.secondaryFill, RoundedCornerShape(percent = 50))
     }
 
