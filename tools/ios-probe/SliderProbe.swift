@@ -32,6 +32,7 @@ final class LoggedSlider: UISlider {
 
 func runSliderLive(_ w: UIWindow) {
     let root = w.rootViewController!.view!
+    if arg("-dark", "0") == "1" { w.overrideUserInterfaceStyle = .dark }
     root.backgroundColor = .systemBackground
     let y = CGFloat(Double(arg("-y", "200")) ?? 200)
     let s = LoggedSlider(frame: CGRect(x: 48, y: y, width: 306, height: 34))

@@ -20,10 +20,11 @@ internal fun lensParamsFor(
     amount: Float,
     bias: Float,
     dispersion: Boolean,
+    dispersionGain: Float = 1f,
 ): Array<LensParams> {
     val hx = size.width / 2f
     val hy = size.height / 2f
-    return if (dispersion) Array(DispersionJ.size) { LensParams(hx, hy, radii, depth, amount, bias, DispersionJ[it]) }
+    return if (dispersion) Array(DispersionJ.size) { LensParams(hx, hy, radii, depth, amount, bias, DispersionJ[it] * dispersionGain) }
     else arrayOf(LensParams(hx, hy, radii, depth, amount, bias, 0f))
 }
 

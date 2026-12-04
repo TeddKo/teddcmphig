@@ -610,4 +610,12 @@ class PieceMeshTest {
         println("LAYOUT sheet-r48 s=0.5 host ${perLayoutMs}ms interval=${PieceMesh.RegenerationIntervalFrames * 1000.0 / 60.0}ms")
         assertTrue(perLayoutMs <= PieceMesh.RegenerationIntervalFrames * 1000.0 / 60.0, "perLayoutMs=$perLayoutMs")
     }
+
+    @Test
+    fun lensParamsScaleDispersionJByGain() {
+        val one = lensParamsFor(Size(100f, 40f), CornerRadii(20f, 20f, 20f, 20f), 5f, 7f, 0f, true, 1f)
+        val three = lensParamsFor(Size(100f, 40f), CornerRadii(20f, 20f, 20f, 20f), 5f, 7f, 0f, true, 3f)
+        assertEquals(one.size, three.size)
+        for (i in one.indices) assertEquals(one[i].j * 3f, three[i].j, 1e-6f)
+    }
 }

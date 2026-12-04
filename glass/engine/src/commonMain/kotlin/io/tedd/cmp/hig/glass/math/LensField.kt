@@ -144,6 +144,9 @@ internal fun radialTerms(
     return FieldTerms(shift, split, gain * fieldLookup(field.blur, step, u) * density)
 }
 
+/** 분산 표본 위치 [j] 의 변위 배율 `1 + j·gain·κ`. [gain] 1 이 기본 간격이고 0 이면 분산 없음. */
+internal fun dispersionScale(kappa: Float, j: Float, gain: Float): Float = 1f + j * gain * kappa
+
 /** 분산 비율 κd = px·py/(hx·hy)(F5). */
 internal fun dispersionKappa(px: Float, py: Float, hx: Float, hy: Float): Float = px * py / (hx * hy)
 

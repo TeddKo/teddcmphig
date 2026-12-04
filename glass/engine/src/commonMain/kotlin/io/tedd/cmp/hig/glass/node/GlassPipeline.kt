@@ -264,7 +264,7 @@ internal class GlassPipeline(
     private val recordDecor: DrawScope.() -> Unit = {
         val spec = frameSpec
         val rim = spec?.rim
-        if (rim != null) rims.draw(this, frameSize, frameRadii, rimWidthPx, rimSoftnessPx, rim.style, rim.alpha, rimInsetPx)
+        if (rim != null) rims.draw(this, frameSize, frameRadii, rimWidthPx, rimSoftnessPx, rim.style, rim.alpha, rimInsetPx, rim.shadeColor, rim.litColor)
         val inner = spec?.innerShadow
         val key = innerKey
         if (inner != null && key != null) decorations.draw(this, frameSize, key, inner.alpha)

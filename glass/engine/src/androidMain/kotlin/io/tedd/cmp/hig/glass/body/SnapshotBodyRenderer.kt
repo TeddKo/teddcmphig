@@ -87,6 +87,7 @@ internal class SnapshotBodyRenderer(
                 amount = if (lens != null) quantize(lens.amount * density, 0.5f) else 0f,
                 bias = lens?.centerBias ?: 0f,
                 dispersion = lens?.dispersion == true,
+                dispersionGain = lens?.dispersionGain ?: 1f,
                 field = lens?.field,
                 fieldGain = if (lens?.field != null) quantize(lens.fieldGain, FieldGainStep) else 0f,
                 density = density,

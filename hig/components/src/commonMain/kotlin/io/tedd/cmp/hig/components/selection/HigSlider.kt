@@ -90,6 +90,9 @@ private val SliderLensMinHold = 220.milliseconds
 /** 눌림이 이보다 짧으면 렌즈 상태가 한 번도 관찰되지 않을 수 있어(adb 즉시 탭) 해제를 두 프레임 미룬다. */
 private val SliderMinPressObserved = 50.milliseconds
 
+/** 다크 눌린 렌즈 안쪽 면의 흰색 알파: iOS 실측 바탕 0 에서 렌즈 평탄부 26. */
+private const val SliderLensVeilAlphaDark = 0.102f
+
 /** 눌린 렌즈 안쪽 면의 검정 알파: iOS 26.5 실측 렌즈 아래쪽 평탄부 255 -> 247. */
 private const val SliderLensVeilAlpha = 0.031f
 
@@ -418,10 +421,10 @@ internal fun SliderBody(
                     val lensReady = remember { mutableStateOf(false) }
                     Box(
                         thumbModifier(i).higLens(
-                            spec = SliderThumbSpec, progress = { lens(i).coerceIn(0f, 1f) }, hold = hold, fill = GlassWhite,
+                            spec = if (dark) SliderThumbSpecDark else SliderThumbSpec, progress = { lens(i).coerceIn(0f, 1f) }, hold = hold, fill = GlassWhite,
                             surface = { pi ->
                                 drawRect(GlassWhite, alpha = GlassPresets.thumbSurfaceAlpha(pi))
-                                drawRect(GlassBlack, alpha = SliderLensVeilAlpha * pi)
+                                if (dark) drawRect(GlassWhite, alpha = SliderLensVeilAlphaDark * pi) else drawRect(GlassBlack, alpha = SliderLensVeilAlpha * pi)
                             },
                             layerBlock = {
                                 val l = scale(i)
@@ -455,3 +458,5 @@ internal fun SliderBody(
 }
 
 private val SliderThumbSpec: (Float) -> GlassSpec = { GlassPresets.sliderThumb(it) }
+
+private val SliderThumbSpecDark: (Float) -> GlassSpec = { GlassPresets.sliderThumb(it, dark = true) }

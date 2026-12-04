@@ -72,12 +72,13 @@ internal data class BandParams(
     val amount: Float,
     val bias: Float,
     val dispersion: Boolean,
+    val dispersionGain: Float = 1f,
     val field: RadialField? = null,
     val fieldGain: Float = 0f,
     val density: Float = 1f,
 ) {
     fun sameLens(o: BandParams): Boolean =
-        radii == o.radii && depth == o.depth && amount == o.amount && bias == o.bias && dispersion == o.dispersion
+        radii == o.radii && depth == o.depth && amount == o.amount && bias == o.bias && dispersion == o.dispersion && dispersionGain == o.dispersionGain
 }
 
 /** 그리기 호출·재생성 계수기(디버그 훅, 호스트 시험 단언용). */

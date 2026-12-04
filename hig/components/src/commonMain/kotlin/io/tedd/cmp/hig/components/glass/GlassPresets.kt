@@ -71,8 +71,20 @@ object GlassPresets {
     /** 슬라이더 렌즈 분산 간격 배율: iOS 림의 얇은 분홍·청록 띠. */
     private const val SliderDispersionGain = 2.5f
 
+    /** 슬라이더 분산 곡선 크기·폭 압축 배율([SliderLensField]). */
+    private const val SliderSplitScale = 0.5f
+    private const val SliderSplitStretch = 2f
+
     /** 슬라이더 렌즈 림 알파 배율: iOS 실측 위쪽 림이 덜 어두움. */
-    private const val SliderRimScale = 0.5f
+    private const val SliderRimScale = 1.4f
+
+    /** 슬라이더 림 색: iOS 실측 위쪽 림은 청록 한 줄(72/153/170), 밝은 쪽은 옅은 라벤더. */
+    private val SliderRimShade = Color(red = 0f, green = 0.45f, blue = 0.6f)
+    private val SliderRimLit = Color(red = 0.8f, green = 0.84f, blue = 1f)
+
+    /** 다크 슬라이더 림 색: iOS 실측 위쪽 림 5/19/50(짙은 파랑), 아래쪽 밝은 림 73/85/84. */
+    private val SliderRimShadeDark = Color(red = 0.05f, green = 0.2f, blue = 0.52f)
+    private val SliderRimLitDark = Color(red = 0.75f, green = 0.88f, blue = 0.87f)
     private const val SliderRestShadowRadius = 11f
     private const val SliderRestShadowOffsetY = 1f
     private const val SliderRestShadowColor = 0.12f
@@ -95,8 +107,14 @@ object GlassPresets {
         Capsule, BodyEffects(Saturate, 2f, Lens(12f, 24f, 0f, false)), litRim(1f), outerShadow(24f, 4f, 0.1f, 1f), null,
     )
 
+    private val SliderField = SliderLensField.build(5f, 7f, SliderSplitScale, SliderSplitStretch)
+
     private val slider = PiSpecs { pi ->
-        thumbBuild(pi, 5f, 7f, sliderShadow(pi), dispersionGain = SliderDispersionGain, rimScale = SliderRimScale, innerAlpha = SliderInnerShadowAlpha)
+        thumbBuild(pi, 5f, 7f, sliderShadow(pi), field = SliderField, dispersionGain = SliderDispersionGain, rimScale = SliderRimScale, rimShade = SliderRimShade, rimLit = SliderRimLit, innerAlpha = SliderInnerShadowAlpha)
+    }
+
+    private val sliderDark = PiSpecs { pi ->
+        thumbBuild(pi, 5f, 7f, sliderShadow(pi), field = SliderField, dispersionGain = SliderDispersionGain, rimScale = SliderRimScale, rimShade = SliderRimShadeDark, rimLit = SliderRimLitDark, innerAlpha = SliderInnerShadowAlpha)
     }
 
     /** 슬라이더 썸 바깥 그림자: 정지(반경 11·y 1·검정 α0.12)에서 눌림(반경 6·y 6·청회색)으로 π 따라 바뀐다. 눌림은 iOS 실측 렌즈 위쪽 번짐 없음, 아래 최대 약 -10%(청색 채널 덜 어두움). */
@@ -118,10 +136,10 @@ object GlassPresets {
     private val chip = PiSpecs { pi -> tabChipBuild(pi) }
     private val segment = PiSpecs { pi -> segmentBuild(pi) }
 
-    private fun thumbBuild(pi: Float, depth: Float, amount: Float, rest: Shadow = outerShadow(4f, 4f / 6f, 0.05f, 1f), dispersionGain: Float = 1f, rimScale: Float = 1f, innerAlpha: Float = 0.15f) = GlassSpec(
+    private fun thumbBuild(pi: Float, depth: Float, amount: Float, rest: Shadow = outerShadow(4f, 4f / 6f, 0.05f, 1f), field: io.tedd.cmp.hig.glass.model.RadialField? = null, dispersionGain: Float = 1f, rimScale: Float = 1f, rimShade: Color = ShadowBlack, rimLit: Color = Color.White, innerAlpha: Float = 0.15f) = GlassSpec(
         Capsule,
-        BodyEffects(null, 8f * (1f - pi), Lens(depth * pi, amount * pi, 0f, true, dispersionGain = dispersionGain)),
-        Rim(RimStyle.Ambient, AmbientRimWidth, AmbientRimSoftness, pi * rimScale),
+        BodyEffects(null, 8f * (1f - pi), Lens(depth * pi, amount * pi, 0f, true, field = field, fieldGain = pi, dispersionGain = dispersionGain)),
+        Rim(RimStyle.Ambient, AmbientRimWidth, AmbientRimSoftness, pi * rimScale, 0f, rimShade, rimLit),
         rest,
         Shadow(4f * pi, 0f, 4f * pi, ShadowBlack.copy(alpha = innerAlpha), pi),
     )
@@ -173,7 +191,7 @@ object GlassPresets {
 
     fun toggleThumb(pi: Float): GlassSpec = toggle.at(pi)
 
-    fun sliderThumb(pi: Float): GlassSpec = slider.at(pi)
+    fun sliderThumb(pi: Float, dark: Boolean = false): GlassSpec = if (dark) sliderDark.at(pi) else slider.at(pi)
 
     /** 탭 칩: iOS 26.5 UV 맵 실측 반경 굴절장([TabChipField])을 π 배로 쓰고(깊이·세기는 스냅샷 경로 대체값), iOS 실측(아래 약 -10%·15pt 번짐, 옆 약 7pt, 위 거의 0)에 맞춘 아래쪽 그림자만 두고 안쪽 그림자는 없어 렌즈 안이 맑다. */
     fun tabChip(pi: Float): GlassSpec = chip.at(pi)
