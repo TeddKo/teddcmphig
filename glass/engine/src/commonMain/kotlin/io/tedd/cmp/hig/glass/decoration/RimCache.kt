@@ -57,7 +57,7 @@ private class RimCell(val bitmap: ImageBitmap, val l: Int)
 private fun rad(deg: Float): Float = deg * 0.017453292f
 
 /** F10 세기: [d] = n·ℓ 에서 스타일별 색(프리멀티 아닌 색 + 알파). Lit 와 Ambient 는 |d| 에 비례하고 Flat 은 상수. */
-private fun rimColor(style: RimStyle, d: Float, shade: Color = Color.Black, lit: Color = Color.White): Color = when (style) {
+private fun rimColor(style: RimStyle, d: Float, shade: Color = Color(0f, 0f, 0f), lit: Color = Color(1f, 1f, 1f)): Color = when (style) {
     RimStyle.Lit, RimStyle.LitOver -> Color(1f, 1f, 1f, 0.5f * abs(d))
     RimStyle.Ambient -> if (d >= 0f) lit.copy(alpha = 0.38f * abs(d)) else shade.copy(alpha = 0.38f * abs(d))
     RimStyle.Flat -> Color(1f, 1f, 1f, 0.38f)
@@ -67,14 +67,14 @@ private fun rimColor(style: RimStyle, d: Float, shade: Color = Color.Black, lit:
  * 코너 프레임(글래스 모서리 기준, 안쪽이 +x·+y) 의 점이 코어 모서리(ρ, ρ) 에서 본 각 [thetaDegrees](화면 좌표 시계 방향, 0 = +x)일 때의 림 색.
  * 바깥 법선은 각 방향이고 [corner] 의 뒤집기 부호로 글래스 좌표로 옮긴 뒤 빛 방향 ℓ = (cos 45°, sin 45°) 와 내적한다.
  */
-internal fun rimCornerColor(style: RimStyle, corner: Int, thetaDegrees: Float, shade: Color = Color.Black, lit: Color = Color.White): Color {
+internal fun rimCornerColor(style: RimStyle, corner: Int, thetaDegrees: Float, shade: Color = Color(0f, 0f, 0f), lit: Color = Color(1f, 1f, 1f)): Color {
     val t = rad(thetaDegrees)
     val d = Diagonal * (FlipX[corner] * cos(t) + FlipY[corner] * sin(t))
     return rimColor(style, d, shade, lit)
 }
 
 /** 변 [edge](0 위, 1 왼쪽, 2 아래, 3 오른쪽) 의 림 색. 법선이 축 방향이라 |d| 는 √½. */
-internal fun rimEdgeColor(style: RimStyle, edge: Int, shade: Color = Color.Black, lit: Color = Color.White): Color =
+internal fun rimEdgeColor(style: RimStyle, edge: Int, shade: Color = Color(0f, 0f, 0f), lit: Color = Color(1f, 1f, 1f)): Color =
     rimColor(style, if (edge == 0 || edge == 1) -Diagonal else Diagonal, shade, lit)
 
 private class RimShade(val colors: List<Color>, val stops: List<Float>)
@@ -154,8 +154,8 @@ class RimCache internal constructor(
 
     private val shaders = arrayOfNulls<Shader>(Corners)
     private var shadeStyle: RimStyle? = null
-    private var shadeDark = Color.Black
-    private var shadeLit = Color.White
+    private var shadeDark = Color(0f, 0f, 0f)
+    private var shadeLit = Color(1f, 1f, 1f)
     private var shadeRho = -1
     private var shadersBuilt = false
 
@@ -174,8 +174,8 @@ class RimCache internal constructor(
         style: RimStyle,
         alpha: Float,
         insetPx: Float = 0f,
-        shade: Color = Color.Black,
-        lit: Color = Color.White,
+        shade: Color = Color(0f, 0f, 0f),
+        lit: Color = Color(1f, 1f, 1f),
     ) {
         if (insetPx > 0f) {
             val canvas = scope.drawContext.canvas

@@ -80,8 +80,8 @@ data class Rim(
     val softness: Float,
     val alpha: Float,
     val inset: Float = 0f,
-    val shadeColor: Color = Color.Black,
-    val litColor: Color = Color.White,
+    val shadeColor: Color = Color(0f, 0f, 0f),
+    val litColor: Color = Color(1f, 1f, 1f),
 )
 
 /** 그림자(F11·F12 공통). 반경·오프셋 dp. */

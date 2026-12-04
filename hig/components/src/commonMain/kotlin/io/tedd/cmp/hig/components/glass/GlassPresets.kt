@@ -136,7 +136,7 @@ object GlassPresets {
     private val chip = PiSpecs { pi -> tabChipBuild(pi) }
     private val segment = PiSpecs { pi -> segmentBuild(pi) }
 
-    private fun thumbBuild(pi: Float, depth: Float, amount: Float, rest: Shadow = outerShadow(4f, 4f / 6f, 0.05f, 1f), field: io.tedd.cmp.hig.glass.model.RadialField? = null, dispersionGain: Float = 1f, rimScale: Float = 1f, rimShade: Color = ShadowBlack, rimLit: Color = Color.White, innerAlpha: Float = 0.15f) = GlassSpec(
+    private fun thumbBuild(pi: Float, depth: Float, amount: Float, rest: Shadow = outerShadow(4f, 4f / 6f, 0.05f, 1f), field: io.tedd.cmp.hig.glass.model.RadialField? = null, dispersionGain: Float = 1f, rimScale: Float = 1f, rimShade: Color = ShadowBlack, rimLit: Color = Color(1f, 1f, 1f), innerAlpha: Float = 0.15f) = GlassSpec(
         Capsule,
         BodyEffects(null, 8f * (1f - pi), Lens(depth * pi, amount * pi, 0f, true, field = field, fieldGain = pi, dispersionGain = dispersionGain)),
         Rim(RimStyle.Ambient, AmbientRimWidth, AmbientRimSoftness, pi * rimScale, 0f, rimShade, rimLit),
