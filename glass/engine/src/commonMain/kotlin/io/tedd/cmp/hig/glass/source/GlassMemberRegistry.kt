@@ -31,6 +31,9 @@ internal interface GlassMember {
 
     /** 이 글래스가 [source] 를 배경으로 읽는지. 읽지 않는 멤버(예: 페이지만 읽는 탭 사본 플래터)는 소스 기록 때 숨기지 않아 기록에 남는다. */
     fun readsSource(source: GlassSource): Boolean = true
+
+    /** 조상 소스 노드의 소스가 다른 인스턴스로 바뀐 뒤 등록을 새 조상 소스로 갈아끼운다. */
+    fun rebindSources() {}
 }
 
 /** 소스 입력 방식. */
