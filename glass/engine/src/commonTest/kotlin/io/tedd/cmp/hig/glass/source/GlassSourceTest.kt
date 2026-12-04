@@ -203,4 +203,14 @@ class GlassSourceTest {
             assertEquals(2, kinds.size)
         }
     }
+
+    @Test
+    fun 스냅샷_제외_멤버는_예외_소스만_읽지_않음() {
+        val track = source()
+        val page = source()
+        val node = SnapshotExcludedNode(track)
+        assertTrue(node.readsSource(page))
+        assertFalse(node.readsSource(track))
+        assertTrue(SnapshotExcludedNode(null).readsSource(track))
+    }
 }

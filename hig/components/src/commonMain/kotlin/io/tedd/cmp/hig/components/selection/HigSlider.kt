@@ -58,7 +58,6 @@ import androidx.compose.ui.unit.dp
 import io.tedd.cmp.hig.components.foundation.ControlGlass
 import io.tedd.cmp.hig.components.foundation.ControlGlassBox
 import io.tedd.cmp.hig.components.foundation.HigTheme
-import io.tedd.cmp.hig.components.foundation.LocalHigBackground
 import io.tedd.cmp.hig.components.foundation.GlassBlack
 import io.tedd.cmp.hig.components.foundation.GlassWhite
 import io.tedd.cmp.hig.components.foundation.higLens
@@ -68,6 +67,7 @@ import io.tedd.cmp.hig.components.glass.GlassPresets
 import io.tedd.cmp.hig.glass.model.GlassSpec
 import io.tedd.cmp.hig.glass.node.rememberGlassWindowHold
 import io.tedd.cmp.hig.glass.snapshot.GlassWindowHold
+import io.tedd.cmp.hig.glass.source.glassSnapshotExcluded
 import io.tedd.cmp.hig.glass.source.glassSourceVolatile
 import androidx.compose.ui.graphics.GraphicsLayerScope
 import io.tedd.cmp.hig.components.foundation.higTouchTarget
@@ -364,17 +364,19 @@ internal fun SliderBody(
 ) {
     val dark = HigTheme.colors.isDark
     val trackColor = (if (dark) GlassWhite else GlassBlack).copy(alpha = TrackAlpha)
-    val opaqueTrack = sliderOpaqueTrack(trackColor, LocalHigBackground.current)
     val bleed = SliderMetrics.BleedDp.dp
     val density = LocalDensity.current.density
     val reachOf = remember(density) { { bar: Rect -> sliderThumbReach(bar, density) } }
     ControlGlassBox(
         glass,
-        modifier.fillMaxWidth().height(SliderMetrics.HeightDp.dp).graphicsLayer { alpha = if (enabled) 1f else SliderDisabledAlpha },
+        modifier.fillMaxWidth().height(SliderMetrics.HeightDp.dp).graphicsLayer { alpha = if (enabled) 1f else SliderDisabledAlpha }.drawBehind {
+            val th = SliderMetrics.TrackHeightDp * density
+            drawRoundRect(trackColor, Offset(0f, (size.height - th) / 2), Size(size.width, th), CornerRadius(th / 2))
+        },
         bleed = bleed,
         source = {
             Box(
-                Modifier.fillMaxSize().glassSourceVolatile(glass.track).drawBehind {
+                Modifier.fillMaxSize().glassSnapshotExcluded(glass.track).glassSourceVolatile(glass.track).drawBehind {
                     val d = density
                     val left = bleed.toPx()
                     val w = size.width - 2 * left
@@ -382,7 +384,6 @@ internal fun SliderBody(
                     val top = (size.height - th) / 2
                     val rtl = layoutDirection == LayoutDirection.Rtl
                     val tw = SliderMetrics.ThumbWidthDp * d
-                    drawRoundRect(opaqueTrack, Offset(left - 1f, top - 1f), Size(w + 2f, th + 2f), CornerRadius(th / 2 + 1f))
                     val ends = (0 until count).map {
                         left + sliderFillEndX(sliderThumbCenterX(fraction(it).coerceIn(0f, 1f), w, tw, rtl) + over(it), w, tw, rtl)
                     }

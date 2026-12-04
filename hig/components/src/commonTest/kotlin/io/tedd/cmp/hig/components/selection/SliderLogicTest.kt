@@ -1,6 +1,5 @@
 package io.tedd.cmp.hig.components.selection
 
-import androidx.compose.ui.graphics.Color
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -167,14 +166,5 @@ class SliderLogicTest {
         assertEquals(126.5f, sliderDragTargetX(126.5f, 136f, 136f, w, tw), 1e-4f)
         assertEquals(126.5f + 0.8791f * 100f, sliderDragTargetX(126.5f, 136f, 236f, w, tw), 1e-2f)
         assertEquals(126.5f - 0.8791f * 100f, sliderDragTargetX(126.5f, 136f, 36f, w, tw), 1e-2f)
-    }
-
-    @Test fun opaqueTrackCoversStaleFillUnderLens() {
-        val track = sliderOpaqueTrack(Color.Black.copy(alpha = 0.10f), Color.White)
-        assertEquals(1f, track.alpha, 1e-6f)
-        assertEquals(0.9f, track.red, 5e-3f)
-        val dark = sliderOpaqueTrack(Color.White.copy(alpha = 0.10f), Color.Black)
-        assertEquals(1f, dark.alpha, 1e-6f)
-        assertEquals(0.1f, dark.red, 5e-3f)
     }
 }
