@@ -6,10 +6,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 
 private val RestPressProgress: State<Float> = object : State<Float> {
     override val value: Float get() = 0f
@@ -21,9 +19,9 @@ private val RestPressProgress: State<Float> = object : State<Float> {
  */
 @Composable
 internal fun rememberLazyPressProgress(target: Float, spec: AnimationSpec<Float>): State<Float> {
-    var started by remember { mutableStateOf(false) }
-    if (!started && target != 0f) started = true
-    if (!started) return RestPressProgress
+    val started = remember { BooleanArray(1) }
+    if (target != 0f) started[0] = true
+    if (!started[0]) return RestPressProgress
     val animatable = remember { Animatable(0f) }
     val currentSpec by rememberUpdatedState(spec)
     LaunchedEffect(target) { animatable.animateTo(target, currentSpec) }

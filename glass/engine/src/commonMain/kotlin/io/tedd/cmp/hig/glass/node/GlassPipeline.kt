@@ -481,7 +481,7 @@ internal class GlassPipeline(
     private fun margin(spec: GlassSpec?, density: Float): Float {
         val body = spec?.body ?: return 0f
         val lens = body.lens?.takeIf { it.isActive }
-        val reach = if (lens != null) abs(lens.amount) * density * (if (lens.dispersion) DispersionReach else 1f) else 0f
+        val reach = if (lens != null) abs(lens.amount) * density * (if (lens.dispersion) DispersionReach * maxOf(1f, lens.dispersionGain) else 1f) else 0f
         val blur = if (live) 0f else body.blur * density
         return reach + blur + SampleMargin
     }

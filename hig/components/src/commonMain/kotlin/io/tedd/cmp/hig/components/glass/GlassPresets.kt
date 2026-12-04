@@ -8,6 +8,7 @@ import io.tedd.cmp.hig.glass.model.Adjust
 import io.tedd.cmp.hig.glass.model.BodyEffects
 import io.tedd.cmp.hig.glass.model.GlassSpec
 import io.tedd.cmp.hig.glass.model.Lens
+import io.tedd.cmp.hig.glass.model.RadialField
 import io.tedd.cmp.hig.glass.model.Rim
 import io.tedd.cmp.hig.glass.model.RimStyle
 import io.tedd.cmp.hig.glass.model.Shadow
@@ -58,10 +59,6 @@ object GlassPresets {
     private const val ChipShadowRadius = 6f
     private const val ChipShadowOffsetY = 7f
     private const val ChipShadowAlpha = 0.1f
-    /**
-     * 슬라이더 썸 정지 그림자: iOS 26.5 흰 바탕 실측(가장자리 아래 -6.3%·위 -4.7%, 번짐 약 11pt, 트랙 위 -8%)에 맞춘 넓고 옅은 그림자.
-     * 토글 썸은 같은 스펙 빌더를 쓰되 기존 얇은 그림자를 유지한다.
-     */
     /** 슬라이더 렌즈 안쪽 위 그림자 알파: iOS 26.5 실측 위쪽 218 / 평탄부 247 (토글 썸 0.15 보다 진함). */
     private const val SliderInnerShadowAlpha = 0.2f
     private const val SliderPressedShadowRadius = 6f
@@ -136,7 +133,7 @@ object GlassPresets {
     private val chip = PiSpecs { pi -> tabChipBuild(pi) }
     private val segment = PiSpecs { pi -> segmentBuild(pi) }
 
-    private fun thumbBuild(pi: Float, depth: Float, amount: Float, rest: Shadow = outerShadow(4f, 4f / 6f, 0.05f, 1f), field: io.tedd.cmp.hig.glass.model.RadialField? = null, dispersionGain: Float = 1f, rimScale: Float = 1f, rimShade: Color = ShadowBlack, rimLit: Color = Color(1f, 1f, 1f), innerAlpha: Float = 0.15f) = GlassSpec(
+    private fun thumbBuild(pi: Float, depth: Float, amount: Float, rest: Shadow = outerShadow(4f, 4f / 6f, 0.05f, 1f), field: RadialField? = null, dispersionGain: Float = 1f, rimScale: Float = 1f, rimShade: Color = ShadowBlack, rimLit: Color = Color(1f, 1f, 1f), innerAlpha: Float = 0.15f) = GlassSpec(
         Capsule,
         BodyEffects(null, 8f * (1f - pi), Lens(depth * pi, amount * pi, 0f, true, field = field, fieldGain = pi, dispersionGain = dispersionGain)),
         Rim(RimStyle.Ambient, AmbientRimWidth, AmbientRimSoftness, pi * rimScale, 0f, rimShade, rimLit),
@@ -191,7 +188,10 @@ object GlassPresets {
 
     fun toggleThumb(pi: Float): GlassSpec = toggle.at(pi)
 
-    fun sliderThumb(pi: Float, dark: Boolean = false): GlassSpec = if (dark) sliderDark.at(pi) else slider.at(pi)
+    /** 0.1.0 바이너리 호환용 단일 인자 오버로드. 라이트 스펙과 같다. */
+    fun sliderThumb(pi: Float): GlassSpec = sliderThumb(pi, false)
+
+    fun sliderThumb(pi: Float, dark: Boolean): GlassSpec = if (dark) sliderDark.at(pi) else slider.at(pi)
 
     /** 탭 칩: iOS 26.5 UV 맵 실측 반경 굴절장([TabChipField])을 π 배로 쓰고(깊이·세기는 스냅샷 경로 대체값), iOS 실측(아래 약 -10%·15pt 번짐, 옆 약 7pt, 위 거의 0)에 맞춘 아래쪽 그림자만 두고 안쪽 그림자는 없어 렌즈 안이 맑다. */
     fun tabChip(pi: Float): GlassSpec = chip.at(pi)

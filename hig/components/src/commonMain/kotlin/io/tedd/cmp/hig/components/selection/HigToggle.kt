@@ -67,6 +67,9 @@ import kotlin.math.roundToInt
 /** 비활성 컨트롤 전체에 적용하는 알파(E §5: 켜진 트랙 #34C759 -> #BCEDC8 은 흰 배경 위 약 0.33). */
 private const val ToggleDisabledAlpha = 0.33f
 
+/** iOS 26.5 UISwitch 영상 실측: 짧은 탭에서 렌즈 축소가 눌린 지 약 0.16s 뒤에 시작한다. */
+private val ToggleLensMinHold = 160.milliseconds
+
 /**
  * iOS 26 UISwitch(`Toggle`). 트랙 63x28, 썸 37x24 흰 캡슐. 누르거나 드래그하는 동안 썸이 글래스 렌즈(약 57x37)로 커져
  * 아래 트랙을 비춘다(G3 로컬 백드롭). 탭 또는 드래그(중간 넘으면 반대 상태)로 전환, 놓으면 스프링으로 정착.
@@ -74,9 +77,6 @@ private const val ToggleDisabledAlpha = 0.33f
  * @param onCheckedChange null 이면 읽기 전용(제스처·클릭 액션 없음).
  * @param onOffLabels 켜짐/꺼짐 표식(I / O)을 트랙에 그린다. 기본은 시스템 설정("켬/끔 레이블").
  */
-/** iOS 26.5 UISwitch 영상 실측: 짧은 탭에서 렌즈 축소가 눌린 지 약 0.16s 뒤에 시작한다. */
-private val ToggleLensMinHold = 160.milliseconds
-
 @Composable
 fun HigToggle(
     checked: Boolean,

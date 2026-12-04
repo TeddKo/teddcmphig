@@ -16,7 +16,8 @@ import io.tedd.cmp.hig.tokens.color.HigAccents
 @Stable
 class CatalogSettings(darkOverride: Boolean?, private val onDarkOverride: (Boolean) -> Unit = {}) {
     private var darkOverride by mutableStateOf(darkOverride)
-    var systemDark by mutableStateOf(false)
+    /** 시스템 다크 값. 조성 중 매번 덮어쓰는 값이라 상태로 두지 않고(역방향 상태 쓰기 방지) 같은 조성에서 [dark] 를 읽는 쪽이 최신 값을 본다. */
+    var systemDark = false
 
     var dark: Boolean
         get() = resolveDark(systemDark, darkOverride)

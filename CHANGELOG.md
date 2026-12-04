@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.2.0
+
+### Highlights
+
+- Slider, toggle and segmented control lenses were tuned against iOS 26.5 measurements (dispersion curve field, rim colors, dark theme pressed lens, shadows).
+- `HigNavigationStack` can prefetch the next page off screen (`HigNavigationState.prefetch`, `Modifier.higPrefetchOnPress`), removing the first-frame cost after a tap. Prefetched pages never take focus or IME, and `LocalHigPrefetching` tells page content that it is still prefetched.
+- Navigation transitions bake glass effects into an offscreen layer, and press animation state is created lazily to cut first composition cost.
+- The pressed lens no longer shows an outdated source copy on API 23-32 (snapshot path), and it appears even when the source keeps changing during the hold (slider drag, fling).
+- Fixed a RenderNode recursion crash on theme change and the alpha fade clipping outer shadows.
+
+### Binary compatibility
+
+- `GlassPresets.sliderThumb(pi)` keeps its 0.1.0 signature and a `sliderThumb(pi, dark)` overload was added.
+- Default look values of the slider and toggle thumbs in `GlassPresets` changed (lens depth/amount, rim, shadow). Code that relied on the 0.1.0 numbers renders differently.
+- `@ExperimentalGlassApi` signatures changed and need source updates: `Lens` (new `field`, `fieldGain`, `dispersionGain`, `edgeClamp`), `Rim` and `RimKey` (new color fields), `SpecKey`, `Modifier.glass` (new parameters) and `Modifier.glassSnapshotExcluded(except)`.
+- `rememberGlassSource(base)` keeps the same signature; the source instance now survives `base` changes.

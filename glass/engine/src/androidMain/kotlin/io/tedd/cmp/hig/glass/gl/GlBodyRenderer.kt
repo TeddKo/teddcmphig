@@ -680,7 +680,7 @@ internal class GlBodyRenderer(
     private fun renderFrame(plan: EffectChainPlan, inputs: List<SourceInput>, sx: Float, sy: Float, async: Boolean): Any? {
         val u = plan.uniforms
         val deviceScale = maxOf(sx, sy)
-        val reach = abs(u.lens[1]) * (if (u.dispersion > 0.5f) DispersionReach else 1f) * deviceScale
+        val reach = abs(u.lens[1]) * (if (u.dispersion > 0.5f) DispersionReach * maxOf(1f, u.dispersion) else 1f) * deviceScale
         val full = ceil(reach + 3f * plan.blurSigma * deviceScale + SampleMargin).toInt()
         val margin = if (insetOnlyLens(u)) insetMargin(full, plan.blurSigma * deviceScale) else full
         frame.margin = margin

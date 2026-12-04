@@ -5,6 +5,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -20,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusTarget
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -131,7 +133,7 @@ internal fun <I : Any> StackPages(
                 val pageFocus = remember { FocusRequester() }
                 if (isTop) LaunchedEffect(Unit) { if (underId != null) pageFocus.requestFocus() }
                 Box(
-                    Modifier.fillMaxSize().focusRequester(pageFocus).focusTarget()
+                    Modifier.fillMaxSize().focusRequester(pageFocus).focusProperties { canFocus = !isPrefetch }.focusTarget()
                         .then(if (isPrefetch) Modifier.clearAndSetSemantics {} else Modifier)
                         .graphicsLayer {
                             translationX = when {
@@ -144,7 +146,9 @@ internal fun <I : Any> StackPages(
                 ) {
                     val pageSource = rememberGlassSource(HigTheme.colors.systemBackground)
                     GlassSourceBox(pageSource, background = HigTheme.colors.systemBackground, modifier = Modifier.fillMaxSize()) {
-                        HigSurface(HigTheme.colors.systemBackground, Modifier.fillMaxSize()) { page(id) }
+                        CompositionLocalProvider(LocalHigPrefetching provides isPrefetch) {
+                            HigSurface(HigTheme.colors.systemBackground, Modifier.fillMaxSize()) { page(id) }
+                        }
                     }
                 }
             }

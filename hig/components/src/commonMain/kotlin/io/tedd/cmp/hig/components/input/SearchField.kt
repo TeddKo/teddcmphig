@@ -28,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -93,8 +94,8 @@ fun HigSearchField(
     val motion = HigTheme.motion
     val focus = remember { FocusRequester() }
     val sink = remember { FocusRequester() }
-    val currentActive by androidx.compose.runtime.rememberUpdatedState(active)
-    val currentOnActive by androidx.compose.runtime.rememberUpdatedState(onActiveChange)
+    val currentActive by rememberUpdatedState(active)
+    val currentOnActive by rememberUpdatedState(onActiveChange)
 
     LaunchedEffect(active) { if (active) runCatching { focus.requestFocus() } else sink.requestFocus() }
 
@@ -104,7 +105,7 @@ fun HigSearchField(
         label = "searchCancelSlot",
     )
     val slot by slotState
-    val activeState = androidx.compose.runtime.rememberUpdatedState(active)
+    val activeState = rememberUpdatedState(active)
     val cancelFade = remember(slotState, activeState) { val block: GraphicsLayerScope.() -> Unit = { alpha = searchCancelNodeAlpha(activeState.value, slotState.value) }; block }
     val cancelSource = remember { MutableInteractionSource() }
     val cancelPressed by cancelSource.collectIsPressedAsState()

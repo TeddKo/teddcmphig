@@ -14,7 +14,7 @@ class GlassSourceTest {
 
     private class FakeMember(override val hiddenLayers: List<HideableLayer>) : GlassMember
 
-    private fun source() = GlassSource(Color.Unspecified, null)
+    private fun source() = GlassSource(null)
 
     private fun snapshotMember(): Pair<FakeMember, FakeLayer> =
         FakeMember(List(4) { FakeLayer() }) to FakeLayer()

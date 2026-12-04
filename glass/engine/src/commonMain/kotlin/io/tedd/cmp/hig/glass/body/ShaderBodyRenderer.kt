@@ -77,6 +77,8 @@ internal class GraphicsImageLayerHost(
     private var cache: GraphicsLayer? = null
 
     override fun draw(scope: DrawScope) {
+        cache?.let { context.releaseGraphicsLayer(it) }
+        cache = null
         scope.drawLayer(layer)
     }
 
