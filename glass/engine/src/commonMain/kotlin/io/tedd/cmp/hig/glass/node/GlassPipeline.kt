@@ -8,6 +8,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipPath
@@ -517,6 +518,28 @@ internal class GlassPipeline(
         lifecycle?.animating = pi > 0f && pi < 1f
         if (lifecycle?.animating == true && !renderer.readsEverySourceLive) ComposeSnapshot.withoutReadObservation { syncEpoch(bake = true) }
         lifecycle?.setWanted(spec != null && valid, pi > 0f)
+        val fade = nodeScope.alpha
+        if (fade >= 1f) {
+            drawStack(scope, content, spec, valid, size, density)
+            return
+        }
+        val canvas = scope.drawContext.canvas
+        fadePaint.alpha = if (fade > 0f) fade else 0f
+        canvas.saveLayer(fadeLayerBounds(size, spec?.shadow, density), fadePaint)
+        try {
+            drawStack(scope, content, spec, valid, size, density)
+        } finally {
+            canvas.restore()
+        }
+    }
+
+    /** 노드 알파가 1 미만일 때만 쓰는 오프스크린 층 페인트. 알파를 컴포즈 층이 아니라 여기서 적용해 그림자 번짐이 노드 경계에 잘리지 않게 한다. */
+    private val fadePaint = Paint()
+
+    private fun drawStack(scope: DrawScope, content: DrawScope.() -> Unit, spec: GlassSpec?, valid: Boolean, size: Size, density: Float) {
+        val p = params
+        val counters = GlassDebug.counters
+        val pi = framePi
         if (spec == null || !valid) {
             p.behind?.invoke(scope)
             p.surface?.invoke(scope)

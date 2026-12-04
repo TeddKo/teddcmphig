@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
+import io.tedd.cmp.hig.components.foundation.higFadeBleed
 import io.tedd.cmp.hig.components.foundation.HigTheme
 import io.tedd.cmp.hig.components.foundation.LocalHigBackground
 import io.tedd.cmp.hig.tokens.material.HigMaterials
@@ -112,8 +113,9 @@ internal fun PopoverCard(
         modifier
             .graphicsLayer {
                 val s = 0.9f + 0.1f * progress
-                alpha = progress.coerceIn(0f, 1f); scaleX = s; scaleY = s; transformOrigin = origin
+                scaleX = s; scaleY = s; transformOrigin = origin
             }
+            .higFadeBleed { progress }
             .drawWithCache {
                 val path = arrow()?.let { popoverArrowPath(it, size) }
                 onDrawWithContent {

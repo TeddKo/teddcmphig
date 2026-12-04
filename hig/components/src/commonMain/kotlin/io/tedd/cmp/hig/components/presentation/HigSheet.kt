@@ -40,7 +40,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -309,7 +310,7 @@ private fun SheetBody(
                     val p = m.measure(Constraints.fixed(w, maxOf(h, SheetMinContentHeight.roundToPx())))
                     layout(w, h) { p.place(0, 0) }
                 }
-                .clipToBounds()
+                .clipSheetBounds()
                 .nestedScroll(connection)
                 .draggable(
                     drag, Orientation.Vertical,
@@ -369,6 +370,19 @@ private fun sheetBottomRadius(floating: Float, flush: Boolean): Float =
     if (flush) 0f else SheetLargeBottomRadius.value + (SheetFloatingRadius.value - SheetLargeBottomRadius.value) * floating
 
 private fun floating(state: HigSheetState, m: SheetMetrics): Float = state.floatingFor(m)
+
+/** 시트 면 바깥 그림자(반경 24 + 오프셋 4 -> 52dp)를 담는 번짐 여유. */
+private val SheetShadowBleed = 56.dp
+
+/**
+ * 시트 컨테이너 자르기. 컨테이너 경계로 자르면 면 바깥 그림자가 사각형으로 끊기므로 그림자 번짐만큼 사방으로 넓혀 자른다.
+ * 높이가 [SheetMinContentHeight] 미만이면 내용이 컨테이너 아래로 넘치므로 아래쪽은 넓히지 않는다.
+ */
+private fun Modifier.clipSheetBounds(): Modifier = drawWithContent {
+    val bleed = SheetShadowBleed.toPx()
+    val bottom = if (size.height >= SheetMinContentHeight.toPx()) bleed else 0f
+    clipRect(-bleed, -bleed, size.width + bleed, size.height + bottom) { this@drawWithContent.drawContent() }
+}
 
 /**
  * 면: 시트 전용 패널 글래스([GlassPresets.sheetPanel], 블러 σ 약 6.3pt·채도 1.87·[HigMaterials.sheetSurface] 면색). 형상은 [floating] 에 따라 위 48 -> 38, 아래 48 -> 62 로 변하고(2px 키 이내 양자화로 스펙 재사용),

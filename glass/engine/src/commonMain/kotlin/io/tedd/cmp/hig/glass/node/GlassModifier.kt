@@ -21,7 +21,7 @@ internal val EmptyLayerBlock: GraphicsLayerScope.() -> Unit = {}
  *
  * - [progress]: 누름 진행도 π(0..1). 스냅샷 변형(Rest·Press) 평가용이고 엔진은 의미를 모른다.
  * - [spec]: π 에서 평가한 시각 값. null 이면 글래스 없이 behind·surface·내용·front 만 그린다.
- * - [layerBlock]: 노드 자신의 변환(F14). 배율·피벗은 소스 역변환에 쓰인다. null 이어도 격리용 층은 항상 둔다(무효화가 조상 층으로 번지는 것을 차단).
+ * - [layerBlock]: 노드 자신의 변환(F14). 배율·피벗은 소스 역변환에 쓰인다. 알파는 컴포즈 층이 아니라 [GlassPipeline] 이 그림자 번짐까지 담는 경계로 적용한다(컴포즈 층 알파는 그림자를 노드 크기 사각형으로 자른다). null 이어도 격리용 층은 항상 둔다(무효화가 조상 층으로 번지는 것을 차단).
  * - [reach]: 글래스가 연속 동작 중 덮을 수 있는 이동 범위(루트 좌표 px). 엔진이 소스별 루트 원점으로 변환하고 현재 경계를 합친다. null 이면 소스 전체.
  * - [export], [exportDraw]: 이 노드 출력을 다른 글래스의 소스로 내보내는 소스와 π 인자 기록 람다.
  * - [hold]: attach 때 멤버 소스·export 를 등록할 창 홀드.
@@ -70,5 +70,5 @@ fun Modifier.glassReporting(
     outputReady: MutableState<Boolean>?,
     hideOwnContent: Boolean = false,
 ): Modifier {
-    return this.graphicsLayer(layerBlock ?: EmptyLayerBlock) then GlassElement(sources, progress, spec, layerBlock, reach, export, exportDraw, hold, behind, surface, front, staticShadow, sourceOnly, outputReady, hideOwnContent)
+    return this.graphicsLayer(layerBlock?.let { AlphaFreeLayerBlock(it) } ?: EmptyLayerBlock) then GlassElement(sources, progress, spec, layerBlock, reach, export, exportDraw, hold, behind, surface, front, staticShadow, sourceOnly, outputReady, hideOwnContent)
 }

@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import io.tedd.cmp.hig.components.foundation.higElevationShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import io.tedd.cmp.hig.components.foundation.higFadeBleed
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.paneTitle
@@ -85,7 +86,8 @@ fun HigConfirmationDialog(
                 Column(
                     modifier.align(Alignment.BottomCenter).padding(horizontal = 8.dp).padding(bottom = AlertMetrics.ConfirmationSheetMargin.dp)
                         .widthIn(max = AlertMetrics.ConfirmationSheetWidth.dp).fillMaxWidth()
-                        .graphicsLayer { alpha = p.coerceIn(0f, 1f); translationY = (1f - p) * 60.dp.toPx() }
+                        .graphicsLayer { translationY = (1f - p) * 60.dp.toPx() }
+                        .higFadeBleed { p }
                         .semantics { title?.let { paneTitle = it }; isTraversalGroup = true },
                     verticalArrangement = Arrangement.spacedBy(AlertMetrics.ConfirmationSheetMargin.dp),
                 ) {
