@@ -35,6 +35,8 @@ internal class SnapshotPool(val key: ShareKey) {
     var failures = 0
     var exhausted = false
     var changedAt = Long.MIN_VALUE
+    var pressForced = false
+    var pressWaiting = false
     var moveBurst = 0
     var lastMoveFrame = Long.MIN_VALUE / 2
     var animatedFrame = Long.MIN_VALUE / 2
@@ -111,6 +113,29 @@ internal class SnapshotQueue(
     fun onResized(pool: SnapshotPool) = markStale(pool)
 
     /**
+     * Press 변형이 쓰이기 시작한 통지. 소스 아래 자식 층만 바뀐 내용(직전에 바뀐 색 그라디언트)은 소스 에포크가 오르지 않아 구워 둔 Press 사본이 낡았을 수 있다.
+     * 이 풀을 낡음 처리해 홀드 안정 대기 없이 바로 굽고, 새로 구운 사본이 도착할 때까지 [SnapshotPool.pressWaiting] 으로 렌즈가 옛 사본을 쓰지 못하게 한다.
+     */
+    fun onPressWanted(pool: SnapshotPool) {
+        pool.pressForced = true
+        pool.pressWaiting = true
+        markStale(pool)
+    }
+
+    /**
+     * 눌림이 시작될 때 Rest 사본이 이미 낡아 다시 굽는 중(대기·제출 중)인 풀 통지. 바뀐 내용이 구워질 때까지 렌즈가 옛 Rest 사본을 쓰지 못하게 하고, 홀드 안정 대기 없이 바로 굽는다.
+     */
+    fun onPressRestStale(pool: SnapshotPool) {
+        if (!(pool.stale || pool.pending.isNotEmpty() || pool.inFlight > 0)) return
+        pool.pressForced = pool.stale || pool.pending.isNotEmpty()
+        pool.pressWaiting = true
+    }
+
+    private fun delivered(pool: SnapshotPool) {
+        if (!pool.stale && !pool.pressForced && pool.pending.isEmpty()) pool.pressWaiting = false
+    }
+
+    /**
      * 누름 진행도가 변하는 동안 소스 내용이 바뀐 통지. 이 풀은 홀드·최소 간격·움직임 규칙 없이 직전 제출이 도착하는 대로 다시 굽는다.
      * 멤버를 숨길 필요가 없는 풀(렌즈가 소스 바깥 형제)은 같은 그리기 안에서 동기로 구워 소스와 같은 프레임의 내용을 쓴다.
      */
@@ -141,6 +166,7 @@ internal class SnapshotQueue(
             } ?: break
             pool.pending.removeFirst()
             for (s in group.subs) if (s.active) s.snapshot = snap
+            delivered(pool)
         }
         if (pool.pending.isNotEmpty()) {
             pool.stale = true
@@ -205,7 +231,8 @@ internal class SnapshotQueue(
 
     private fun animated(pool: SnapshotPool): Boolean = frameIndex - pool.animatedFrame <= ANIMATED_FRAMES
 
-    private fun heldOut(pool: SnapshotPool): Boolean = window.holders > 0 && !pool.cold() && !animated(pool) && (window.frozen || (!settled(pool) && !refreshDue(pool)))
+    private fun heldOut(pool: SnapshotPool): Boolean =
+        window.holders > 0 && !pool.cold() && !animated(pool) && (window.frozen || (!settled(pool) && !refreshDue(pool) && !pool.pressForced))
 
     private fun idle(pool: SnapshotPool): Boolean = pool.inFlight > 0 || pool.exhausted || !pool.hasWork
 
@@ -272,6 +299,7 @@ internal class SnapshotQueue(
 
     private fun plan(pool: SnapshotPool) {
         pool.stale = false
+        pool.pressForced = false
         val live = ArrayList<SnapshotSub>(pool.subs.size)
         for (i in 0 until pool.subs.size) if (!pool.subs[i].rect.isEmpty) live.add(pool.subs[i])
         if (live.isEmpty()) return
@@ -405,6 +433,7 @@ internal class SnapshotQueue(
             return
         }
         pool.failures = 0
+        delivered(pool)
         gate.noteOwnEvent()
         for (s in group.subs) if (s.active) s.owner.onDelivered()
     }
@@ -415,6 +444,7 @@ internal class SnapshotQueue(
         pool.pending.clear()
         if (pool.failures >= RETRY_LIMIT) {
             pool.exhausted = true
+            pool.pressWaiting = false
             counters.giveUps++
         } else {
             pool.notBeforeFrame = frameIndex + RETRY_FRAMES
