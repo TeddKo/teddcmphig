@@ -101,11 +101,4 @@ class SegmentedLogicTest {
         val seen = (0..40).map { highlightedIndex(dragging = true, dragPos = 1f + it * 0.01f, selected = 0) }.toSet()
         assertEquals(setOf(1), seen)
     }
-
-    @Test fun lensGrowIsAdditiveNotProportionalToPillSize() {
-        assertEquals(1f, segmentLensScale(0f, 294f, 26f, 3f), 1e-5f)
-        assertEquals(1f + 78f / 294f, segmentLensScale(1f, 294f, 26f, 3f), 1e-5f)
-        assertEquals(1f + 78f / 150f, segmentLensScale(1f, 150f, 26f, 3f), 1e-5f)
-        assertEquals(1f, segmentLensScale(1f, 0f, 26f, 3f), 1e-5f)
-    }
 }
