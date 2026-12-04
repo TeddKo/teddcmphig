@@ -34,7 +34,9 @@ internal interface SourceReader {
  */
 @ExperimentalGlassApi
 @Stable
-class GlassSource internal constructor(internal val base: Color, layer: GraphicsLayer?) {
+class GlassSource internal constructor(base: Color, layer: GraphicsLayer?) {
+    /** 스냅샷 불투명화 색. 테마 변경 때 인스턴스를 바꾸지 않고 값만 갱신한다. */
+    internal var base: Color = base
     internal constructor() : this(Color.Unspecified, null)
 
     private val recorded: GraphicsLayer? = layer
@@ -208,12 +210,16 @@ class GlassSource internal constructor(internal val base: Color, layer: Graphics
     }
 }
 
-/** 서브트리를 기록해 소스로 만드는 상태 생성. `base` 는 스냅샷 불투명화 색. */
+/**
+ * 서브트리를 기록해 소스로 만드는 상태 생성. `base` 는 스냅샷 불투명화 색.
+ * [base] 가 바뀌어도 같은 인스턴스를 유지한다: 인스턴스가 바뀌면 소스 노드만 새 소스를 가리키고 기존 멤버 글래스는 옛 소스에 등록된 채 남아,
+ * 새 소스가 소스 층을 기록할 때 멤버 층을 숨기지 못해 글래스가 자기 층을 자기 안에 그리는 순환(RenderNode 무한 재귀, 네이티브 크래시)이 생긴다.
+ */
 @ExperimentalGlassApi
 @Composable
 fun rememberGlassSource(base: Color): GlassSource {
     val layer = rememberGraphicsLayer()
-    return remember(layer, base) { GlassSource(base, layer) }
+    return remember(layer) { GlassSource(base, layer) }.also { it.base = base }
 }
 
 /** 서브트리를 소스 층에 기록하고 그대로 그리는 한정자. */
