@@ -12,7 +12,7 @@
 
 [English](README.md) | 한국어
 
-<img src="docs/assets/hero.png" alt="HigTabBar, HigSearchField and HigSheet rendered by teddcmphig on Android" width="860">
+<img src="docs/assets/hero.png" alt="HigTabBar and HigSheet rendered by teddcmphig on Android" width="640">
 
 </div>
 
@@ -37,11 +37,15 @@
 |:--:|:--:|
 | <img src="docs/assets/android-tabbar.gif" width="360"><br>`HigTabBar` | <img src="docs/assets/android-segmented.gif" width="360"><br>`HigSegmentedControl` |
 | <img src="docs/assets/android-slider.gif" width="360"><br>`HigSlider` / `HigRangeSlider` | <img src="docs/assets/android-toggle.gif" width="360"><br>`HigToggle` |
-| <img src="docs/assets/android-sheet.gif" width="220"><br>`HigSheet` | <img src="docs/assets/android-search.gif" width="360"><br>`HigSearchField` |
+| <img src="docs/assets/android-sheet.gif" width="260"><br>`HigSheet` | <img src="docs/assets/android-search.gif" width="360"><br>`HigSearchField` |
+| <img src="docs/assets/android-list.gif" width="260"><br>`HigList` / `HigSwipeActions` | <img src="docs/assets/android-navigation.gif" width="260"><br>`HigNavigationStack` |
 
 **iOS** (시뮬레이터, iOS 26.5): `HigTabBar`, `HigSegmentedControl`, `HigSlider`, `HigSearchField`.
 
-<img src="docs/assets/ios.png" alt="iOS 시뮬레이터의 teddcmphig: 탭 바, 세그먼티드 컨트롤, 슬라이더, 검색 필드" width="860">
+| | |
+|:--:|:--:|
+| <img src="docs/assets/ios-tabbar.png" width="280"><br>`HigTabBar` | <img src="docs/assets/ios-segmented.png" width="280"><br>`HigSegmentedControl` |
+| <img src="docs/assets/ios-slider.png" width="280"><br>`HigSlider` / `HigRangeSlider` | <img src="docs/assets/ios-search.png" width="280"><br>`HigSearchField` |
 
 `hig-components` 의 그 외 컴포넌트: `HigButton`, `HigIconButton`, `HigFloatingButton`, `HigBackButton`, `HigStepper`, `HigPageControl`, `HigCheckbox`, `HigRadioGroup`, `HigTextField`, `HigSecureField`, `HigTextEditor`, `HigWheelPicker`, date picker, `HigColorPicker`, `HigColorWell`, `HigList`, `HigSwipeActions`, `HigRefreshBox`, `HigAlert`, `HigConfirmationDialog`, `HigPopover`, `HigPullDownButton`, `HigPopUpButton`, `HigProgressBar`, `HigActivityIndicator`, `HigBadge`, 내비게이션 스택, 툴바, 사이드바, 분할 뷰, 적응형 탭 뷰.
 
