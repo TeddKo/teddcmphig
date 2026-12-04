@@ -66,7 +66,7 @@ object GlassPresets {
     private const val SliderInnerShadowAlpha = 0.2f
     private const val SliderPressedShadowRadius = 6f
     private const val SliderPressedShadowOffsetY = 6f
-    private val SliderPressedShadowColor = Color(red = 0.16f, green = 0.30f, blue = 0.46f, alpha = 0.13f)
+    private val SliderPressedShadowColor = Color(red = 0.12f, green = 0.28f, blue = 0.50f, alpha = 0.11f)
 
     /** 슬라이더 렌즈 분산 간격 배율: iOS 림의 얇은 분홍·청록 띠. */
     private const val SliderDispersionGain = 2.5f

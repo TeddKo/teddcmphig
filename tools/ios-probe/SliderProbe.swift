@@ -40,3 +40,19 @@ func runSliderLive(_ w: UIWindow) {
     let l = SliderLive(s); sliderLive = l
     let dl = CADisplayLink(target: l, selector: #selector(SliderLive.tick)); dl.add(to: .main, forMode: .common); l.link = dl
 }
+
+/// 스위치·분할 컨트롤 라이브 장면(-kind switch|seg): 눌림 영상 비교용으로 카탈로그 위치(pt)에 배치한다.
+func runCtrlLive(_ w: UIWindow) {
+    let root = w.rootViewController!.view!
+    root.backgroundColor = .systemBackground
+    if arg("-kind", "switch") == "seg" {
+        let g = UISegmentedControl(items: ["One", "Two", "Three"])
+        g.frame = CGRect(x: 48, y: 186, width: 306, height: 32)
+        g.selectedSegmentIndex = 0
+        root.addSubview(g)
+    } else {
+        let s = UISwitch(frame: CGRect(x: 291, y: 162, width: 63, height: 28))
+        s.isOn = true
+        root.addSubview(s)
+    }
+}

@@ -650,6 +650,7 @@ class VC: UIViewController {}
             case "dump-metrics": dumpMetrics(w); exit(0)
             case "scene": runScene(w)
             case "slider-live": runSliderLive(w)
+            case "ctrl-live": runCtrlLive(w)
             case "motion": runMotion(w)
             case "motion-sheet": runSheetMotion(w)
             case "motion-search": runSearchMotion(w)
