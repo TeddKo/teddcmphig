@@ -80,7 +80,10 @@ fun CatalogApp(scene: String? = null, variant: String? = null, darkStore: DarkOv
                         val bottom = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
                         when (s) {
                             Screen.Home -> Box(Modifier.fillMaxSize().background(HigTheme.colors.systemGroupedBackground).then(bottom)) {
-                                CatalogHome(onOpen = { nav.push(Screen.Page(it)) }, onSettings = { nav.push(Screen.Settings) })
+                                CatalogHome(
+                                    onOpen = { nav.push(Screen.Page(it)) }, onSettings = { nav.push(Screen.Settings) },
+                                    onPrefetch = { nav.prefetch(Screen.Page(it)) }, onPrefetchCancel = nav::cancelPrefetch,
+                                )
                             }
                             Screen.Settings -> Box(bottom) { SettingsScreen(settings, onBack = nav::pop) }
                             is Screen.Page -> Box(bottom) { CatalogPageHost(s.entry, onBack = nav::pop) }
