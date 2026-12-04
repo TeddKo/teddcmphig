@@ -26,6 +26,10 @@ internal class SnapshotExcludedNode(private val except: GlassSource?) : Modifier
         membership = SourceMembership(this).also { it.bind(ancestorGlassSources()) }
     }
 
+    override fun rebindSources() {
+        membership?.bind(ancestorGlassSources())
+    }
+
     override fun onDetach() {
         membership?.clear()
         membership = null

@@ -176,6 +176,11 @@ internal class GlassPipeline(
 
     override fun readsSource(source: GlassSource): Boolean = params.sources.layers.any { it.source === source }
 
+    /** 노드가 연결하는 조상 소스 재등록 동작. */
+    var onRebindSources: () -> Unit = {}
+
+    override fun rebindSources() = onRebindSources()
+
     private val live = renderer.liveLayerReference
     private val caps = PlatformCaps(live)
     private val nodeScope = RecordingLayerScope()
