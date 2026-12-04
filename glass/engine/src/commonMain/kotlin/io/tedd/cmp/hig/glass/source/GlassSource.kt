@@ -21,7 +21,7 @@ import io.tedd.cmp.hig.glass.node.EmptyLayerBlock
 
 /** 읽는 글래스가 소스 원점 이동을 통지받는 시임. */
 internal interface SourceReader {
-    fun onSourceMoved()
+    fun onSourceMoved(source: GlassSource)
 
     /** 지금 이 읽기 글래스가 소스를 실제로 소비하는지(스펙이 있어 효과를 그리는지). */
     val consuming: Boolean get() = true
@@ -63,7 +63,7 @@ class GlassSource internal constructor(internal val base: Color, layer: Graphics
     internal fun moveTo(origin: Offset) {
         if (origin == rootOrigin) return
         rootOrigin = origin
-        for (i in 0 until readers.size) readers[i].onSourceMoved()
+        for (i in 0 until readers.size) readers[i].onSourceMoved(this)
     }
 
     internal fun addReader(reader: SourceReader) {

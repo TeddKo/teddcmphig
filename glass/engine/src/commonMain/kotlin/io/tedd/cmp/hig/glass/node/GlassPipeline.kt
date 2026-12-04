@@ -153,10 +153,13 @@ internal class GlassPipeline(
     /**
      * 소스 이동 통지. 멤버가 소스와 함께 움직이는 전환(페이지 슬라이드)에서는 멤버의 현재 좌표로 판정한 소스 기준 상대 위치가 그대로라 창 재계산도 다시 그리기도 하지 않는다.
      */
-    override fun onSourceMoved() {
+    override fun onSourceMoved(source: GlassSource) {
         val now = if (positioned) currentRoot() else null
         if (now != null) {
-            if (onPositioned(now, placedSize, lastDensity)) onInvalidate()
+            if (sourceRelativeChanged(now, source)) {
+                resizeWindow()
+                onInvalidate()
+            }
             return
         }
         resizeWindow()
@@ -295,6 +298,21 @@ internal class GlassPipeline(
             stampPivotShiftX != prevPx || stampPivotShiftY != prevPy
         if (first || relChanged) resizeWindow()
         return changed
+    }
+
+    /**
+     * [source] 하나의 원점 기준 상대 위치만 현재 좌표 [now] 로 판정한다. 읽는 소스가 여럿이면 소스 노드 콜백이 하나씩 차례로 오므로
+     * 아직 통지 전인 다른 소스의 낡은 원점으로 어긋남을 판정하지 않는다. 소스가 읽는 목록에 없으면 변화로 본다.
+     */
+    private fun sourceRelativeChanged(now: Offset, source: GlassSource): Boolean {
+        val i = readSources.indexOf(source)
+        if (i < 0 || relative.size != 2 * readSources.size) return true
+        val dx = now.x - source.rootOrigin.x
+        val dy = now.y - source.rootOrigin.y
+        if (abs(dx - relative[2 * i]) <= RelativeEpsilon && abs(dy - relative[2 * i + 1]) <= RelativeEpsilon) return false
+        relative[2 * i] = dx
+        relative[2 * i + 1] = dy
+        return true
     }
 
     /** 읽는 소스 각각의 원점 기준 이 노드 위치(마지막으로 변화로 판정한 값). */
