@@ -39,12 +39,14 @@ private sealed interface Screen {
  * 카탈로그 루트. 진입점은 `HigTheme { CatalogApp(scene, variant) }` 로 호출한다.
  * [scene]: null = 홈, 골든 장면 ID(`main` 등) = [GoldenScene], `{` 로 시작 = scene json([SceneRenderer]),
  * `settings` = 설정, `page:<ID>` = 해당 페이지 직행. [variant] 는 골든 변형이거나 `dark`(카탈로그 시작 모드).
+ * [darkStore] 가 있으면 설정에서 고른 다크 값을 저장·복원하고, 값이 없는 동안은 시스템 테마를 실시간으로 따른다.
  */
 @Composable
-fun CatalogApp(scene: String? = null, variant: String? = null) {
+fun CatalogApp(scene: String? = null, variant: String? = null, darkStore: DarkOverrideStore? = null) {
     if (scene != null && scene in GOLDEN_SCENES) return GoldenScene(scene, GoldenVariant.of(variant))
     val systemDark = isSystemInDarkTheme()
-    val settings = remember { CatalogSettings(dark = systemDark || variant == "dark") }
+    val settings = remember { CatalogSettings(darkOverride = if (variant == "dark") true else darkStore?.load(), onDarkOverride = { darkStore?.save(it) }).also { it.systemDark = systemDark } }
+    settings.systemDark = systemDark
     val nav = rememberHigNavigationState<Screen>(
         Screen.Home,
         *listOfNotNull(

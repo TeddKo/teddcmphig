@@ -98,6 +98,7 @@ internal class GlassNode(
         }
         built.params = params
         built.currentRoot = { coordinates?.takeIf { it.isAttached }?.positionInRoot() }
+        built.onRebindSources = { membership?.bind(ancestorGlassSources()) }
         built.memberSources = { membership?.sources ?: emptyList() }
         bindExport(built, context)
         pipeline = built

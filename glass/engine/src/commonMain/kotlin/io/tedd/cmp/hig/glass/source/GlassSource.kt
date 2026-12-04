@@ -100,6 +100,9 @@ class GlassSource internal constructor(base: Color, layer: GraphicsLayer?) {
     internal fun offsetFrom(frame: GlassSource?): Offset =
         if (frame == null || frame === this) Offset.Zero else rootOrigin - frame.rootOrigin
 
+    /** 등록된 멤버의 복사본. 순회 중 [unregister]·[register] 가 일어나도 안전하다. */
+    internal fun membersSnapshot(): List<GlassMember> = members.toList()
+
     internal fun isMember(member: GlassMember): Boolean = members.contains(member)
 
     internal fun register(member: GlassMember) {

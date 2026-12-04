@@ -51,3 +51,35 @@ class SourceMembershipTest {
         assertEquals(1, b.memberCount)
     }
 }
+
+class GlassSourceSwapTest {
+    private class CountingMember : GlassMember {
+        override val hiddenLayers: List<HideableLayer> = emptyList()
+        var rebinds = 0
+
+        override fun rebindSources() {
+            rebinds++
+        }
+    }
+
+    @Test
+    fun 소스_노드가_다른_소스로_바뀌면_옛_소스의_멤버가_재등록을_요청받는다() {
+        val old = GlassSource()
+        val next = GlassSource()
+        val member = CountingMember()
+        old.register(member)
+        val node = GlassSourceNode(old)
+        node.swapSource(next)
+        assertEquals(1, member.rebinds)
+        assertTrue(node.source === next)
+    }
+
+    @Test
+    fun 같은_소스면_재등록하지_않는다() {
+        val old = GlassSource()
+        val member = CountingMember()
+        old.register(member)
+        GlassSourceNode(old).swapSource(old)
+        assertEquals(0, member.rebinds)
+    }
+}

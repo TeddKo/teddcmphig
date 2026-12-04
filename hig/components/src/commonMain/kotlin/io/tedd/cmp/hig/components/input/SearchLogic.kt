@@ -30,3 +30,12 @@ internal fun searchSubmit(state: TextFieldState, onSubmit: (String) -> Unit) = o
  * 글래스가 루트 좌표로 배경을 읽으므로 graphicsLayer 이동이 아니라 레이아웃 오프셋으로 적용해야 이동 중 옛 위치의 배경·글리프 사본(잔상)이 따라붙지 않는다.
  */
 internal fun searchCancelOffsetDp(slot: Float): Float = SearchCancelGapDp * (slot - 1f)
+
+/** 취소 글리프가 눌림·해제 중에 어두워지는 불투명도. iOS 26.5 실측: 해제 시작 프레임부터 슬라이드 아웃 내내 약 0.23(글리프 대비 0.94 에서 0.23). */
+internal const val SearchCancelDimAlpha = 0.23f
+
+/** 취소 버튼 노드 알파. 활성(등장) 중에는 진행도를 따라 페이드 인하고, 해제(퇴장) 중에는 1 을 유지한 채 슬라이드 아웃한다(iOS 26.5 실측: 퇴장 내내 노드 알파 1). */
+internal fun searchCancelNodeAlpha(active: Boolean, slot: Float): Float = if (active) slot.coerceIn(0f, 1f) else 1f
+
+/** 취소 글리프 불투명도. 눌린 동안과 해제 중에는 [SearchCancelDimAlpha]. */
+internal fun searchCancelGlyphAlpha(active: Boolean, pressed: Boolean): Float = if (!active || pressed) SearchCancelDimAlpha else 1f
