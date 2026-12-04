@@ -67,6 +67,7 @@ import io.tedd.cmp.hig.components.glass.GlassPresets
 import io.tedd.cmp.hig.glass.model.GlassSpec
 import io.tedd.cmp.hig.glass.node.rememberGlassWindowHold
 import io.tedd.cmp.hig.glass.snapshot.GlassWindowHold
+import io.tedd.cmp.hig.glass.source.glassSnapshotExcluded
 import io.tedd.cmp.hig.glass.source.glassSourceVolatile
 import androidx.compose.ui.graphics.GraphicsLayerScope
 import io.tedd.cmp.hig.components.foundation.higTouchTarget
@@ -375,7 +376,7 @@ internal fun SliderBody(
         bleed = bleed,
         source = {
             Box(
-                Modifier.fillMaxSize().glassSourceVolatile(glass.track).drawBehind {
+                Modifier.fillMaxSize().glassSnapshotExcluded(glass.track).glassSourceVolatile(glass.track).drawBehind {
                     val d = density
                     val left = bleed.toPx()
                     val w = size.width - 2 * left
