@@ -843,18 +843,33 @@ class SnapshotLifecycleTest {
     }
 
     @Test
-    fun w_Press_변형이_쓰이기_시작하면_다시_구워질_때까지_옛_사본을_내지_않고_도착하면_낸다() {
+    fun w_Press_변형이_쓰이기_시작할_때_소스가_바뀌지_않았다면_이전과_똑같이_옛_사본을_그대로_쓴다() {
         val e = Env()
         val src = GlassSource()
         val l = e.lc(src, both(src))
         e.frame(60)
+        val before = e.snapshotter.jobs.size
+        l.setWanted(displayed = true, pressing = true)
+        GlassWindowHold(e.window).press()
         assertNotNull(l.current(l.variantAt(1)))
+        e.frame(6)
+        assertEquals(before, e.snapshotter.jobs.size)
+    }
+
+    @Test
+    fun w_Press_변형이_쓰이기_시작할_때_소스가_이미_바뀌어_낡았다면_도착_전에는_옛_사본을_내지_않는다() {
+        val e = Env()
+        val src = GlassSource()
+        val l = e.lc(src, both(src))
+        e.frame(60)
+        l.onEpoch(1)
+        e.frame(1)
         val before = e.snapshotter.jobs.size
         l.setWanted(displayed = true, pressing = true)
         GlassWindowHold(e.window).press()
         assertNull(l.current(l.variantAt(1)))
-        e.frame(6)
-        assertEquals(listOf(1f), e.snapshotter.jobs.drop(before).map { it.variant.pi })
+        e.frame(8)
+        assertTrue(e.snapshotter.jobs.drop(before).any { it.variant.pi == 1f })
         assertNotNull(l.current(l.variantAt(1)))
     }
 }

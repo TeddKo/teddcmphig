@@ -113,13 +113,12 @@ internal class SnapshotQueue(
     fun onResized(pool: SnapshotPool) = markStale(pool)
 
     /**
-     * Press 변형이 쓰이기 시작한 통지. 소스 아래 자식 층만 바뀐 내용(직전에 바뀐 색 그라디언트)은 소스 에포크가 오르지 않아 구워 둔 Press 사본이 낡았을 수 있다.
-     * 이 풀을 낡음 처리해 홀드 안정 대기 없이 바로 굽고, 새로 구운 사본이 도착할 때까지 [SnapshotPool.pressWaiting] 으로 렌즈가 옛 사본을 쓰지 못하게 한다.
+     * Press 변형이 쓰이기 시작한 통지. 마지막 구움 뒤 소스가 바뀌어 이 풀이 이미 낡음(대기·제출 필요)일 때만 홀드 안정 대기 없이 바로 굽고, 새로 구운 사본이 도착할 때까지 [SnapshotPool.pressWaiting] 으로 렌즈가 옛 사본을 쓰지 못하게 한다.
      */
     fun onPressWanted(pool: SnapshotPool) {
-        pool.pressForced = true
+        if (!(pool.stale || pool.pending.isNotEmpty() || pool.inFlight > 0)) return
+        pool.pressForced = pool.stale || pool.pending.isNotEmpty()
         pool.pressWaiting = true
-        markStale(pool)
     }
 
     /**
@@ -365,6 +364,7 @@ internal class SnapshotQueue(
         val cold = pool.cold()
         if (pool.pending.isEmpty()) plan(pool)
         val group = pool.pending.removeFirstOrNull()
+        pool.pressForced = false
         if (pool.pending.isEmpty() && !pool.stale) {
             pool.queued = false
             queue.remove(pool)
