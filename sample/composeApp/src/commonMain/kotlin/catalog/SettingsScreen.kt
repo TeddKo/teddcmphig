@@ -30,6 +30,7 @@ import io.tedd.cmp.hig.components.list.HigList
 import io.tedd.cmp.hig.components.list.HigListRow
 import io.tedd.cmp.hig.components.list.HigSectionScope
 import io.tedd.cmp.hig.components.list.RowAccessory
+import io.tedd.cmp.hig.components.selection.HigSegmentedControl
 import io.tedd.cmp.hig.tokens.a11y.HigContentSize
 import io.tedd.cmp.hig.tokens.type.HigTextStyle
 
@@ -42,7 +43,11 @@ fun SettingsScreen(settings: CatalogSettings, onBack: () -> Unit) {
         CatalogHeader("Settings", onBack)
         HigList(Modifier.fillMaxWidth().weight(1f)) {
             section("Appearance") {
-                switchRow("Dark", settings.dark) { settings.dark = it }
+                row {
+                    HigSegmentedControl(settings.themeMode, { settings.themeMode = it }, Modifier.fillMaxWidth().padding(12.dp)) {
+                        segment("System"); segment("Light"); segment("Dark")
+                    }
+                }
                 switchRow("Right to left", settings.rtl) { settings.rtl = it }
             }
             section("Dynamic Type") {
