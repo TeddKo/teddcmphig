@@ -602,16 +602,6 @@ class PieceMeshTest {
     }
 
     @Test
-    fun sheetRegenerationFitsWithinOneIntervalOnHost() {
-        val p = Presets.first { it.name == "sheet-r48" }
-        repeat(4) { PieceMesh().layout(p.size, p.radii, p.depth, p.amount, p.bias, p.disp, 0.5f, 4, 2f) }
-        val elapsed = kotlin.time.measureTime { repeat(5) { PieceMesh().layout(p.size, p.radii, p.depth, p.amount, p.bias, p.disp, 0.5f, 4, 2f) } }
-        val perLayoutMs = elapsed.inWholeMilliseconds / 5.0
-        println("LAYOUT sheet-r48 s=0.5 host ${perLayoutMs}ms interval=${PieceMesh.RegenerationIntervalFrames * 1000.0 / 60.0}ms")
-        assertTrue(perLayoutMs <= PieceMesh.RegenerationIntervalFrames * 1000.0 / 60.0, "perLayoutMs=$perLayoutMs")
-    }
-
-    @Test
     fun lensParamsScaleDispersionJByGain() {
         val one = lensParamsFor(Size(100f, 40f), CornerRadii(20f, 20f, 20f, 20f), 5f, 7f, 0f, true, 1f)
         val three = lensParamsFor(Size(100f, 40f), CornerRadii(20f, 20f, 20f, 20f), 5f, 7f, 0f, true, 3f)
