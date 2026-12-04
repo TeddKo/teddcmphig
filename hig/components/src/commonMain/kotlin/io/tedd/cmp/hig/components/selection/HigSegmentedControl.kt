@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -251,8 +252,6 @@ internal fun SegmentedBody(
                     drawRoundRect(trackColor, cornerRadius = corner)
                 },
             ) {
-                val typography = HigTheme.typography
-                val label = colors.label
                 Layout(
                     modifier = Modifier.fillMaxSize(),
                     content = {
@@ -263,36 +262,7 @@ internal fun SegmentedBody(
                             },
                         )
                         items.forEachIndexed { i, item ->
-                            val isSelected = i == highlighted
-                            Box(
-                                Modifier.semantics(mergeDescendants = true) {
-                                    role = Role.Tab
-                                    selected = isSelected
-                                    collectionItemInfo = CollectionItemInfo(0, 1, i, 1)
-                                    item.contentDescription?.let { contentDescription = it }
-                                    if (!enabled) disabled()
-                                    onClick { onSelect(i); true }
-                                },
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                if (item.text != null) {
-                                    BasicText(
-                                        item.text,
-                                        style = typography[HigTextStyle.Footnote].copy(
-                                            fontSize = SegmentedMetrics.LabelSizeSp.sp, lineHeight = 16.sp,
-                                            fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
-                                            color = label, textAlign = TextAlign.Center,
-                                        ),
-                                        maxLines = 1, overflow = TextOverflow.Ellipsis,
-                                    )
-                                } else if (item.icon != null) {
-                                    Image(
-                                        rememberVectorPainter(item.icon), null,
-                                        Modifier.size(SegmentedMetrics.IconSizeDp.dp),
-                                        colorFilter = ColorFilter.tint(label),
-                                    )
-                                }
-                            }
+                            SegmentLabel(item, i, i == highlighted, enabled, onSelect, overlay = false, hidden = glassOn)
                         }
                     },
                 ) { measurables, constraints ->
@@ -349,6 +319,73 @@ internal fun SegmentedBody(
                 val chip = measurables[0].measure(Constraints.fixed(pill.width, pill.height))
                 layout(total, h) { chip.place(pill.left, pill.top) }
             }
+        }
+        if (glassOn) {
+            Layout(
+                modifier = Modifier.matchParentSize(),
+                content = {
+                    items.forEachIndexed { i, item ->
+                        SegmentLabel(item, i, i == highlighted, enabled, onSelect, overlay = true, hidden = false)
+                    }
+                },
+            ) { measurables, constraints ->
+                val total = constraints.maxWidth
+                val h = constraints.maxHeight
+                val rtl = layoutDirection == LayoutDirection.Rtl
+                val widths = sink.widths.takeIf { it.size == count } ?: segmentWidths(total, count)
+                val placeables = measurables.mapIndexed { i, m -> m.measure(Constraints.fixed(widths[i], h)) }
+                layout(total, h) {
+                    var left = 0
+                    placeables.forEachIndexed { i, p ->
+                        p.place(if (rtl) total - left - widths[i] else left, 0)
+                        left += widths[i]
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * 세그먼트 라벨 한 칸. 렌즈가 있을 때는 소스 쪽 사본([overlay] false)을 투명([hidden])하게 두고 치수 계산에만 쓰며,
+ * 렌즈 위에 얹은 사본([overlay] true)이 선명한 글자와 접근성 의미를 맡는다.
+ */
+@Composable
+private fun SegmentLabel(item: HigSegment, index: Int, isSelected: Boolean, enabled: Boolean, onSelect: (Int) -> Unit, overlay: Boolean, hidden: Boolean) {
+    val typography = HigTheme.typography
+    val label = HigTheme.colors.label
+    val semanticsModifier = if (hidden) {
+        Modifier.clearAndSetSemantics { }
+    } else {
+        Modifier.semantics(mergeDescendants = true) {
+            role = Role.Tab
+            selected = isSelected
+            collectionItemInfo = CollectionItemInfo(0, 1, index, 1)
+            item.contentDescription?.let { contentDescription = it }
+            if (!enabled) disabled()
+            onClick { onSelect(index); true }
+        }
+    }
+    Box(
+        (if (hidden) Modifier.graphicsLayer { alpha = 0f } else Modifier).then(semanticsModifier),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (item.text != null) {
+            BasicText(
+                item.text,
+                style = typography[HigTextStyle.Footnote].copy(
+                    fontSize = SegmentedMetrics.LabelSizeSp.sp, lineHeight = 16.sp,
+                    fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal,
+                    color = label, textAlign = TextAlign.Center,
+                ),
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+        } else if (item.icon != null) {
+            Image(
+                rememberVectorPainter(item.icon), null,
+                Modifier.size(SegmentedMetrics.IconSizeDp.dp),
+                colorFilter = ColorFilter.tint(label),
+            )
         }
     }
 }
