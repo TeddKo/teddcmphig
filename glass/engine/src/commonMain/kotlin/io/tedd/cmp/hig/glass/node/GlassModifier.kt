@@ -70,5 +70,5 @@ fun Modifier.glassReporting(
     outputReady: MutableState<Boolean>?,
     hideOwnContent: Boolean = false,
 ): Modifier {
-    return this.graphicsLayer(layerBlock?.let { AlphaFreeLayerBlock(it) } ?: EmptyLayerBlock) then GlassElement(sources, progress, spec, layerBlock, reach, export, exportDraw, hold, behind, surface, front, staticShadow, sourceOnly, outputReady, hideOwnContent)
+    return this.then(layerBlock?.let { AlphaFreeLayerBlock(it) } ?: Modifier.graphicsLayer(EmptyLayerBlock)) then GlassElement(sources, progress, spec, layerBlock, reach, export, exportDraw, hold, behind, surface, front, staticShadow, sourceOnly, outputReady, hideOwnContent)
 }
