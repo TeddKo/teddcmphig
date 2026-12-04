@@ -12,7 +12,7 @@
 
 English | [한국어](README.ko.md)
 
-<img src="docs/assets/hero.png" alt="HigTabBar, HigSearchField and HigSheet rendered by teddcmphig on Android" width="860">
+<img src="docs/assets/hero.png" alt="HigTabBar and HigSheet rendered by teddcmphig on Android" width="640">
 
 </div>
 
@@ -37,11 +37,15 @@ Captured from the sample app (`sample/`). Each page of the catalog is opened dir
 |:--:|:--:|
 | <img src="docs/assets/android-tabbar.gif" width="360"><br>`HigTabBar` | <img src="docs/assets/android-segmented.gif" width="360"><br>`HigSegmentedControl` |
 | <img src="docs/assets/android-slider.gif" width="360"><br>`HigSlider` / `HigRangeSlider` | <img src="docs/assets/android-toggle.gif" width="360"><br>`HigToggle` |
-| <img src="docs/assets/android-sheet.gif" width="220"><br>`HigSheet` | <img src="docs/assets/android-search.gif" width="360"><br>`HigSearchField` |
+| <img src="docs/assets/android-sheet.gif" width="260"><br>`HigSheet` | <img src="docs/assets/android-search.gif" width="360"><br>`HigSearchField` |
+| <img src="docs/assets/android-list.gif" width="260"><br>`HigList` / `HigSwipeActions` | <img src="docs/assets/android-navigation.gif" width="260"><br>`HigNavigationStack` |
 
 **iOS** (simulator, iOS 26.5): `HigTabBar`, `HigSegmentedControl`, `HigSlider`, `HigSearchField`.
 
-<img src="docs/assets/ios.png" alt="teddcmphig on iOS simulator: tab bar, segmented control, slider, search field" width="860">
+| | |
+|:--:|:--:|
+| <img src="docs/assets/ios-tabbar.png" width="280"><br>`HigTabBar` | <img src="docs/assets/ios-segmented.png" width="280"><br>`HigSegmentedControl` |
+| <img src="docs/assets/ios-slider.png" width="280"><br>`HigSlider` / `HigRangeSlider` | <img src="docs/assets/ios-search.png" width="280"><br>`HigSearchField` |
 
 Other components in `hig-components`: `HigButton`, `HigIconButton`, `HigFloatingButton`, `HigBackButton`, `HigStepper`, `HigPageControl`, `HigCheckbox`, `HigRadioGroup`, `HigTextField`, `HigSecureField`, `HigTextEditor`, `HigWheelPicker`, date picker, `HigColorPicker`, `HigColorWell`, `HigList`, `HigSwipeActions`, `HigRefreshBox`, `HigAlert`, `HigConfirmationDialog`, `HigPopover`, `HigPullDownButton`, `HigPopUpButton`, `HigProgressBar`, `HigActivityIndicator`, `HigBadge`, navigation stack, toolbar, sidebar, split view and adaptive tab view.
 
