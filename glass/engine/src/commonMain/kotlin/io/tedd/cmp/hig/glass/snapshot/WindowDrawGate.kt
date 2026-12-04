@@ -31,9 +31,10 @@ internal class WindowDrawGate(
         ownEvents++
     }
 
-    /** 방금 발화한 것으로 친다. 위치만 움직인 전환 직후 낡음 처리가 한 프레임에 몰리지 않고 다음 그리기부터 간격 뒤 한 번으로 예약된다. */
+    /** 방금 발화한 것으로 치고 간격 뒤 1회를 바로 예약한다. 위치만 움직인 전환 직후 낡음 처리가 한 프레임에 몰리지 않으며, 이후 창 그리기가 없어도 따라잡기 1회가 보장된다. */
     fun settle() {
         lastFireMs = nowMs()
+        arm(intervalMs)
     }
 
     fun onWindowDraw() {

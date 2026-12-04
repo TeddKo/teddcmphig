@@ -213,4 +213,14 @@ class GlassSourceTest {
         assertFalse(node.readsSource(track))
         assertTrue(SnapshotExcludedNode(null).readsSource(track))
     }
+
+    @Test
+    fun 스냅샷_제외_요소_갱신은_바뀐_예외_소스를_노드에_반영() {
+        val a = source()
+        val b = source()
+        val node = SnapshotExcludedNode(a)
+        SnapshotExcludedElement(b).update(node)
+        assertTrue(node.readsSource(a))
+        assertFalse(node.readsSource(b))
+    }
 }

@@ -37,6 +37,14 @@ class WindowDrawGateTest {
     }
 
     @Test
+    fun 정착_뒤_그리기가_없어도_간격_뒤_한_번_낡음_처리한다() {
+        val e = Env()
+        e.gate.settle()
+        e.runTimers()
+        assertEquals(1, e.fires)
+    }
+
+    @Test
     fun 정착_뒤_간격이_지난_그리기는_평소처럼_부른다() {
         val e = Env()
         e.gate.settle()

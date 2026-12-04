@@ -11,7 +11,7 @@ import io.tedd.cmp.hig.glass.ExperimentalGlassApi
 
 /** 자기 층에 기록되어 조상 소스의 스냅샷을 구울 때만 숨겨지는 서브트리. 화면과 33+ 층 직접 참조에는 그대로 보인다. */
 @OptIn(ExperimentalGlassApi::class)
-internal class SnapshotExcludedNode(private val except: GlassSource?) : Modifier.Node(), DrawModifierNode, GlassMember {
+internal class SnapshotExcludedNode(var except: GlassSource?) : Modifier.Node(), DrawModifierNode, GlassMember {
     private var layer: GraphicsLayer? = null
     private var membership: SourceMembership? = null
     override var hiddenLayers: List<HideableLayer> = emptyList()
@@ -54,7 +54,11 @@ internal class SnapshotExcludedNode(private val except: GlassSource?) : Modifier
 internal data class SnapshotExcludedElement(private val except: GlassSource?) : ModifierNodeElement<SnapshotExcludedNode>() {
     override fun create() = SnapshotExcludedNode(except)
 
-    override fun update(node: SnapshotExcludedNode) = Unit
+    override fun update(node: SnapshotExcludedNode) {
+        if (node.except === except) return
+        node.except = except
+        node.rebindSources()
+    }
 }
 
 /**
