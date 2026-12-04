@@ -1,6 +1,8 @@
 package io.tedd.cmp.hig.components.selection
 
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import io.tedd.cmp.hig.components.foundation.thumbReach
 import kotlin.math.abs
 import kotlin.math.exp
@@ -124,3 +126,9 @@ internal fun sliderHaptic(from: Float, to: Float, steps: Int): Boolean =
 /** 슬라이더 썸 이동 범위(px): 컨트롤 경계를 눌린 렌즈 절반 크기만큼 넓힌 값. */
 internal fun sliderThumbReach(bar: Rect, density: Float): Rect =
     thumbReach(bar, SliderMetrics.LensWidthDp * density, SliderMetrics.LensHeightDp * density)
+
+/**
+ * 트랙 소스에 그릴 불투명 미채움 트랙 색: 반투명 트랙을 면 색 [background] 위에 합성한 값.
+ * 렌즈가 읽는 페이지 사본에는 드래그 중 낡은 채움이 남으므로 오버레이 트랙이 불투명해야 트랙 영역의 낡은 채움을 가린다.
+ */
+internal fun sliderOpaqueTrack(track: Color, background: Color): Color = track.compositeOver(background)
