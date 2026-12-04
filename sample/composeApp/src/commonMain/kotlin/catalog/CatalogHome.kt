@@ -53,6 +53,7 @@ fun CatalogHome(onOpen: (CatalogEntry) -> Unit, onSettings: () -> Unit) {
             )
         },
         background = c.systemGroupedBackground,
+        contentWindowInsets = WindowInsets(0),
     ) { pad ->
         HigList(Modifier.fillMaxSize(), state = listState, contentPadding = pad) {
             item("search") {
