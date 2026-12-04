@@ -62,4 +62,9 @@ class LensShaderSourceTest {
         assertTrue("acc += fld[i] * max(1.0 - abs(x - float(i)), 0.0);" in source)
         assertTrue("if (fieldGain > 0.0) {" in source)
     }
+
+    @Test
+    fun dispersionTapsScaleWithDispersionUniform() {
+        assertTrue("* d * dispersion" in source)
+    }
 }

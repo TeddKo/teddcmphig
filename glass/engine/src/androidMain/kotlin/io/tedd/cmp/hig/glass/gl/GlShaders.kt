@@ -104,7 +104,7 @@ private fun dispersionSum(): String {
 }
 
 private fun dispersionSamples(): String = DispersionOffsets.indices.joinToString("\n") { j ->
-    val at = if (DispersionOffsets[j] == 0f) "base" else "base + (${DispersionOffsets[j]}) * d"
+    val at = if (DispersionOffsets[j] == 0f) "base" else "base + (${DispersionOffsets[j]}) * d * dispersion"
     "        vec4 c$j = content($at);"
 }
 

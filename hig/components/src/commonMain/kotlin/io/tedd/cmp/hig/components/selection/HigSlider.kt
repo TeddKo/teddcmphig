@@ -24,6 +24,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -78,12 +79,16 @@ import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.TimeSource
 
 /** 비활성 컨트롤 전체에 적용하는 알파(HigToggle 과 동일). */
 private const val SliderDisabledAlpha = 0.33f
 
 /** iOS 26.5 UISlider 실측: 탭이 아무리 짧아도 누른 지 약 0.22s 뒤에 축소가 시작된다(down 0.05·0.1·0.25s 탭에서 0.217·0.245·0.30s). */
 private val SliderLensMinHold = 220.milliseconds
+
+/** 눌림이 이보다 짧으면 렌즈 상태가 한 번도 관찰되지 않을 수 있어(adb 즉시 탭) 해제를 두 프레임 미룬다. */
+private val SliderMinPressObserved = 50.milliseconds
 
 /** 눌린 렌즈 안쪽 면의 검정 알파: iOS 26.5 실측 렌즈 아래쪽 평탄부 255 -> 247. */
 private const val SliderLensVeilAlpha = 0.031f
@@ -232,6 +237,7 @@ internal fun SliderCore(
     val lenses = List(n) { rememberLensProgress(pressedIndex == it, hold, rawOut = scales[it], minHold = SliderLensMinHold) }
     val overs = List(n) { remember { mutableFloatStateOf(0f) } }
     val overJobs = remember { arrayOfNulls<Job>(2) }
+    val pressSeq = remember { intArrayOf(0) }
     val scope = rememberCoroutineScope()
     val releaseSpec = HigTheme.motion.spec<Float>(MotionToken.SliderThumbRelease)
 
@@ -290,7 +296,9 @@ internal fun SliderCore(
                 var index = nearestThumb(sliderPointerFraction(down.position.x, 0f, w, tw, rtl), start)
                 val onThumb = abs(down.position.x - sliderThumbCenterX(start[index], w, tw, rtl)) <= SliderMetrics.HitRadiusDp * density
                 if (!onThumb) return@awaitEachGesture
+                val pressMark = TimeSource.Monotonic.markNow()
                 try {
+                    pressSeq[0]++
                     pressedIndex = index
                     lastActive = index
                     val slop = awaitHorizontalTouchSlopOrCancellation(down.id) { c, _ -> c.consume() }
@@ -321,7 +329,16 @@ internal fun SliderCore(
                         finished()
                     }
                 } finally {
-                    pressedIndex = -1
+                    val seq = pressSeq[0]
+                    if (pressMark.elapsedNow() >= SliderMinPressObserved) {
+                        pressedIndex = -1
+                    } else {
+                        scope.launch {
+                            withFrameNanos { }
+                            withFrameNanos { }
+                            if (pressSeq[0] == seq) pressedIndex = -1
+                        }
+                    }
                     releaseOverdrag(index)
                 }
             }

@@ -85,7 +85,7 @@ internal class LensUniforms {
         lens[0] = if (l != null) l.depth * density else 0f
         lens[1] = if (l != null) l.amount * density else 0f
         lens[2] = l?.centerBias ?: 0f
-        dispersion = if (l?.dispersion == true) 1f else 0f
+        dispersion = if (l?.dispersion == true) l.dispersionGain else 0f
         edgeClamp = if (l?.edgeClamp == true) 1f else 0f
         fillField(l?.field, l?.fieldGain ?: 0f, density)
         for (i in 0 until 4) {

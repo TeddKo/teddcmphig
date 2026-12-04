@@ -43,6 +43,7 @@ class RadialField(
 
 /**
  * 굴절(F4·F5). 깊이·세기는 dp, centerBias 는 0 또는 1, dispersion 은 분산 켬. 세기가 음수면 가장자리가 바깥 내용을 끌어들이는 축소 굴절이다(스냅샷 경로 제외).
+ * [dispersionGain] 은 분산 표본 간격 배율(기본 1, 림 근처 굴절 변위에 비례해 가장자리 띠만 넓어지거나 좁아짐). 0.5 이상일 때만 분산이 켜지며 GL 경로에서는 7표본 간격에 그대로 곱한다.
  * [edgeClamp] 는 GL 경로 전용으로, 변위 곡선의 가장자리 기울기를 상한으로 잘라 림 바깥 라벨 조각을 없앤다. 기본은 끔.
  * [field] 가 있으면 GL·AGSL·SkSL 경로는 깊이·세기 곡선 대신 [RadialField] 표를 [fieldGain] 배로 쓰고(분산 7표본 항상 켬), 스냅샷 경로는 깊이·세기 곡선으로 대체한다. 기본 null 은 끔.
  */
@@ -56,6 +57,7 @@ data class Lens(
     val edgeClamp: Boolean = false,
     val field: RadialField? = null,
     val fieldGain: Float = 1f,
+    val dispersionGain: Float = 1f,
 ) {
     val isActive: Boolean get() = depth > 0f && amount != 0f
 }
@@ -125,6 +127,7 @@ data class SpecKey(
     val effectCount: Int,
     val density: Int,
     val rtl: Boolean,
+    val lensDispersionGain: Int = 0,
 )
 
 private val NoAdjust = Adjust(0f, 1f, 1f)
@@ -153,6 +156,7 @@ fun GlassSpec.quantizedKey(density: Float, rtl: Boolean): SpecKey {
         lensAmount = if (lens != null) q(lens.amount * density, 0.5f) else 0,
         lensBias = if (lens != null) q(lens.centerBias, 0.01f) else 0,
         lensDispersion = lens?.dispersion == true,
+        lensDispersionGain = if (lens?.dispersion == true) q(lens.dispersionGain, 0.01f) else 0,
         lensEdgeClamp = lens?.edgeClamp == true,
         lensField = lens?.field,
         lensFieldGain = if (lens?.field != null) q(lens.fieldGain, 0.01f) else 0,

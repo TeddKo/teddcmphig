@@ -118,4 +118,14 @@ class GlassSpecTest {
     fun variants_nullSpecGivesEmpty() {
         assertTrue(snapshotVariants({ null }, toggleSources).isEmpty())
     }
+
+    @Test
+    fun key_dispersionGainChangesKeyOnlyWhenDispersionOn() {
+        val on1 = spec(lens = Lens(10f, 20f, 0f, true)).quantizedKey(2f, false)
+        val on3 = spec(lens = Lens(10f, 20f, 0f, true, dispersionGain = 3f)).quantizedKey(2f, false)
+        assertNotEquals(on1, on3)
+        val off1 = spec(lens = Lens(10f, 20f, 0f, false)).quantizedKey(2f, false)
+        val off3 = spec(lens = Lens(10f, 20f, 0f, false, dispersionGain = 3f)).quantizedKey(2f, false)
+        assertEquals(off1, off3)
+    }
 }

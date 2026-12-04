@@ -1,6 +1,7 @@
 package io.tedd.cmp.hig.components.glass
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import io.tedd.cmp.hig.glass.ExperimentalGlassApi
 import io.tedd.cmp.hig.glass.math.CornerRadii
 import io.tedd.cmp.hig.glass.model.Adjust
@@ -63,6 +64,15 @@ object GlassPresets {
      */
     /** 슬라이더 렌즈 안쪽 위 그림자 알파: iOS 26.5 실측 위쪽 218 / 평탄부 247 (토글 썸 0.15 보다 진함). */
     private const val SliderInnerShadowAlpha = 0.2f
+    private const val SliderPressedShadowRadius = 6f
+    private const val SliderPressedShadowOffsetY = 6f
+    private val SliderPressedShadowColor = Color(red = 0.16f, green = 0.30f, blue = 0.46f, alpha = 0.13f)
+
+    /** 슬라이더 렌즈 분산 간격 배율: iOS 림의 얇은 분홍·청록 띠. */
+    private const val SliderDispersionGain = 2.5f
+
+    /** 슬라이더 렌즈 림 알파 배율: iOS 실측 위쪽 림이 덜 어두움. */
+    private const val SliderRimScale = 0.5f
     private const val SliderRestShadowRadius = 11f
     private const val SliderRestShadowOffsetY = 1f
     private const val SliderRestShadowColor = 0.12f
@@ -85,15 +95,27 @@ object GlassPresets {
         Capsule, BodyEffects(Saturate, 2f, Lens(12f, 24f, 0f, false)), litRim(1f), outerShadow(24f, 4f, 0.1f, 1f), null,
     )
 
-    private val slider = PiSpecs { pi -> thumbBuild(pi, 5f, 7f, outerShadow(SliderRestShadowRadius, SliderRestShadowOffsetY, SliderRestShadowColor, 1f), innerAlpha = SliderInnerShadowAlpha) }
+    private val slider = PiSpecs { pi ->
+        thumbBuild(pi, 5f, 7f, sliderShadow(pi), dispersionGain = SliderDispersionGain, rimScale = SliderRimScale, innerAlpha = SliderInnerShadowAlpha)
+    }
+
+    /** 슬라이더 썸 바깥 그림자: 정지(반경 11·y 1·검정 α0.12)에서 눌림(반경 6·y 6·청회색)으로 π 따라 바뀐다. 눌림은 iOS 실측 렌즈 위쪽 번짐 없음, 아래 최대 약 -10%(청색 채널 덜 어두움). */
+    private fun sliderShadow(pi: Float): Shadow = Shadow(
+        SliderRestShadowRadius + (SliderPressedShadowRadius - SliderRestShadowRadius) * pi,
+        0f,
+        SliderRestShadowOffsetY + (SliderPressedShadowOffsetY - SliderRestShadowOffsetY) * pi,
+        lerp(ShadowBlack.copy(alpha = SliderRestShadowColor), SliderPressedShadowColor, pi),
+        1f,
+    )
+
     private val toggle = PiSpecs { pi -> thumbBuild(pi, 5f, 10f) }
     private val chip = PiSpecs { pi -> tabChipBuild(pi) }
     private val segment = PiSpecs { pi -> segmentBuild(pi) }
 
-    private fun thumbBuild(pi: Float, depth: Float, amount: Float, rest: Shadow = outerShadow(4f, 4f / 6f, 0.05f, 1f), dispersion: Boolean = true, innerAlpha: Float = 0.15f) = GlassSpec(
+    private fun thumbBuild(pi: Float, depth: Float, amount: Float, rest: Shadow = outerShadow(4f, 4f / 6f, 0.05f, 1f), dispersionGain: Float = 1f, rimScale: Float = 1f, innerAlpha: Float = 0.15f) = GlassSpec(
         Capsule,
-        BodyEffects(null, 8f * (1f - pi), Lens(depth * pi, amount * pi, 0f, dispersion)),
-        Rim(RimStyle.Ambient, AmbientRimWidth, AmbientRimSoftness, pi),
+        BodyEffects(null, 8f * (1f - pi), Lens(depth * pi, amount * pi, 0f, true, dispersionGain = dispersionGain)),
+        Rim(RimStyle.Ambient, AmbientRimWidth, AmbientRimSoftness, pi * rimScale),
         rest,
         Shadow(4f * pi, 0f, 4f * pi, ShadowBlack.copy(alpha = innerAlpha), pi),
     )
