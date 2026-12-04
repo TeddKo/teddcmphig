@@ -10,6 +10,7 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -103,7 +104,10 @@ fun HigSearchField(
         label = "searchCancelSlot",
     )
     val slot by slotState
-    val cancelFade = remember(slotState) { val block: GraphicsLayerScope.() -> Unit = { alpha = slotState.value.coerceIn(0f, 1f) }; block }
+    val activeState = androidx.compose.runtime.rememberUpdatedState(active)
+    val cancelFade = remember(slotState, activeState) { val block: GraphicsLayerScope.() -> Unit = { alpha = searchCancelNodeAlpha(activeState.value, slotState.value) }; block }
+    val cancelSource = remember { MutableInteractionSource() }
+    val cancelPressed by cancelSource.collectIsPressedAsState()
     val height = if (style == HigSearchFieldStyle.Glass) SearchGlassHeight else SearchFillHeight
     val cancelSize = minOf(SearchCancelSizeDp.dp, height)
     val fieldModifier = when (style) {
@@ -138,12 +142,12 @@ fun HigSearchField(
                         .offset { IntOffset(searchCancelOffsetDp(slot).dp.roundToPx(), 0) }
                         .padding(start = SearchCancelGapDp.dp).size(cancelSize)
                         .higPanel(HigGlassShape.Circle, HigMaterial.GlassSearch, cancelFade, hideOwnContent = true)
-                        .higDebounceClickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button) {
+                        .higDebounceClickable(cancelSource, indication = null, role = Role.Button) {
                             searchCancel(state, onActiveChange)
                         }
                         .semantics { contentDescription = cancelLabel },
                     contentAlignment = Alignment.Center,
-                ) { HigIcon(HigIcons.Close, contentDescription = null, size = cancelSize * SearchCancelIconRatio, tint = colors.label) }
+                ) { HigIcon(HigIcons.Close, contentDescription = null, size = cancelSize * SearchCancelIconRatio, tint = colors.label.copy(alpha = searchCancelGlyphAlpha(active, cancelPressed))) }
             }
         }
     }
