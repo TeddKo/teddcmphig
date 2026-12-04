@@ -63,6 +63,7 @@ internal fun rememberHoldBox(): TokenBox<HoldToken> {
  * 렌즈 진행도(0 = 정지 썸, 1 = 글래스 렌즈). 눌리면 확대, 놓으면 [LensMinHold] 이후 축소하고 [settle](위치 정착 등)이 끝난 뒤
  * 그 코루틴이 꺼낸 홀드 토큰을 `finally` 에서 해제한다. 취소·dispose 에서도 해제된다.
  * [minHold] 는 눌림 시작부터 축소 시작까지의 최소 시간이며, 그 안에 놓으면 확대를 끝까지 진행한 뒤 남은 시간을 유지한다.
+ * [growDuringHold] 가 거짓이면 최소 유지 동안 확대를 이어 가지 않고 그 시점 값에서 멈춘 채 기다린다(분할 컨트롤의 기존 타이밍).
  * [rawOut] 이 있으면 되튐 포함 원 스프링 값을 그대로 써 준다(크기 넘침·언더슈트용).
  * 스프링은 그대로 돌고 노출 값만 [lensLatch] 로 목표 방향 단조. 넘침 뒤 되튐이 굴절·그림자 세기를 흔들어 렌즈 안이 깜빡이는 것을 막는 처리.
  */
@@ -72,6 +73,7 @@ internal fun rememberLensProgress(
     hold: GlassWindowHold?,
     rawOut: MutableFloatState? = null,
     minHold: Duration = LensMinHold,
+    growDuringHold: Boolean = true,
     settle: suspend () -> Unit = {},
 ): State<Float> {
     val motion = HigTheme.motion
@@ -91,7 +93,7 @@ internal fun rememberLensProgress(
                 if (!motion.reduceMotion) pressMark?.let { mark ->
                     val left = minHold - mark.elapsedNow()
                     if (left > Duration.ZERO) {
-                        withTimeoutOrNull(left) {
+                        if (growDuringHold) withTimeoutOrNull(left) {
                             raw.animateTo(1f, motion.spec(MotionToken.SliderThumbPress)) { lens.floatValue = lensLatch(lens.floatValue, value, true); rawOut?.floatValue = value }
                         }
                         delay(minHold - mark.elapsedNow())

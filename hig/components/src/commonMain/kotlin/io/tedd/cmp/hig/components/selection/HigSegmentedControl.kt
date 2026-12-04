@@ -152,7 +152,7 @@ fun HigSegmentedControl(
         anim.animateTo(selectedIndex.toFloat(), motion.spec(MotionToken.Selection))
     }
     val hold = rememberGlassWindowHold()
-    val lens = rememberLensProgress(pressed, hold) { snapshotFlow { anim.isRunning }.first { !it } }
+    val lens = rememberLensProgress(pressed, hold, growDuringHold = false) { snapshotFlow { anim.isRunning }.first { !it } }
     val highlighted by remember { derivedStateOf { highlightedIndex(dragging, dragPos, currentSelected) } }
 
     val glass = rememberControlGlass()
