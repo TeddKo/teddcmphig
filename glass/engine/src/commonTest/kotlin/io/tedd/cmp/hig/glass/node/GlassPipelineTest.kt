@@ -718,6 +718,25 @@ class GlassPipelineTest {
     }
 
     @Test
+    fun 소스가_둘이어도_하나씩_순서대로_통지되는_동안_변화_없음() {
+        val e = Env(live = true)
+        val track = GlassSource()
+        e.configure(sources = GlassSources(listOf(SourceLayer(e.page, null), SourceLayer(track, null)), Color.Unspecified))
+        e.page.moveTo(Offset(0f, 0f))
+        track.moveTo(Offset(-10f, -10f))
+        e.place(100f, 60f)
+        var live = Offset(100f, 60f)
+        e.pipeline.currentRoot = { live }
+        var invalidations = 0
+        e.pipeline.onInvalidate = { invalidations++ }
+        live = Offset(130f, 60f)
+        e.page.moveTo(Offset(30f, 0f))
+        track.moveTo(Offset(20f, -10f))
+        assertEquals(0, invalidations)
+        assertFalse(e.pipeline.onPositioned(Offset(130f, 60f), Size24, 1f))
+    }
+
+    @Test
     fun 소스만_움직이고_멤버는_제자리면_다시_그린다() {
         val e = Env(live = true)
         e.configure()
