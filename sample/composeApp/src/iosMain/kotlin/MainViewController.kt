@@ -14,7 +14,7 @@ fun MainViewController() = run {
     val darkStore = object : DarkOverrideStore {
         override fun load(): Boolean? = if (defaults.objectForKey("catalogDark") != null) defaults.boolForKey("catalogDark") else null
 
-        override fun save(value: Boolean) = defaults.setBool(value, "catalogDark")
+        override fun save(value: Boolean?) = if (value == null) defaults.removeObjectForKey("catalogDark") else defaults.setBool(value, "catalogDark")
     }
     ComposeUIViewController { HigTheme { CatalogApp(scene, variant, darkStore) } }
 }

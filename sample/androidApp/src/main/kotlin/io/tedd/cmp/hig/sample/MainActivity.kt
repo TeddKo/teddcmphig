@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
         val darkStore = object : DarkOverrideStore {
             override fun load(): Boolean? = if (prefs.contains("dark")) prefs.getBoolean("dark", false) else null
 
-            override fun save(value: Boolean) = prefs.edit().putBoolean("dark", value).apply()
+            override fun save(value: Boolean?) = prefs.edit().apply { if (value == null) remove("dark") else putBoolean("dark", value) }.apply()
         }
         setContent { if (scene == "overscroll") OverscrollScene(intent.getStringExtra("start")) else HigTheme { CatalogApp(scene, variant, darkStore) } }
     }
