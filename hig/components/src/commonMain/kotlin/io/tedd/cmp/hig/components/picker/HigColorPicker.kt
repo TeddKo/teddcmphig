@@ -50,6 +50,8 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.tedd.cmp.hig.components.foundation.HigText
+import io.tedd.cmp.hig.components.foundation.LocalGlassSource
+import io.tedd.cmp.hig.glass.source.glassSourceVolatile
 import io.tedd.cmp.hig.components.foundation.HigTheme
 import io.tedd.cmp.hig.components.selection.HigSegmentedControl
 import io.tedd.cmp.hig.components.selection.HigSlider
@@ -258,8 +260,9 @@ private fun OpacityRow(hsb: Hsb, onChange: (Float) -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Box(Modifier.weight(1f).height(34.dp), contentAlignment = Alignment.Center) {
                 val base = hsb.copy(a = 1f).toColor()
+                val page = LocalGlassSource.current
                 Box(
-                    Modifier.fillMaxWidth().height(28.dp).clip(RoundedCornerShape(50)).drawChecker()
+                    Modifier.fillMaxWidth().height(28.dp).clip(RoundedCornerShape(50)).then(if (page != null) Modifier.glassSourceVolatile(page) else Modifier).drawChecker()
                         .background(Brush.horizontalGradient(listOf(base.copy(alpha = 0f), base))),
                 )
                 HigSlider(hsb.a, onChange, Modifier.semantics { contentDescription = "Opacity" }, tint = Color.Transparent)

@@ -17,6 +17,12 @@ internal class SnapshotSub(val owner: SnapshotLifecycle, val index: Int, var rec
 
     /** 지금 그려지는 변형이면 true. Press 변형은 처음 눌릴 때까지 false. 제출 순서와 한가할 때만 굽는 대상을 가려내는 데 쓴다. */
     var wanted = index == 0
+
+    /** 눌림 시작 때 낡았던 사본을 렌즈가 쓰지 못하게 막는 중이면 true. 같은 풀을 읽는 다른 멤버는 가리지 않도록 멤버별로 둔다. */
+    var pressWaiting = false
+
+    /** [pressWaiting] 이 시작된 시점의 [SnapshotPool.submitGen]. 이 값보다 늦게 제출된 구움이 도착하면 소스가 계속 변해도 풀린다. */
+    var pressWaitGen = 0
 }
 
 internal class SnapshotGroup(val subs: List<SnapshotSub>, val bounds: IntRect)
@@ -35,6 +41,8 @@ internal class SnapshotPool(val key: ShareKey) {
     var failures = 0
     var exhausted = false
     var changedAt = Long.MIN_VALUE
+    var pressForced = false
+    var submitGen = 0
     var moveBurst = 0
     var lastMoveFrame = Long.MIN_VALUE / 2
     var animatedFrame = Long.MIN_VALUE / 2
@@ -111,6 +119,28 @@ internal class SnapshotQueue(
     fun onResized(pool: SnapshotPool) = markStale(pool)
 
     /**
+     * 눌림이 시작되어 [sub] 의 변형이 쓰이기 시작한 통지(Press 변형 또는 눌림 시작에 낡은 Rest 변형). 마지막 구움 뒤 소스가 바뀌어 풀이 이미 낡음(대기·제출 필요)일 때만 홀드 안정 대기 없이 바로 굽는다.
+     * 새로 구운 사본이 도착할 때까지 [sub] 만 [SnapshotSub.pressWaiting] 으로 옛 사본을 쓰지 못하게 하며, 같은 풀을 읽는 다른 멤버는 그대로 둔다. 재시도를 소진한 풀은 무시한다.
+     */
+    fun onPressWanted(sub: SnapshotSub) {
+        val pool = sub.pool
+        if (pool.exhausted) return
+        if (!(pool.stale || pool.pending.isNotEmpty() || pool.inFlight > 0)) return
+        pool.pressForced = pool.stale || pool.pending.isNotEmpty()
+        sub.pressWaiting = true
+        sub.pressWaitGen = pool.submitGen
+    }
+
+    /** 눌림 대기 해제. 대기 시작 뒤에 제출된 구움이 [job] 도착하면 낡음 여부와 무관하게 풀고, 그 밖에는 풀이 완전히 최신일 때 풀린다. */
+    private fun releasePressWait(pool: SnapshotPool, group: SnapshotGroup?, job: Int) {
+        val fresh = !pool.stale && !pool.pressForced && pool.pending.isEmpty()
+        for (s in pool.subs) {
+            if (!s.pressWaiting) continue
+            if (fresh || (group != null && s in group.subs && job > s.pressWaitGen)) s.pressWaiting = false
+        }
+    }
+
+    /**
      * 누름 진행도가 변하는 동안 소스 내용이 바뀐 통지. 이 풀은 홀드·최소 간격·움직임 규칙 없이 직전 제출이 도착하는 대로 다시 굽는다.
      * 멤버를 숨길 필요가 없는 풀(렌즈가 소스 바깥 형제)은 같은 그리기 안에서 동기로 구워 소스와 같은 프레임의 내용을 쓴다.
      */
@@ -141,6 +171,7 @@ internal class SnapshotQueue(
             } ?: break
             pool.pending.removeFirst()
             for (s in group.subs) if (s.active) s.snapshot = snap
+            releasePressWait(pool, group, ++pool.submitGen)
         }
         if (pool.pending.isNotEmpty()) {
             pool.stale = true
@@ -205,7 +236,8 @@ internal class SnapshotQueue(
 
     private fun animated(pool: SnapshotPool): Boolean = frameIndex - pool.animatedFrame <= ANIMATED_FRAMES
 
-    private fun heldOut(pool: SnapshotPool): Boolean = window.holders > 0 && !pool.cold() && !animated(pool) && (window.frozen || (!settled(pool) && !refreshDue(pool)))
+    private fun heldOut(pool: SnapshotPool): Boolean =
+        window.holders > 0 && !pool.cold() && !animated(pool) && (window.frozen || (!settled(pool) && !refreshDue(pool) && !pool.pressForced))
 
     private fun idle(pool: SnapshotPool): Boolean = pool.inFlight > 0 || pool.exhausted || !pool.hasWork
 
@@ -272,6 +304,7 @@ internal class SnapshotQueue(
 
     private fun plan(pool: SnapshotPool) {
         pool.stale = false
+        pool.pressForced = false
         val live = ArrayList<SnapshotSub>(pool.subs.size)
         for (i in 0 until pool.subs.size) if (!pool.subs[i].rect.isEmpty) live.add(pool.subs[i])
         if (live.isEmpty()) return
@@ -337,6 +370,7 @@ internal class SnapshotQueue(
         val cold = pool.cold()
         if (pool.pending.isEmpty()) plan(pool)
         val group = pool.pending.removeFirstOrNull()
+        pool.pressForced = false
         if (pool.pending.isEmpty() && !pool.stale) {
             pool.queued = false
             queue.remove(pool)
@@ -351,6 +385,7 @@ internal class SnapshotQueue(
         for (k in 1 until members.size) for (s in members[k].second.subs) s.owner.beforeJob(s.index)
         val gens = IntArray(members.size) { members[it].first.syncGen }
         for ((p, _) in members) {
+            p.submitGen++
             p.hasSubmitted = true
             p.lastSubmitNanos = nowNanos
             if (p.anyWanted()) lastWantedSubmitNanos = nowNanos
@@ -359,6 +394,7 @@ internal class SnapshotQueue(
         counters.submits++
         if (cold) counters.coldSubmits++
         GlassDebug.counters.onSnapshotSubmit(cold)
+        val submitGens = IntArray(members.size) { members[it].first.submitGen }
         val pending = try {
             val hide = job.hideSource
             if (hide != null) hide.hideMembers { snapshotter.submit(job) } else snapshotter.submit(job)
@@ -377,7 +413,7 @@ internal class SnapshotQueue(
                 val snap = pending.await()
                 for (k in 0 until members.size) {
                     val (p, g) = members[k]
-                    if (p.syncGen == gens[k]) deliver(p, g, snap) else counters.discarded++
+                    if (p.syncGen == gens[k]) deliver(p, g, snap, submitGens[k]) else counters.discarded++
                 }
             } catch (e: CancellationException) {
                 throw e
@@ -393,7 +429,7 @@ internal class SnapshotQueue(
         }
     }
 
-    private fun deliver(pool: SnapshotPool, group: SnapshotGroup, snap: Snapshot) {
+    private fun deliver(pool: SnapshotPool, group: SnapshotGroup, snap: Snapshot, job: Int) {
         var any = false
         for (s in group.subs) {
             if (!s.active) continue
@@ -405,6 +441,7 @@ internal class SnapshotQueue(
             return
         }
         pool.failures = 0
+        releasePressWait(pool, group, job)
         gate.noteOwnEvent()
         for (s in group.subs) if (s.active) s.owner.onDelivered()
     }
@@ -415,6 +452,7 @@ internal class SnapshotQueue(
         pool.pending.clear()
         if (pool.failures >= RETRY_LIMIT) {
             pool.exhausted = true
+            for (s in pool.subs) s.pressWaiting = false
             counters.giveUps++
         } else {
             pool.notBeforeFrame = frameIndex + RETRY_FRAMES

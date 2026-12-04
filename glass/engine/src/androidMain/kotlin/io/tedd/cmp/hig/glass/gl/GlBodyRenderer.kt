@@ -227,6 +227,9 @@ internal object GlWindowDrawGate {
 
     fun noteOwnEvent(root: View) = gate(root).noteOwnEvent()
 
+    /** 고정 구간이 끝난 직후: 낡음 처리를 이번 프레임이 아니라 간격 뒤 한 번으로 미룬다. */
+    fun settle(root: View) = gate(root).settle()
+
     /** 렌더러가 창에서 떨어질 때 그 창에 남은 렌더러가 없으면 관문을 버린다. */
     fun dropIfUnused(root: View) {
         if (GlKickRegistry.noneOn(root)) gates.remove(root)
@@ -334,7 +337,7 @@ internal class GlBodyRenderer(
         }
         if (wasFrozen) {
             wasFrozen = false
-            GlKickRegistry.markStale(root)
+            GlWindowDrawGate.settle(root)
         }
         GlWindowDrawGate.onWindowDraw(root)
     }
@@ -677,7 +680,7 @@ internal class GlBodyRenderer(
     private fun renderFrame(plan: EffectChainPlan, inputs: List<SourceInput>, sx: Float, sy: Float, async: Boolean): Any? {
         val u = plan.uniforms
         val deviceScale = maxOf(sx, sy)
-        val reach = abs(u.lens[1]) * (if (u.dispersion > 0.5f) DispersionReach else 1f) * deviceScale
+        val reach = abs(u.lens[1]) * (if (u.dispersion > 0.5f) DispersionReach * maxOf(1f, u.dispersion) else 1f) * deviceScale
         val full = ceil(reach + 3f * plan.blurSigma * deviceScale + SampleMargin).toInt()
         val margin = if (insetOnlyLens(u)) insetMargin(full, plan.blurSigma * deviceScale) else full
         frame.margin = margin

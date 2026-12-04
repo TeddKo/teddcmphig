@@ -31,12 +31,13 @@
 
 샘플 앱(`sample/`)에서 캡처했습니다. 카탈로그 각 페이지는 `--es scene page:<ID>` 로 바로 열 수 있습니다.
 
-**Android** (API 24 에뮬레이터):
+**Android** (API 37 에뮬레이터):
 
-| | | |
-|:--:|:--:|:--:|
-| <img src="docs/assets/android-tabbar.gif" width="300"><br>`HigTabBar` | <img src="docs/assets/android-segmented.gif" width="300"><br>`HigSegmentedControl` | <img src="docs/assets/android-slider.gif" width="300"><br>`HigSlider` / `HigRangeSlider` |
-| <img src="docs/assets/android-toggle.gif" width="300"><br>`HigToggle` | <img src="docs/assets/android-sheet.gif" width="180"><br>`HigSheet` | <img src="docs/assets/android-search.gif" width="300"><br>`HigSearchField` |
+| | |
+|:--:|:--:|
+| <img src="docs/assets/android-tabbar.gif" width="360"><br>`HigTabBar` | <img src="docs/assets/android-segmented.gif" width="360"><br>`HigSegmentedControl` |
+| <img src="docs/assets/android-slider.gif" width="360"><br>`HigSlider` / `HigRangeSlider` | <img src="docs/assets/android-toggle.gif" width="360"><br>`HigToggle` |
+| <img src="docs/assets/android-sheet.gif" width="220"><br>`HigSheet` | <img src="docs/assets/android-search.gif" width="360"><br>`HigSearchField` |
 
 **iOS** (시뮬레이터, iOS 26.5): `HigTabBar`, `HigSegmentedControl`, `HigSlider`, `HigSearchField`.
 
@@ -55,7 +56,7 @@
 
 ## 설치
 
-아티팩트는 Maven Central 의 `io.github.teddko` 그룹으로 배포됩니다(버전 `0.1.0`, 배포 상태는 [릴리스](#릴리스) 참고).
+아티팩트는 Maven Central 의 `io.github.teddko` 그룹으로 배포됩니다(버전 `0.2.0`, 배포 상태는 [릴리스](#릴리스) 참고).
 
 | 아티팩트 | 내용 | 패키지 |
 |---|---|---|
@@ -70,7 +71,7 @@
 
 ```toml
 [versions]
-teddcmphig = "0.1.0"
+teddcmphig = "0.2.0"
 
 [libraries]
 teddcmphig-components = { module = "io.github.teddko:hig-components", version.ref = "teddcmphig" }
@@ -92,7 +93,7 @@ kotlin {
 
 ```kotlin
 commonMain.dependencies {
-    implementation("io.github.teddko:hig-components:0.1.0")
+    implementation("io.github.teddko:hig-components:0.2.0")
 }
 ```
 

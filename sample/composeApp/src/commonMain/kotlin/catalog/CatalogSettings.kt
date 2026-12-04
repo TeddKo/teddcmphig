@@ -9,10 +9,22 @@ import io.tedd.cmp.hig.tokens.a11y.HigContentSize
 import io.tedd.cmp.hig.tokens.color.DynamicColor
 import io.tedd.cmp.hig.tokens.color.HigAccents
 
-/** 전역 설정 패널 상태. [contentSize] null = 시스템 값 유지. */
+/**
+ * 전역 설정 패널 상태. [contentSize] null = 시스템 값 유지.
+ * 다크는 [darkOverride](앱 안에서 고른 값, null 이면 시스템 따름)와 [systemDark] 로 [resolveDark] 가 정하고, 설정에서 바꾸면 [onDarkOverride] 로 저장을 알린다.
+ */
 @Stable
-class CatalogSettings(dark: Boolean) {
-    var dark by mutableStateOf(dark)
+class CatalogSettings(darkOverride: Boolean?, private val onDarkOverride: (Boolean) -> Unit = {}) {
+    private var darkOverride by mutableStateOf(darkOverride)
+    /** 시스템 다크 값. 조성 중 매번 덮어쓰는 값이라 상태로 두지 않고(역방향 상태 쓰기 방지) 같은 조성에서 [dark] 를 읽는 쪽이 최신 값을 본다. */
+    var systemDark = false
+
+    var dark: Boolean
+        get() = resolveDark(systemDark, darkOverride)
+        set(value) {
+            darkOverride = value
+            onDarkOverride(value)
+        }
     var rtl by mutableStateOf(false)
     var contentSize by mutableStateOf<HigContentSize?>(null)
     var accentIndex by mutableStateOf(0)

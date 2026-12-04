@@ -8,6 +8,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipPath
@@ -65,6 +66,7 @@ internal class GlassParams(
     val staticShadow: Boolean = false,
     val sourceOnly: Boolean = false,
     val outputReady: MutableState<Boolean>? = null,
+    val hideOwnContent: Boolean = false,
 )
 
 private val EmptyParams = GlassParams(
@@ -73,6 +75,9 @@ private val EmptyParams = GlassParams(
 
 private const val DispersionReach = 5f / 3f
 private const val SampleMargin = 2f
+
+/** 상대 위치 변화 판정 허용 오차(px). 같은 이동을 더한 두 좌표 뺄셈의 부동소수 오차를 흡수. */
+private const val RelativeEpsilon = 0.01f
 
 /**
  * 글래스 한 노드의 조립 로직(플랫폼 중립, Compose 노드와 분리되어 호스트에서 대역으로 시험).
@@ -140,14 +145,41 @@ internal class GlassPipeline(
         return false
     }
 
-    override fun onSourceMoved() {
+    /**
+     * 노드가 연결하는 이 노드의 현재 루트 좌표 조회(배치 콜백 이전에도 최신). 소스 노드 위치 콜백이 멤버보다 먼저 불리므로
+     * 소스 이동 통지 때 멤버의 낡은 좌표로 상대 위치를 재지 않고 현재 좌표로 판정하는 데 쓴다. 조회 불가면 null.
+     */
+    var currentRoot: () -> Offset? = { null }
+    private var placedSize = Size.Zero
+
+    /**
+     * 소스 이동 통지. 멤버가 소스와 함께 움직이는 전환(페이지 슬라이드)에서는 멤버의 현재 좌표로 판정한 소스 기준 상대 위치가 그대로라 창 재계산도 다시 그리기도 하지 않는다.
+     */
+    override fun onSourceMoved(source: GlassSource) {
+        val now = if (positioned) currentRoot() else null
+        if (now != null) {
+            if (sourceRelativeChanged(now, source)) {
+                resizeWindow()
+                onInvalidate()
+            }
+            return
+        }
         resizeWindow()
         onInvalidate()
     }
 
-    override val hiddenLayers: List<HideableLayer> = layers.hidden + renderer.hiddenLayers
+    private val hiddenBase: List<HideableLayer> = layers.hidden + renderer.hiddenLayers
+    private val hiddenWithContent: List<HideableLayer> = hiddenBase + layers.content.hideable
+
+    /** 기본은 노드 소유 층 − content − body. [GlassParams.hideOwnContent] 면 content 도 숨겨 이 글래스의 자식(글리프 등)이 소스 사본에 남아 자기 렌즈에 읽히지 않게 한다. */
+    override val hiddenLayers: List<HideableLayer> get() = if (params.hideOwnContent) hiddenWithContent else hiddenBase
 
     override fun readsSource(source: GlassSource): Boolean = params.sources.layers.any { it.source === source }
+
+    /** 노드가 연결하는 조상 소스 재등록 동작. */
+    var onRebindSources: () -> Unit = {}
+
+    override fun rebindSources() = onRebindSources()
 
     private val live = renderer.liveLayerReference
     private val caps = PlatformCaps(live)
@@ -232,7 +264,7 @@ internal class GlassPipeline(
     private val recordDecor: DrawScope.() -> Unit = {
         val spec = frameSpec
         val rim = spec?.rim
-        if (rim != null) rims.draw(this, frameSize, frameRadii, rimWidthPx, rimSoftnessPx, rim.style, rim.alpha, rimInsetPx)
+        if (rim != null) rims.draw(this, frameSize, frameRadii, rimWidthPx, rimSoftnessPx, rim.style, rim.alpha, rimInsetPx, rim.shadeColor, rim.litColor)
         val inner = spec?.innerShadow
         val key = innerKey
         if (inner != null && key != null) decorations.draw(this, frameSize, key, inner.alpha)
@@ -271,9 +303,48 @@ internal class GlassPipeline(
         stampTy = stampScope.translationY
         stampPivotShiftX = stampScope.transformOrigin.pivotFractionX * size.width * (1f - stampScope.scaleX)
         stampPivotShiftY = stampScope.transformOrigin.pivotFractionY * size.height * (1f - stampScope.scaleY)
-        val changed = root != prevRoot || stampTx != prevTx || stampTy != prevTy ||
+        placedSize = size
+        val relChanged = relativeChanged(root, prevRoot)
+        val changed = relChanged || stampTx != prevTx || stampTy != prevTy ||
             stampPivotShiftX != prevPx || stampPivotShiftY != prevPy
-        if (first || root != prevRoot) resizeWindow()
+        if (first || relChanged) resizeWindow()
+        return changed
+    }
+
+    /**
+     * [source] 하나의 원점 기준 상대 위치만 현재 좌표 [now] 로 판정한다. 읽는 소스가 여럿이면 소스 노드 콜백이 하나씩 차례로 오므로
+     * 아직 통지 전인 다른 소스의 낡은 원점으로 어긋남을 판정하지 않는다. 소스가 읽는 목록에 없으면 변화로 본다.
+     */
+    private fun sourceRelativeChanged(now: Offset, source: GlassSource): Boolean {
+        val i = readSources.indexOf(source)
+        if (i < 0 || relative.size != 2 * readSources.size) return true
+        val dx = now.x - source.rootOrigin.x
+        val dy = now.y - source.rootOrigin.y
+        if (abs(dx - relative[2 * i]) <= RelativeEpsilon && abs(dy - relative[2 * i + 1]) <= RelativeEpsilon) return false
+        relative[2 * i] = dx
+        relative[2 * i + 1] = dy
+        return true
+    }
+
+    /** 읽는 소스 각각의 원점 기준 이 노드 위치(마지막으로 변화로 판정한 값). */
+    private var relative = FloatArray(0)
+
+    /** 소스 기준 상대 위치가 [RelativeEpsilon] 넘게 바뀌었는지. 읽는 소스가 없으면 루트 좌표 변화. 소스와 함께 층이 통째로 움직이는 전환에서는 변하지 않는다. */
+    private fun relativeChanged(root: Offset, prevRoot: Offset): Boolean {
+        val n = readSources.size
+        if (n == 0) return root != prevRoot
+        var changed = relative.size != 2 * n
+        if (changed) relative = FloatArray(2 * n)
+        for (i in 0 until n) {
+            val origin = readSources[i].rootOrigin
+            val dx = root.x - origin.x
+            val dy = root.y - origin.y
+            if (abs(dx - relative[2 * i]) > RelativeEpsilon || abs(dy - relative[2 * i + 1]) > RelativeEpsilon) {
+                relative[2 * i] = dx
+                relative[2 * i + 1] = dy
+                changed = true
+            }
+        }
         return changed
     }
 
@@ -410,7 +481,7 @@ internal class GlassPipeline(
     private fun margin(spec: GlassSpec?, density: Float): Float {
         val body = spec?.body ?: return 0f
         val lens = body.lens?.takeIf { it.isActive }
-        val reach = if (lens != null) abs(lens.amount) * density * (if (lens.dispersion) DispersionReach else 1f) else 0f
+        val reach = if (lens != null) abs(lens.amount) * density * (if (lens.dispersion) DispersionReach * maxOf(1f, lens.dispersionGain) else 1f) else 0f
         val blur = if (live) 0f else body.blur * density
         return reach + blur + SampleMargin
     }
@@ -452,6 +523,28 @@ internal class GlassPipeline(
         lifecycle?.animating = pi > 0f && pi < 1f
         if (lifecycle?.animating == true && !renderer.readsEverySourceLive) ComposeSnapshot.withoutReadObservation { syncEpoch(bake = true) }
         lifecycle?.setWanted(spec != null && valid, pi > 0f)
+        val fade = nodeScope.alpha
+        if (fade >= 1f) {
+            drawStack(scope, content, spec, valid, size, density)
+            return
+        }
+        val canvas = scope.drawContext.canvas
+        fadePaint.alpha = if (fade > 0f) fade else 0f
+        canvas.saveLayer(fadeLayerBounds(size, spec?.shadow, density), fadePaint)
+        try {
+            drawStack(scope, content, spec, valid, size, density)
+        } finally {
+            canvas.restore()
+        }
+    }
+
+    /** 노드 알파가 1 미만일 때만 쓰는 오프스크린 층 페인트. 알파를 컴포즈 층이 아니라 여기서 적용해 그림자 번짐이 노드 경계에 잘리지 않게 한다. */
+    private val fadePaint = Paint()
+
+    private fun drawStack(scope: DrawScope, content: DrawScope.() -> Unit, spec: GlassSpec?, valid: Boolean, size: Size, density: Float) {
+        val p = params
+        val counters = GlassDebug.counters
+        val pi = framePi
         if (spec == null || !valid) {
             p.behind?.invoke(scope)
             p.surface?.invoke(scope)

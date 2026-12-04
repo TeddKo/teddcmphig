@@ -94,6 +94,7 @@ private class Env(live: Boolean, minIntervalMs: Long = 0, readsEveryLive: Boolea
         exportDraw: (DrawScope.(Float) -> Unit)? = null,
         outputReady: MutableState<Boolean>? = null,
         sourceOnly: Boolean = false,
+        hideOwnContent: Boolean = false,
     ) {
         pipeline.params = GlassParams(
             sources = sources,
@@ -112,6 +113,7 @@ private class Env(live: Boolean, minIntervalMs: Long = 0, readsEveryLive: Boolea
             staticShadow = staticShadow,
             sourceOnly = sourceOnly,
             outputReady = outputReady,
+            hideOwnContent = hideOwnContent,
         )
         pipeline.refresh(Size24, 1f)
     }
@@ -436,6 +438,22 @@ class GlassPipelineTest {
     }
 
     @Test
+    fun i_hideOwnContent_addsContentLayerToHidden_alphaZeroOnlyDuringSubmit() {
+        val e = Env(live = true)
+        e.page.register(e.pipeline)
+        val seen = ArrayList<List<Float>>()
+        e.snapshotter.onSubmit = { seen += e.pipeline.hiddenLayers.map { (it as FakeHiddenLayer).alpha } }
+        e.configure(hideOwnContent = true)
+        e.place(0f)
+        e.tick(4)
+        assertEquals(6, e.pipeline.hiddenLayers.size)
+        assertTrue(e.pipeline.hiddenLayers.contains(e.layer("content").hidden))
+        assertFalse(e.pipeline.hiddenLayers.contains(e.layer("body").hidden))
+        assertTrue(seen.single().all { it == 0f })
+        assertEquals(1f, e.layer("content").hidden.alpha)
+    }
+
+    @Test
     fun i_snapshotRenderer_hasFourHiddenLayers() {
         assertEquals(4, Env(live = false).pipeline.hiddenLayers.size)
     }
@@ -680,6 +698,70 @@ class GlassPipelineTest {
         e.exportSource.pressRecorder?.invoke()
         assertEquals(1, press.records)
         assertEquals(1f, seen.last())
+    }
+
+    @Test
+    fun 소스_통지가_먼저여도_멤버가_함께_움직이면_변화_없음() {
+        val e = Env(live = true)
+        e.configure()
+        e.page.moveTo(Offset(0f, 0f))
+        e.place(100f, 60f)
+        var live = Offset(100f, 60f)
+        e.pipeline.currentRoot = { live }
+        var invalidations = 0
+        e.pipeline.onInvalidate = { invalidations++ }
+        live = Offset(130f, 60f)
+        e.page.moveTo(Offset(30f, 0f))
+        assertEquals(0, invalidations)
+        assertFalse(e.pipeline.onPositioned(Offset(130f, 60f), Size24, 1f))
+        assertEquals(0, invalidations)
+    }
+
+    @Test
+    fun 소스가_둘이어도_하나씩_순서대로_통지되는_동안_변화_없음() {
+        val e = Env(live = true)
+        val track = GlassSource()
+        e.configure(sources = GlassSources(listOf(SourceLayer(e.page, null), SourceLayer(track, null)), Color.Unspecified))
+        e.page.moveTo(Offset(0f, 0f))
+        track.moveTo(Offset(-10f, -10f))
+        e.place(100f, 60f)
+        var live = Offset(100f, 60f)
+        e.pipeline.currentRoot = { live }
+        var invalidations = 0
+        e.pipeline.onInvalidate = { invalidations++ }
+        live = Offset(130f, 60f)
+        e.page.moveTo(Offset(30f, 0f))
+        track.moveTo(Offset(20f, -10f))
+        assertEquals(0, invalidations)
+        assertFalse(e.pipeline.onPositioned(Offset(130f, 60f), Size24, 1f))
+    }
+
+    @Test
+    fun 소스만_움직이고_멤버는_제자리면_다시_그린다() {
+        val e = Env(live = true)
+        e.configure()
+        e.page.moveTo(Offset(0f, 0f))
+        e.place(100f, 60f)
+        e.pipeline.currentRoot = { Offset(100f, 60f) }
+        var invalidations = 0
+        e.pipeline.onInvalidate = { invalidations++ }
+        e.page.moveTo(Offset(30f, 0f))
+        assertEquals(1, invalidations)
+    }
+
+    @Test
+    fun 함께_움직인_뒤_G는_소스_기준_그대로다() {
+        val e = Env(live = true)
+        e.configure()
+        e.page.moveTo(Offset(0f, 0f))
+        e.place(100f, 60f)
+        e.pipeline.currentRoot = { Offset(130f, 60f) }
+        e.page.moveTo(Offset(30f, 0f))
+        e.place(130f, 60f)
+        e.draw()
+        val g = e.renderer.lastGs.single()
+        assertEquals(100f, g.first, 1e-3f)
+        assertEquals(60f, g.second, 1e-3f)
     }
 
     @Test

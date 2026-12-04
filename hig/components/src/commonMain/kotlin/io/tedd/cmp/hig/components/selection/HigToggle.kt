@@ -61,10 +61,14 @@ import io.tedd.cmp.hig.components.foundation.higTouchTarget
 import io.tedd.cmp.hig.components.foundation.rememberControlGlass
 import io.tedd.cmp.hig.tokens.motion.MotionToken
 import kotlinx.coroutines.flow.first
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.math.roundToInt
 
 /** 비활성 컨트롤 전체에 적용하는 알파(E §5: 켜진 트랙 #34C759 -> #BCEDC8 은 흰 배경 위 약 0.33). */
 private const val ToggleDisabledAlpha = 0.33f
+
+/** iOS 26.5 UISwitch 영상 실측: 짧은 탭에서 렌즈 축소가 눌린 지 약 0.16s 뒤에 시작한다. */
+private val ToggleLensMinHold = 160.milliseconds
 
 /**
  * iOS 26 UISwitch(`Toggle`). 트랙 63x28, 썸 37x24 흰 캡슐. 누르거나 드래그하는 동안 썸이 글래스 렌즈(약 57x37)로 커져
@@ -109,7 +113,7 @@ fun HigToggle(
         anim.animateTo(if (checked) 1f else 0f, motion.spec(MotionToken.ToggleOn))
     }
     val hold = rememberGlassWindowHold()
-    val lens = rememberLensProgress(pressed, hold) { snapshotFlow { anim.isRunning }.first { !it } }
+    val lens = rememberLensProgress(pressed, hold, minHold = ToggleLensMinHold) { snapshotFlow { anim.isRunning }.first { !it } }
 
     val glass = rememberControlGlass()
     val gestures = if (interactive) {

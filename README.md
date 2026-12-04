@@ -31,12 +31,13 @@ English | [한국어](README.ko.md)
 
 Captured from the sample app (`sample/`). Each page of the catalog is opened directly with `--es scene page:<ID>`.
 
-**Android** (API 24 emulator):
+**Android** (API 37 emulator):
 
-| | | |
-|:--:|:--:|:--:|
-| <img src="docs/assets/android-tabbar.gif" width="300"><br>`HigTabBar` | <img src="docs/assets/android-segmented.gif" width="300"><br>`HigSegmentedControl` | <img src="docs/assets/android-slider.gif" width="300"><br>`HigSlider` / `HigRangeSlider` |
-| <img src="docs/assets/android-toggle.gif" width="300"><br>`HigToggle` | <img src="docs/assets/android-sheet.gif" width="180"><br>`HigSheet` | <img src="docs/assets/android-search.gif" width="300"><br>`HigSearchField` |
+| | |
+|:--:|:--:|
+| <img src="docs/assets/android-tabbar.gif" width="360"><br>`HigTabBar` | <img src="docs/assets/android-segmented.gif" width="360"><br>`HigSegmentedControl` |
+| <img src="docs/assets/android-slider.gif" width="360"><br>`HigSlider` / `HigRangeSlider` | <img src="docs/assets/android-toggle.gif" width="360"><br>`HigToggle` |
+| <img src="docs/assets/android-sheet.gif" width="220"><br>`HigSheet` | <img src="docs/assets/android-search.gif" width="360"><br>`HigSearchField` |
 
 **iOS** (simulator, iOS 26.5): `HigTabBar`, `HigSegmentedControl`, `HigSlider`, `HigSearchField`.
 
@@ -55,7 +56,7 @@ Other components in `hig-components`: `HigButton`, `HigIconButton`, `HigFloating
 
 ## Installation
 
-Artifacts are published to Maven Central under `io.github.teddko` (version `0.1.0`; see [Releasing](#releasing) for publication status).
+Artifacts are published to Maven Central under `io.github.teddko` (version `0.2.0`; see [Releasing](#releasing) for publication status).
 
 | Artifact | Contents | Package |
 |---|---|---|
@@ -70,7 +71,7 @@ Most apps only need `hig-components`.
 
 ```toml
 [versions]
-teddcmphig = "0.1.0"
+teddcmphig = "0.2.0"
 
 [libraries]
 teddcmphig-components = { module = "io.github.teddko:hig-components", version.ref = "teddcmphig" }
@@ -92,7 +93,7 @@ kotlin {
 
 ```kotlin
 commonMain.dependencies {
-    implementation("io.github.teddko:hig-components:0.1.0")
+    implementation("io.github.teddko:hig-components:0.2.0")
 }
 ```
 

@@ -3,6 +3,7 @@ package io.tedd.cmp.hig.glass.snapshot
 import io.tedd.cmp.hig.glass.ExperimentalGlassApi
 import androidx.compose.ui.geometry.Size
 import io.tedd.cmp.hig.glass.model.GlassSpec
+import io.tedd.cmp.hig.glass.node.TileRedrawStagger
 import io.tedd.cmp.hig.glass.node.prewarmShapes
 import io.tedd.cmp.hig.glass.source.GlassMember
 import io.tedd.cmp.hig.glass.source.GlassSource
@@ -52,6 +53,9 @@ class GlassWindowState internal constructor(
     internal val masks by lazy(LazyThreadSafetyMode.NONE) { CornerMaskCache(ImageBitmapRasterizer, scope, Dispatchers.Default) }
     internal val decorations by lazy(LazyThreadSafetyMode.NONE) { DecorationCache(ImageBitmapRasterizer, scope, Dispatchers.Default) }
     internal val rims by lazy(LazyThreadSafetyMode.NONE) { RimCache(ImageBitmapRasterizer, scope, Dispatchers.Default) }
+
+    /** 창 안 글래스들의 타일 도착 뒤 다시 그리기를 프레임에 나눠 몰림을 막는다. */
+    internal val tileStagger = TileRedrawStagger()
 
     val holders: Int get() = tokenCounts.size
     private var frozenOwners = 0

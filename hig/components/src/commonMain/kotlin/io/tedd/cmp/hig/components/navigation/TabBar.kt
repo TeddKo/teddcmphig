@@ -52,6 +52,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.GraphicsLayerScope
 import androidx.compose.ui.graphics.graphicsLayer
+import io.tedd.cmp.hig.components.foundation.higFadeBleed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.Layout
@@ -263,7 +264,7 @@ fun HigTabBar(
             if (movableAccessory != null && !inline) {
                 Box(
                     Modifier.padding(horizontal = TabBarMetrics.SideMargin.dp).fillMaxWidth().height(AccessoryHeight.dp)
-                        .graphicsLayer { alpha = 1f - m }.higGlass(HigGlassShape.Capsule),
+                        .higFadeBleed { 1f - m }.higGlass(HigGlassShape.Capsule),
                     contentAlignment = Alignment.Center,
                 ) { movableAccessory() }
             }
@@ -332,7 +333,7 @@ fun HigTabBar(
                 if (movableAccessory != null && inline) {
                     Box(
                         Modifier.padding(horizontal = TabBarMetrics.SearchGap.dp).weight(1f).height(AccessoryHeight.dp)
-                            .graphicsLayer { alpha = m }.higGlass(HigGlassShape.Capsule),
+                            .higFadeBleed { m }.higGlass(HigGlassShape.Capsule),
                         contentAlignment = Alignment.Center,
                     ) { movableAccessory() }
                 } else {
@@ -411,7 +412,7 @@ internal fun TabBarBody(
     val copyScale: () -> Float = { 1f + (TabCopyScale - 1f) * lens().coerceIn(0f, 1f) }
     val chip: @Composable () -> Unit = {
         Box(
-            Modifier.graphicsLayer { alpha = (1f - minimize()) * chipAlpha() }.higLens(
+            Modifier.higFadeBleed { (1f - minimize()) * chipAlpha() }.higLens(
                 spec = TabChipSpec, progress = { lens().coerceIn(0f, 1f) }, hold = hold, fill = pillColor,
                 surface = { pi ->
                     val corner = CornerRadius(size.minDimension / 2f)

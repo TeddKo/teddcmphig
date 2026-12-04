@@ -44,4 +44,22 @@ class SearchFieldLogicTest {
         searchSubmit(s) { sent = it }
         assertEquals("  query ", sent)
     }
+
+    @Test fun cancelOffsetSlidesFromRowEdge() {
+        assertEquals(-SearchCancelGapDp, searchCancelOffsetDp(0f))
+        assertEquals(0f, searchCancelOffsetDp(1f))
+        assertEquals(-SearchCancelGapDp / 2, searchCancelOffsetDp(0.5f), 1e-6f)
+    }
+
+    @Test fun cancelNodeFadesInOnlyWhileActive() {
+        assertEquals(0.4f, searchCancelNodeAlpha(true, 0.4f), 1e-6f)
+        assertEquals(1f, searchCancelNodeAlpha(true, 1.2f))
+        assertEquals(1f, searchCancelNodeAlpha(false, 0.4f))
+    }
+
+    @Test fun cancelGlyphDimsWhenPressedOrDeactivating() {
+        assertEquals(1f, searchCancelGlyphAlpha(active = true, pressed = false))
+        assertEquals(SearchCancelDimAlpha, searchCancelGlyphAlpha(active = true, pressed = true))
+        assertEquals(SearchCancelDimAlpha, searchCancelGlyphAlpha(active = false, pressed = false))
+    }
 }

@@ -43,6 +43,7 @@ class RadialField(
 
 /**
  * 굴절(F4·F5). 깊이·세기는 dp, centerBias 는 0 또는 1, dispersion 은 분산 켬. 세기가 음수면 가장자리가 바깥 내용을 끌어들이는 축소 굴절이다(스냅샷 경로 제외).
+ * [dispersionGain] 은 분산 표본 간격 배율(기본 1, 림 근처 굴절 변위에 비례해 가장자리 띠만 넓어지거나 좁아짐). GL 경로는 0.5 초과일 때만 분산을 켜 7표본 간격에 그대로 곱하고, 메시·CPU·스냅샷 경로는 0 초과일 때 켜며 0 이하이면 분산 없이 한 번만 그린다. 1 을 넘으면 분산 도달 거리도 같은 배율로 넓어진다.
  * [edgeClamp] 는 GL 경로 전용으로, 변위 곡선의 가장자리 기울기를 상한으로 잘라 림 바깥 라벨 조각을 없앤다. 기본은 끔.
  * [field] 가 있으면 GL·AGSL·SkSL 경로는 깊이·세기 곡선 대신 [RadialField] 표를 [fieldGain] 배로 쓰고(분산 7표본 항상 켬), 스냅샷 경로는 깊이·세기 곡선으로 대체한다. 기본 null 은 끔.
  */
@@ -56,6 +57,7 @@ data class Lens(
     val edgeClamp: Boolean = false,
     val field: RadialField? = null,
     val fieldGain: Float = 1f,
+    val dispersionGain: Float = 1f,
 ) {
     val isActive: Boolean get() = depth > 0f && amount != 0f
 }
@@ -69,10 +71,18 @@ data class BodyEffects(val adjust: Adjust?, val blur: Float, val lens: Lens?)
 @ExperimentalGlassApi
 enum class RimStyle { Lit, LitOver, Ambient, Flat }
 
-/** 림. 폭·소프트니스 dp. [inset] 은 림을 가장자리에서 안쪽으로 옮기는 dp(기본 0, 모서리 반경도 같은 만큼 줄어 윤곽이 평행). */
+/** 림. 폭·소프트니스 dp. [shadeColor]·[litColor] 는 [RimStyle.Ambient] 의 어두운 쪽·밝은 쪽 색(알파는 무시, 기본 검정·흰색). [inset] 은 림을 가장자리에서 안쪽으로 옮기는 dp(기본 0, 모서리 반경도 같은 만큼 줄어 윤곽이 평행). */
 @ExperimentalGlassApi
 @Immutable
-data class Rim(val style: RimStyle, val width: Float, val softness: Float, val alpha: Float, val inset: Float = 0f)
+data class Rim(
+    val style: RimStyle,
+    val width: Float,
+    val softness: Float,
+    val alpha: Float,
+    val inset: Float = 0f,
+    val shadeColor: Color = Color(0f, 0f, 0f),
+    val litColor: Color = Color(1f, 1f, 1f),
+)
 
 /** 그림자(F11·F12 공통). 반경·오프셋 dp. */
 @ExperimentalGlassApi
@@ -100,7 +110,7 @@ data class CornerKey(val tl: Int, val tr: Int, val br: Int, val bl: Int)
 
 /** 양자화 림. */
 @ExperimentalGlassApi
-data class RimKey(val style: RimStyle, val width: Int, val softness: Int, val alpha: Int)
+data class RimKey(val style: RimStyle, val width: Int, val softness: Int, val alpha: Int, val shade: Int = 0, val lit: Int = 0)
 
 /** 양자화 그림자. */
 @ExperimentalGlassApi
@@ -125,6 +135,7 @@ data class SpecKey(
     val effectCount: Int,
     val density: Int,
     val rtl: Boolean,
+    val lensDispersionGain: Int = 0,
 )
 
 private val NoAdjust = Adjust(0f, 1f, 1f)
@@ -153,10 +164,11 @@ fun GlassSpec.quantizedKey(density: Float, rtl: Boolean): SpecKey {
         lensAmount = if (lens != null) q(lens.amount * density, 0.5f) else 0,
         lensBias = if (lens != null) q(lens.centerBias, 0.01f) else 0,
         lensDispersion = lens?.dispersion == true,
+        lensDispersionGain = if (lens?.dispersion == true) q(lens.dispersionGain, 0.01f) else 0,
         lensEdgeClamp = lens?.edgeClamp == true,
         lensField = lens?.field,
         lensFieldGain = if (lens?.field != null) q(lens.fieldGain, 0.01f) else 0,
-        rim = rim?.let { RimKey(it.style, q(it.width * density, 0.5f), q(it.softness * density, 0.5f), q(it.alpha, 0.01f)) },
+        rim = rim?.let { RimKey(it.style, q(it.width * density, 0.5f), q(it.softness * density, 0.5f), q(it.alpha, 0.01f), it.shadeColor.toArgb(), it.litColor.toArgb()) },
         shadow = shadow?.key(density),
         innerShadow = innerShadow?.key(density),
         effectCount = effects,

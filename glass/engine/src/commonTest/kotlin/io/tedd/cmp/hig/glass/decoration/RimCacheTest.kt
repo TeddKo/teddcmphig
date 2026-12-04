@@ -190,4 +190,16 @@ class RimCacheTest {
         assertEquals(1f, rimEdgeColor(RimStyle.Ambient, edge = 3).red)
         assertEquals(0f, rimEdgeColor(RimStyle.Ambient, edge = 1).red)
     }
+
+    @Test
+    fun ambientRimUsesCustomShadeAndLitColors() {
+        val shade = Color(0f, 0.6f, 0.7f)
+        val lit = Color(0.8f, 0.85f, 1f)
+        val top = rimEdgeColor(RimStyle.Ambient, edge = 0, shade = shade, lit = lit)
+        assertEquals(0f, top.red, 1e-6f)
+        assertEquals(0.6f, top.green, 5e-3f)
+        assertEquals(0.26870f, top.alpha, 5e-3f)
+        val bottom = rimEdgeColor(RimStyle.Ambient, edge = 2, shade = shade, lit = lit)
+        assertEquals(0.8f, bottom.red, 5e-3f)
+    }
 }

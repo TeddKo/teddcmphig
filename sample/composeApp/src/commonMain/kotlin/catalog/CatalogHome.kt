@@ -26,12 +26,13 @@ import io.tedd.cmp.hig.components.input.HigSearchField
 import io.tedd.cmp.hig.components.input.HigSearchFieldStyle
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import io.tedd.cmp.hig.components.list.HigListRow
+import io.tedd.cmp.hig.components.navigation.higPrefetchOnPress
 import io.tedd.cmp.hig.components.list.RowAccessory
 import io.tedd.cmp.hig.components.foundation.higDimClickable
 
 /** 홈: 분류별 페이지 목록(52개 컴포넌트를 페이지 단위로 묶음) + 검색. 설정과 같은 [HigList] 섹션 형식. */
 @Composable
-fun CatalogHome(onOpen: (CatalogEntry) -> Unit, onSettings: () -> Unit) {
+fun CatalogHome(onOpen: (CatalogEntry) -> Unit, onSettings: () -> Unit, onPrefetch: (CatalogEntry) -> Unit = {}, onPrefetchCancel: () -> Unit = {}) {
     val search = rememberTextFieldState()
     var searching by remember { mutableStateOf(false) }
     val query = search.text.toString().trim()
@@ -53,6 +54,7 @@ fun CatalogHome(onOpen: (CatalogEntry) -> Unit, onSettings: () -> Unit) {
             )
         },
         background = c.systemGroupedBackground,
+        contentWindowInsets = WindowInsets(0),
     ) { pad ->
         HigList(Modifier.fillMaxSize(), state = listState, contentPadding = pad) {
             item("search") {
@@ -70,6 +72,7 @@ fun CatalogHome(onOpen: (CatalogEntry) -> Unit, onSettings: () -> Unit) {
                         val entry = rows[i]
                         HigListRow(
                             entry.name,
+                            Modifier.higPrefetchOnPress({ onPrefetch(entry) }, onPrefetchCancel),
                             subtitle = entry.aliases.takeIf { it.isNotEmpty() }?.joinToString(" · ") { it.second },
                             icon = { HigText(entry.id, style = HigTextStyle.Subheadline, color = c.secondaryLabel, maxLines = 1) },
                             accessory = RowAccessory.Chevron,

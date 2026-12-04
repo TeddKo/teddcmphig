@@ -46,6 +46,26 @@ class ShaderBodyRendererTest {
     }
 
     @Test
+    fun draw_frozenWindow_usesCachedLayerDraw() {
+        var frozen = true
+        renderer.attachFrozen { frozen }
+        renderer.update(spec(), size, 2f, false)
+        frame(Offset(10f, 20f))
+        assertEquals(1, host.cachedDrawCount)
+        frozen = false
+        frame(Offset(10f, 20f))
+        assertEquals(1, host.cachedDrawCount)
+        assertEquals(2, host.drawCount)
+    }
+
+    @Test
+    fun draw_notFrozenByDefault_neverUsesCachedLayerDraw() {
+        renderer.update(spec(), size, 2f, false)
+        frame(Offset(10f, 20f))
+        assertEquals(0, host.cachedDrawCount)
+    }
+
+    @Test
     fun draw_beforeUpdate_drawsNothing() {
         frame(Offset.Zero)
         assertEquals(0, host.recordCount)

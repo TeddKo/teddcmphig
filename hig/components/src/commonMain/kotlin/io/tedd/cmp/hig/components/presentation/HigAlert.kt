@@ -30,6 +30,7 @@ import androidx.compose.ui.draw.clip
 import io.tedd.cmp.hig.components.foundation.higElevationShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import io.tedd.cmp.hig.components.foundation.higFadeBleed
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.disabled
@@ -92,7 +93,8 @@ fun HigAlert(
         val scale = if (visible && !reduce) HigDurations.AlertScaleFrom + (1f - HigDurations.AlertScaleFrom) * presence.progress else 1f
         Box(
             modifier.align(Alignment.Center).windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal = 16.dp).widthIn(max = AlertMetrics.Width.dp).fillMaxWidth()
-                .graphicsLayer { alpha = presence.progress.coerceIn(0f, 1f); scaleX = scale; scaleY = scale }
+                .graphicsLayer { scaleX = scale; scaleY = scale }
+                .higFadeBleed { presence.progress }
                 .higElevationShadow(40.dp, RoundedCornerShape(AlertMetrics.Radius.dp), Color.Black.copy(alpha = 0.15f), Color.Black.copy(alpha = 0.15f))
                 .higPanel(HigGlassShape.Rounded(AlertMetrics.Radius.dp), HigMaterial.GlassPanel)
                 .semantics { paneTitle = title; isTraversalGroup = true },

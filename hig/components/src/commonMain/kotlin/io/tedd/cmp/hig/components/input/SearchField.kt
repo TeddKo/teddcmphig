@@ -10,13 +10,16 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -25,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -33,6 +37,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.GraphicsLayerScope
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -41,6 +46,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import io.tedd.cmp.hig.components.foundation.HigGlassShape
 import io.tedd.cmp.hig.components.foundation.HigIcon
@@ -67,7 +73,7 @@ internal val SearchFillHeight = 36.dp
  *
  * [active] 는 호출부가 소유한다: 필드를 누르면 `onActiveChange(true)`, 활성이 되면 포커스를 요청하고 비활성이 되면 해제한다.
  * 비활성 중 포커스는 크기 0 의 받침 노드가 가진다: API 27 이하는 포커스 해제 직후·시작 시 첫 포커스 가능 노드로 포커스를 되돌리므로, 받침을 첫 노드로 두어 텍스트 필드가 포커스·키보드를 되가져가 재활성되는 것을 막는다.
- * 활성 중에는 오른쪽에 원형 취소 버튼이 늘어나며 나타나고(0.383s ease-in-out, iOS 26.5 실측), 취소는 쿼리를 비우고 비활성화한다.
+ * 활성 중에는 오른쪽에서 원형 취소 버튼이 크기를 유지한 채 슬라이드·페이드 인하고 필드가 그만큼 줄며(0.383s ease-in-out, iOS 26.5 실측), 취소는 쿼리를 비우고 비활성화한다.
  * iOS 26 의 취소는 글자가 아닌 xmark 원형 버튼이라 [cancelLabel] 은 접근성 라벨로만 쓴다(지역화는 호출부).
  *
  * @param onSubmit 키보드 검색 동작(현재 쿼리 그대로 전달).
@@ -88,16 +94,21 @@ fun HigSearchField(
     val motion = HigTheme.motion
     val focus = remember { FocusRequester() }
     val sink = remember { FocusRequester() }
-    val currentActive by androidx.compose.runtime.rememberUpdatedState(active)
-    val currentOnActive by androidx.compose.runtime.rememberUpdatedState(onActiveChange)
+    val currentActive by rememberUpdatedState(active)
+    val currentOnActive by rememberUpdatedState(onActiveChange)
 
     LaunchedEffect(active) { if (active) runCatching { focus.requestFocus() } else sink.requestFocus() }
 
-    val slot by animateFloatAsState(
+    val slotState = animateFloatAsState(
         if (active) 1f else 0f,
         if (motion.reduceMotion) snap() else tween(SearchCancelMillis, easing = HigDurations.EaseInOutEasing),
         label = "searchCancelSlot",
     )
+    val slot by slotState
+    val activeState = rememberUpdatedState(active)
+    val cancelFade = remember(slotState, activeState) { val block: GraphicsLayerScope.() -> Unit = { alpha = searchCancelNodeAlpha(activeState.value, slotState.value) }; block }
+    val cancelSource = remember { MutableInteractionSource() }
+    val cancelPressed by cancelSource.collectIsPressedAsState()
     val height = if (style == HigSearchFieldStyle.Glass) SearchGlassHeight else SearchFillHeight
     val cancelSize = minOf(SearchCancelSizeDp.dp, height)
     val fieldModifier = when (style) {
@@ -128,14 +139,16 @@ fun HigSearchField(
         if (slot > 0.001f) {
             Box(Modifier.width((cancelSize + SearchCancelGapDp.dp) * slot)) {
                 Box(
-                    Modifier.padding(start = SearchCancelGapDp.dp).size(cancelSize).align(Alignment.CenterStart)
-                        .higPanel(HigGlassShape.Circle, HigMaterial.GlassSearch)
-                        .higDebounceClickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button) {
+                    Modifier.align(Alignment.CenterStart).wrapContentWidth(Alignment.Start, unbounded = true)
+                        .offset { IntOffset(searchCancelOffsetDp(slot).dp.roundToPx(), 0) }
+                        .padding(start = SearchCancelGapDp.dp).size(cancelSize)
+                        .higPanel(HigGlassShape.Circle, HigMaterial.GlassSearch, cancelFade, hideOwnContent = true)
+                        .higDebounceClickable(cancelSource, indication = null, role = Role.Button) {
                             searchCancel(state, onActiveChange)
                         }
                         .semantics { contentDescription = cancelLabel },
                     contentAlignment = Alignment.Center,
-                ) { HigIcon(HigIcons.Close, contentDescription = null, size = cancelSize * SearchCancelIconRatio, tint = colors.label) }
+                ) { HigIcon(HigIcons.Close, contentDescription = null, size = cancelSize * SearchCancelIconRatio, tint = colors.label.copy(alpha = searchCancelGlyphAlpha(active, cancelPressed))) }
             }
         }
     }

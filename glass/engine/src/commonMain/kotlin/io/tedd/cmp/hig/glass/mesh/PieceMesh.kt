@@ -111,12 +111,13 @@ class PieceMesh {
         scale: Float,
         cell: Int,
         margin: Float,
+        dispersionGain: Float = 1f,
     ) {
         val k = doubleArrayOf(
             size.width.toDouble(), size.height.toDouble(),
             radii.tl.toDouble(), radii.tr.toDouble(), radii.br.toDouble(), radii.bl.toDouble(),
             depth.toDouble(), amount.toDouble(), bias.toDouble(), if (dispersion) 1.0 else 0.0,
-            scale.toDouble(), cell.toDouble(), margin.toDouble(),
+            scale.toDouble(), cell.toDouble(), margin.toDouble(), dispersionGain.toDouble(),
         )
         val prev = key
         if (prev != null && prev.contentEquals(k)) return
@@ -125,7 +126,7 @@ class PieceMesh {
         snapScale = scale
         setArms = Array(2 * MaxLayers) { emptyList() }
         val valid = size.width > 0f && size.height > 0f && depth > 0f && amount > 0f && scale > 0f && cell > 0
-        lens = if (valid) lensParamsFor(size, radii, depth, amount, bias, dispersion) else emptyArray()
+        lens = if (valid) lensParamsFor(size, radii, depth, amount, bias, dispersion, dispersionGain) else emptyArray()
         val n = 2 * MaxLayers * MaxArms * lens.size
         base = Array(n) { FloatArray(0) }
         cur = Array(n) { FloatArray(0) }

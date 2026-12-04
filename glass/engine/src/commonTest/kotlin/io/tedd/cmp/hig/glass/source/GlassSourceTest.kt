@@ -14,7 +14,7 @@ class GlassSourceTest {
 
     private class FakeMember(override val hiddenLayers: List<HideableLayer>) : GlassMember
 
-    private fun source() = GlassSource(Color.Unspecified, null)
+    private fun source() = GlassSource(null)
 
     private fun snapshotMember(): Pair<FakeMember, FakeLayer> =
         FakeMember(List(4) { FakeLayer() }) to FakeLayer()
@@ -202,5 +202,25 @@ class GlassSourceTest {
             val kinds = setOf(inputKind(member, s, caps), inputKind(null, s, caps))
             assertEquals(2, kinds.size)
         }
+    }
+
+    @Test
+    fun 스냅샷_제외_멤버는_예외_소스만_읽지_않음() {
+        val track = source()
+        val page = source()
+        val node = SnapshotExcludedNode(track)
+        assertTrue(node.readsSource(page))
+        assertFalse(node.readsSource(track))
+        assertTrue(SnapshotExcludedNode(null).readsSource(track))
+    }
+
+    @Test
+    fun 스냅샷_제외_요소_갱신은_바뀐_예외_소스를_노드에_반영() {
+        val a = source()
+        val b = source()
+        val node = SnapshotExcludedNode(a)
+        SnapshotExcludedElement(b).update(node)
+        assertTrue(node.readsSource(a))
+        assertFalse(node.readsSource(b))
     }
 }

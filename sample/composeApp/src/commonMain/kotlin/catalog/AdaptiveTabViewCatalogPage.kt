@@ -1,7 +1,7 @@
 package io.tedd.cmp.hig.sample.catalog
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,7 +26,7 @@ import io.tedd.cmp.hig.icons.HigIcons
 fun AdaptiveTabViewCatalogPage() {
     var width by rememberSaveable { mutableStateOf(0) }
     var selected by rememberSaveable { mutableStateOf("home") }
-    val scrolls = listOf("home", "explore", "alerts", "search").associateWith { rememberScrollState() }
+    val scrolls = listOf("home", "explore", "alerts", "search").associateWith { rememberLazyListState() }
     Column(Modifier.fillMaxWidth()) {
         HigSegmentedControl(width, { width = it }, Modifier.fillMaxWidth().padding(bottom = 12.dp)) { segment("Compact 402"); segment("Regular 820") }
         DemoWidthBox(if (width == 0) 402.dp else 820.dp, 640.dp, shrink = width != 0) {

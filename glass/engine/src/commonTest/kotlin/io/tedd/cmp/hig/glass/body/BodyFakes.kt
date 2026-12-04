@@ -51,6 +51,7 @@ internal class FakeImageLayerHost : ImageLayerHost<String> {
     val hidden = FakeHidden()
     var recordCount = 0
     var drawCount = 0
+    var cachedDrawCount = 0
     var effectAssignments = 0
     var recordedSize: IntSize? = null
     var drawTransform: io.tedd.cmp.hig.glass.testing.Affine? = null
@@ -66,6 +67,11 @@ internal class FakeImageLayerHost : ImageLayerHost<String> {
         recordedSize = size
         log += "record"
         scope.block()
+    }
+
+    override fun drawCached(scope: DrawScope, size: IntSize) {
+        cachedDrawCount++
+        draw(scope)
     }
 
     override fun draw(scope: DrawScope) {

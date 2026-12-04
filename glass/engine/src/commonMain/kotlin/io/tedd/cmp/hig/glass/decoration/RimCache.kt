@@ -57,9 +57,9 @@ private class RimCell(val bitmap: ImageBitmap, val l: Int)
 private fun rad(deg: Float): Float = deg * 0.017453292f
 
 /** F10 세기: [d] = n·ℓ 에서 스타일별 색(프리멀티 아닌 색 + 알파). Lit 와 Ambient 는 |d| 에 비례하고 Flat 은 상수. */
-private fun rimColor(style: RimStyle, d: Float): Color = when (style) {
+private fun rimColor(style: RimStyle, d: Float, shade: Color = Color(0f, 0f, 0f), lit: Color = Color(1f, 1f, 1f)): Color = when (style) {
     RimStyle.Lit, RimStyle.LitOver -> Color(1f, 1f, 1f, 0.5f * abs(d))
-    RimStyle.Ambient -> if (d >= 0f) Color(1f, 1f, 1f, 0.38f * abs(d)) else Color(0f, 0f, 0f, 0.38f * abs(d))
+    RimStyle.Ambient -> if (d >= 0f) lit.copy(alpha = 0.38f * abs(d)) else shade.copy(alpha = 0.38f * abs(d))
     RimStyle.Flat -> Color(1f, 1f, 1f, 0.38f)
 }
 
@@ -67,32 +67,33 @@ private fun rimColor(style: RimStyle, d: Float): Color = when (style) {
  * 코너 프레임(글래스 모서리 기준, 안쪽이 +x·+y) 의 점이 코어 모서리(ρ, ρ) 에서 본 각 [thetaDegrees](화면 좌표 시계 방향, 0 = +x)일 때의 림 색.
  * 바깥 법선은 각 방향이고 [corner] 의 뒤집기 부호로 글래스 좌표로 옮긴 뒤 빛 방향 ℓ = (cos 45°, sin 45°) 와 내적한다.
  */
-internal fun rimCornerColor(style: RimStyle, corner: Int, thetaDegrees: Float): Color {
+internal fun rimCornerColor(style: RimStyle, corner: Int, thetaDegrees: Float, shade: Color = Color(0f, 0f, 0f), lit: Color = Color(1f, 1f, 1f)): Color {
     val t = rad(thetaDegrees)
     val d = Diagonal * (FlipX[corner] * cos(t) + FlipY[corner] * sin(t))
-    return rimColor(style, d)
+    return rimColor(style, d, shade, lit)
 }
 
 /** 변 [edge](0 위, 1 왼쪽, 2 아래, 3 오른쪽) 의 림 색. 법선이 축 방향이라 |d| 는 √½. */
-internal fun rimEdgeColor(style: RimStyle, edge: Int): Color = rimColor(style, if (edge == 0 || edge == 1) -Diagonal else Diagonal)
+internal fun rimEdgeColor(style: RimStyle, edge: Int, shade: Color = Color(0f, 0f, 0f), lit: Color = Color(1f, 1f, 1f)): Color =
+    rimColor(style, if (edge == 0 || edge == 1) -Diagonal else Diagonal, shade, lit)
 
 private class RimShade(val colors: List<Color>, val stops: List<Float>)
 
-private fun buildShade(style: RimStyle, corner: Int): RimShade {
+private fun buildShade(style: RimStyle, corner: Int, shade: Color, lit: Color): RimShade {
     val colors = ArrayList<Color>(20)
     val stops = ArrayList<Float>(20)
     fun add(deg: Float, c: Color) {
         colors += c
         stops += deg / 360f
     }
-    val at270 = rimCornerColor(style, corner, 270f)
-    val at180 = rimCornerColor(style, corner, 180f)
+    val at270 = rimCornerColor(style, corner, 270f, shade, lit)
+    val at180 = rimCornerColor(style, corner, 180f, shade, lit)
     add(0f, at270)
     add(90f, at270)
     add(90f, at180)
     var deg = 180
     while (deg <= 270) {
-        add(deg.toFloat(), rimCornerColor(style, corner, deg.toFloat()))
+        add(deg.toFloat(), rimCornerColor(style, corner, deg.toFloat(), shade, lit))
         deg += SampleStepDegrees
     }
     add(360f, at270)
@@ -153,6 +154,8 @@ class RimCache internal constructor(
 
     private val shaders = arrayOfNulls<Shader>(Corners)
     private var shadeStyle: RimStyle? = null
+    private var shadeDark = Color(0f, 0f, 0f)
+    private var shadeLit = Color(1f, 1f, 1f)
     private var shadeRho = -1
     private var shadersBuilt = false
 
@@ -162,12 +165,23 @@ class RimCache internal constructor(
         return cells.values.sumOf { it.l.toLong() * it.l }
     }
 
-    fun draw(scope: DrawScope, size: Size, radii: CornerRadii, width: Float, softness: Float, style: RimStyle, alpha: Float, insetPx: Float = 0f) {
+    fun draw(
+        scope: DrawScope,
+        size: Size,
+        radii: CornerRadii,
+        width: Float,
+        softness: Float,
+        style: RimStyle,
+        alpha: Float,
+        insetPx: Float = 0f,
+        shade: Color = Color(0f, 0f, 0f),
+        lit: Color = Color(1f, 1f, 1f),
+    ) {
         if (insetPx > 0f) {
             val canvas = scope.drawContext.canvas
             canvas.save()
             canvas.translate(insetPx, insetPx)
-            draw(scope, insetSize(size, insetPx), insetRadii(radii, insetPx), width, softness, style, alpha)
+            draw(scope, insetSize(size, insetPx), insetRadii(radii, insetPx), width, softness, style, alpha, 0f, shade, lit)
             canvas.restore()
             return
         }
@@ -181,7 +195,7 @@ class RimCache internal constructor(
         val tr = memoCells[Tr] ?: return
         val br = memoCells[Br] ?: return
         val bl = memoCells[Bl] ?: return
-        ensureShaders(style, (minDim / 2f).roundToInt())
+        ensureShaders(style, (minDim / 2f).roundToInt(), shade, lit)
         paint.blendMode = if (style == RimStyle.Ambient || style == RimStyle.LitOver) BlendMode.SrcOver else BlendMode.Plus
         rimAlpha = alpha
         val canvas = scope.drawContext.canvas
@@ -197,10 +211,10 @@ class RimCache internal constructor(
         corner(canvas, Tr, tr, xTr, yTr, w, 0f)
         corner(canvas, Br, br, xBr, yBr, w, h)
         corner(canvas, Bl, bl, xBl, yBl, 0f, h)
-        strip(canvas, style, 0, tl, true, xTl.toFloat(), 0f, w - xTl - xTr, 0f, false, false)
-        strip(canvas, style, 1, tl, false, 0f, yTl.toFloat(), 0f, h - yTl - yBl, false, false)
-        strip(canvas, style, 2, bl, true, xBl.toFloat(), h, w - xBl - xBr, 0f, false, true)
-        strip(canvas, style, 3, tr, false, w, yTr.toFloat(), 0f, h - yTr - yBr, true, false)
+        strip(canvas, style, shade, lit, 0, tl, true, xTl.toFloat(), 0f, w - xTl - xTr, 0f, false, false)
+        strip(canvas, style, shade, lit, 1, tl, false, 0f, yTl.toFloat(), 0f, h - yTl - yBl, false, false)
+        strip(canvas, style, shade, lit, 2, bl, true, xBl.toFloat(), h, w - xBl - xBr, 0f, false, true)
+        strip(canvas, style, shade, lit, 3, tr, false, w, yTr.toFloat(), 0f, h - yTr - yBr, true, false)
     }
 
     private fun corner(canvas: Canvas, index: Int, cell: RimCell, cw: Int, ch: Int, ax: Float, ay: Float) {
@@ -217,6 +231,8 @@ class RimCache internal constructor(
     private fun strip(
         canvas: Canvas,
         style: RimStyle,
+        shade: Color,
+        lit: Color,
         edge: Int,
         cell: RimCell,
         alongX: Boolean,
@@ -230,7 +246,7 @@ class RimCache internal constructor(
         val length = if (alongX) spanW else spanH
         if (!(length > 0f)) return
         paint.shader = null
-        val edgeColor = rimEdgeColor(style, edge)
+        val edgeColor = rimEdgeColor(style, edge, shade, lit)
         paint.color = edgeColor.copy(alpha = edgeColor.alpha * rimAlpha)
         val l = cell.l
         canvas.save()
@@ -244,14 +260,16 @@ class RimCache internal constructor(
         canvas.restore()
     }
 
-    private fun ensureShaders(style: RimStyle, rho: Int) {
-        if (shadersBuilt && shadeStyle == style && shadeRho == rho) return
+    private fun ensureShaders(style: RimStyle, rho: Int, shade: Color, lit: Color) {
+        if (shadersBuilt && shadeStyle == style && shadeRho == rho && shadeDark == shade && shadeLit == lit) return
         val center = Offset(rho.toFloat(), rho.toFloat())
         for (i in 0 until Corners) {
-            val shade = buildShade(style, i)
-            shaders[i] = shaderMaker.make(center, shade.colors, shade.stops)
+            val built = buildShade(style, i, shade, lit)
+            shaders[i] = shaderMaker.make(center, built.colors, built.stops)
         }
         shadeStyle = style
+        shadeDark = shade
+        shadeLit = lit
         shadeRho = rho
         shadersBuilt = true
     }

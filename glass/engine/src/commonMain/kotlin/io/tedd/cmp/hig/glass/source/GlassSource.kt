@@ -21,7 +21,7 @@ import io.tedd.cmp.hig.glass.node.EmptyLayerBlock
 
 /** 읽는 글래스가 소스 원점 이동을 통지받는 시임. */
 internal interface SourceReader {
-    fun onSourceMoved()
+    fun onSourceMoved(source: GlassSource)
 
     /** 지금 이 읽기 글래스가 소스를 실제로 소비하는지(스펙이 있어 효과를 그리는지). */
     val consuming: Boolean get() = true
@@ -34,8 +34,8 @@ internal interface SourceReader {
  */
 @ExperimentalGlassApi
 @Stable
-class GlassSource internal constructor(internal val base: Color, layer: GraphicsLayer?) {
-    internal constructor() : this(Color.Unspecified, null)
+class GlassSource internal constructor(layer: GraphicsLayer?) {
+    internal constructor() : this(null)
 
     private val recorded: GraphicsLayer? = layer
     private var pressRecorded: GraphicsLayer? = null
@@ -63,7 +63,7 @@ class GlassSource internal constructor(internal val base: Color, layer: Graphics
     internal fun moveTo(origin: Offset) {
         if (origin == rootOrigin) return
         rootOrigin = origin
-        for (i in 0 until readers.size) readers[i].onSourceMoved()
+        for (i in 0 until readers.size) readers[i].onSourceMoved(this)
     }
 
     internal fun addReader(reader: SourceReader) {
@@ -97,6 +97,9 @@ class GlassSource internal constructor(internal val base: Color, layer: Graphics
     /** [frame] 소스 좌표계에서 본 이 소스 원점의 위치. */
     internal fun offsetFrom(frame: GlassSource?): Offset =
         if (frame == null || frame === this) Offset.Zero else rootOrigin - frame.rootOrigin
+
+    /** 등록된 멤버의 복사본. 순회 중 [unregister]·[register] 가 일어나도 안전하다. */
+    internal fun membersSnapshot(): List<GlassMember> = members.toList()
 
     internal fun isMember(member: GlassMember): Boolean = members.contains(member)
 
@@ -208,12 +211,16 @@ class GlassSource internal constructor(internal val base: Color, layer: Graphics
     }
 }
 
-/** 서브트리를 기록해 소스로 만드는 상태 생성. `base` 는 스냅샷 불투명화 색. */
+/**
+ * 서브트리를 기록해 소스로 만드는 상태 생성. [base] 는 소스 인스턴스에 쓰이지 않는 호환용 인자다.
+ * [base] 가 바뀌어도 같은 인스턴스를 유지한다: 인스턴스가 바뀌면 소스 노드만 새 소스를 가리키고 기존 멤버 글래스는 옛 소스에 등록된 채 남아,
+ * 새 소스가 소스 층을 기록할 때 멤버 층을 숨기지 못해 글래스가 자기 층을 자기 안에 그리는 순환(RenderNode 무한 재귀, 네이티브 크래시)이 생긴다.
+ */
 @ExperimentalGlassApi
 @Composable
 fun rememberGlassSource(base: Color): GlassSource {
     val layer = rememberGraphicsLayer()
-    return remember(layer, base) { GlassSource(base, layer) }
+    return remember(layer) { GlassSource(layer) }
 }
 
 /** 서브트리를 소스 층에 기록하고 그대로 그리는 한정자. */

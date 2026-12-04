@@ -16,6 +16,8 @@ internal object SliderMetrics {
     const val LensHeightDp = 37.2f
     const val BleedDp = 12f
     const val IconGapDp = 8f
+    const val SlopDp = 10f
+    const val HitRadiusDp = 22f
 }
 
 /** 값 -> 0..1 위치. 범위가 퇴화(min == max)하면 0. */
@@ -74,6 +76,13 @@ internal fun sliderOverdrag(targetCenterX: Float, widthPx: Float, thumbWidthPx: 
 }
 
 internal const val OverdragDecayDp = 9f
+
+/**
+ * 드래그 중 목표 썸 중심 x(화면 기준 px). iOS 26.5 UISlider 실측: 썸은 손가락 변위를 1:1 이 아니라 `이동 범위 / 컨트롤 폭`(= (폭 - 썸 폭) / 폭) 배로 따라가며,
+ * 기준점 [baselineX] 는 터치 시작점에서 [SliderMetrics.SlopDp] 만큼 간 지점이라 시작 때 썸이 점프하지 않는다.
+ */
+internal fun sliderDragTargetX(startCenterX: Float, baselineX: Float, x: Float, widthPx: Float, thumbWidthPx: Float): Float =
+    startCenterX + (x - baselineX) * (widthPx - thumbWidthPx) / widthPx
 
 /** 포인터 x -> 0..1 위치(역변환). [grabOffset] = 썸을 잡은 지점과 썸 중심의 차(썸 위에서 잡으면 점프하지 않게). */
 internal fun sliderPointerFraction(x: Float, grabOffset: Float, widthPx: Float, thumbWidthPx: Float, rtl: Boolean): Float {

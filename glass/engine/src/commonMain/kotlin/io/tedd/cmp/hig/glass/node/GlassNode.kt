@@ -39,8 +39,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-private const val TileRetryMs = 16L
-
 /**
  * 글래스 노드. 조립 로직은 [GlassPipeline] 이 맡고 이 클래스는 생명주기·위치·무효화 연결만 한다.
  * 상태 읽기는 그리기 단계(람다)와 [observeReads] 블록(구조 갱신)·에포크 전용 관찰 노드에서만 일어나 프레임당 재구성이 없다.
@@ -64,6 +62,7 @@ internal class GlassNode(
     private var tileRetry = false
     private var size = Size.Zero
     private var placedRoot: Offset? = null
+    private var coordinates: LayoutCoordinates? = null
     private var placedSize = Size.Zero
     private var drawScope: ContentDrawScope? = null
     private val contentBlock: DrawScope.() -> Unit = { drawScope?.drawContent() }
@@ -89,13 +88,15 @@ internal class GlassNode(
             if (!tileRetry) {
                 tileRetry = true
                 coroutineScope.launch {
-                    delay(TileRetryMs)
+                    delay(window.tileStagger.nextDelay())
                     tileRetry = false
                     invalidateDraw()
                 }
             }
         }
         built.params = params
+        built.currentRoot = { coordinates?.takeIf { it.isAttached }?.positionInRoot() }
+        built.onRebindSources = { membership?.bind(ancestorGlassSources()) }
         built.memberSources = { membership?.sources ?: emptyList() }
         bindExport(built, context)
         pipeline = built
@@ -183,6 +184,7 @@ internal class GlassNode(
     }
 
     override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
+        this.coordinates = coordinates
         val root = coordinates.positionInRoot()
         val placed = coordinates.size.toSize()
         placedRoot = root
@@ -231,8 +233,9 @@ internal data class GlassElement(
     val staticShadow: Boolean = false,
     val sourceOnly: Boolean = false,
     val outputReady: MutableState<Boolean>? = null,
+    val hideOwnContent: Boolean = false,
 ) : ModifierNodeElement<GlassNode>() {
-    private fun toParams() = GlassParams(sources, progress, spec, layerBlock, reach, export, exportDraw, behind, surface, front, staticShadow, sourceOnly, outputReady)
+    private fun toParams() = GlassParams(sources, progress, spec, layerBlock, reach, export, exportDraw, behind, surface, front, staticShadow, sourceOnly, outputReady, hideOwnContent)
 
     override fun create() = GlassNode(toParams(), hold)
 

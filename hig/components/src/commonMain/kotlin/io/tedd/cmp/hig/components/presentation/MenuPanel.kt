@@ -46,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.graphicsLayer
+import io.tedd.cmp.hig.components.foundation.higFadeBleed
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
@@ -341,7 +342,7 @@ internal fun MenuSurface(
         content = {
             Box(
                 modifier
-                    .then(if (growStart == null) Modifier else Modifier.graphicsLayer { alpha = fadeIn(progress(), growStart.fadeFrom, growStart.fadeTo) })
+                    .then(if (growStart == null) Modifier else Modifier.higFadeBleed { fadeIn(progress(), growStart.fadeFrom, growStart.fadeTo) })
                     .higMorphPanel(radiusDp, HigMaterial.GlassPanel)
                     .clip(MorphRoundedShape(radiusDp))
                     .pointerInput(Unit) { detectTapGestures { } }

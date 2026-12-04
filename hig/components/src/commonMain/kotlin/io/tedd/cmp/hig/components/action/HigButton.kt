@@ -1,7 +1,6 @@
 package io.tedd.cmp.hig.components.action
 
 import io.tedd.cmp.hig.components.foundation.higDebounceClickable
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -42,6 +41,7 @@ import io.tedd.cmp.hig.components.foundation.LocalHigContentColor
 import io.tedd.cmp.hig.components.foundation.LocalHigTextStyle
 import io.tedd.cmp.hig.components.foundation.HigGlassMaterial
 import io.tedd.cmp.hig.components.foundation.higGlassSurface
+import io.tedd.cmp.hig.components.foundation.rememberLazyPressProgress
 import io.tedd.cmp.hig.components.foundation.rememberPressGlow
 import io.tedd.cmp.hig.components.foundation.trackPressGlow
 import io.tedd.cmp.hig.components.foundation.glassPressScale
@@ -124,7 +124,7 @@ private fun ButtonSurface(
     val colors = buttonColors(style, tint, role, enabled, HigTheme.colors)
     val motion = HigTheme.motion
     val glass = style in Glassy
-    val p by animateFloatAsState(
+    val p by rememberLazyPressProgress(
         if (pressed && enabled) 1f else 0f,
         if (glass) motion.spec(if (pressed) MotionToken.GlassPress else MotionToken.GlassRelease)
         else tween(if (pressed) 100 else 400),

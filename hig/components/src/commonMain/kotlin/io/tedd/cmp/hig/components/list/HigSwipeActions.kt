@@ -257,14 +257,19 @@ fun HigSwipeActionsBox(
                     layout(c.maxWidth, p.height) { p.place(if (x > 0f) x.roundToInt() else 0, 0) }
                 },
             ) {
-                val cardW = with(LocalDensity.current) { (width - 2 * edgeInset.toPx()).coerceAtLeast(0f).toDp() }
                 CardSurface(
                     surface,
                     if (x != 0f && revealedShape != null) revealedShape((edgeOf(x) == SwipeEdge.Trailing) != rtl) else shape,
                     Modifier.fillMaxWidth(),
                 ) {
                     Box(Modifier.fillMaxWidth().clipToBounds()) {
-                        Box(Modifier.wrapContentWidth(Alignment.Start, unbounded = true).width(cardW).offset { IntOffset(if (x < 0f) x.roundToInt() else 0, 0) }) {
+                        Box(
+                            Modifier.layout { m, c ->
+                                val full = c.maxWidth + abs(x).roundToInt()
+                                val p = m.measure(Constraints(full, full, 0, c.maxHeight))
+                                layout(c.maxWidth, p.height) { p.place(0, 0) }
+                            }.offset { IntOffset(if (x < 0f) x.roundToInt() else 0, 0) },
+                        ) {
                             content()
                         }
                     }

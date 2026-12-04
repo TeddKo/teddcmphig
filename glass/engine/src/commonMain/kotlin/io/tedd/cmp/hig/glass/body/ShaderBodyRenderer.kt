@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.RenderEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.layer.CompositingStrategy
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.unit.IntOffset
@@ -26,6 +27,9 @@ internal interface ImageLayerHost<E : Any> {
     var effect: E?
     fun record(scope: DrawScope, size: IntSize, block: DrawScope.() -> Unit)
     fun draw(scope: DrawScope)
+
+    /** 효과가 걸린 층을 한 겹 더 오프스크린 층에 구워 두고 그 결과만 그린다. 층 내용이 그대로인 동안(페이지 전환처럼 위치만 움직이는 구간) 프레임마다 효과(블러·렌즈 셰이더)를 다시 실행하지 않는다. 지원하지 않는 구현은 [draw] 와 같다. */
+    fun drawCached(scope: DrawScope, size: IntSize) = draw(scope)
     fun release()
 }
 
@@ -70,11 +74,26 @@ internal class GraphicsImageLayerHost(
         layer.record(scope, scope.layoutDirection, size, block)
     }
 
+    private var cache: GraphicsLayer? = null
+
     override fun draw(scope: DrawScope) {
+        cache?.let { context.releaseGraphicsLayer(it) }
+        cache = null
         scope.drawLayer(layer)
     }
 
+    override fun drawCached(scope: DrawScope, size: IntSize) {
+        val held = cache ?: context.createGraphicsLayer().also {
+            it.compositingStrategy = CompositingStrategy.Offscreen
+            cache = it
+        }
+        held.record(scope, scope.layoutDirection, size) { drawLayer(layer) }
+        scope.drawLayer(held)
+    }
+
     override fun release() {
+        cache?.let { context.releaseGraphicsLayer(it) }
+        cache = null
         context.releaseGraphicsLayer(layer)
     }
 }
@@ -106,6 +125,12 @@ internal class ShaderBodyRenderer<E : Any>(
         }
     }
 
+    private var frozen: () -> Boolean = { false }
+
+    override fun attachFrozen(frozen: () -> Boolean) {
+        this.frozen = frozen
+    }
+
     override val liveLayerReference: Boolean = true
 
     override val rebuildCount: Int get() = chain.creations
@@ -126,7 +151,8 @@ internal class ShaderBodyRenderer<E : Any>(
         frameBehind = behind
         val floor = floor(chain.pad).toInt()
         host.record(scope, IntSize(chain.width + 2 * floor, chain.height + 2 * floor), recordBlock)
-        scope.translate(-floor.toFloat(), -floor.toFloat()) { host.draw(this) }
+        val size = IntSize(chain.width + 2 * floor, chain.height + 2 * floor)
+        scope.translate(-floor.toFloat(), -floor.toFloat()) { if (frozen()) host.drawCached(this, size) else host.draw(this) }
         frameInputs = emptyList()
         frameBehind = null
     }

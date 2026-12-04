@@ -461,6 +461,109 @@ func runSearchMotion(_ win: UIWindow) {
     step(4) { MotionLog.flush("search-motion.jsonl"); exit(0) }
 }
 
+
+/// 검색창 지우기 버튼(x) 모션: 실제 타이핑(axe)으로 구동, 프레임마다 지우기 버튼의 프레젠테이션 알파·스케일·프레임을 `search-clear-frames.jsonl`, CA 추가 로그를 `search-clear.jsonl` 에 0.5초마다 덮어쓴다.
+final class ClearSampler {
+    var rows: [String] = []
+    weak var bar: UISearchBar?
+    func find(_ v: UIView, _ out: inout [UIView]) { for s in v.subviews { if String(describing: type(of: s)).contains("ClearButton") { out.append(s) }; find(s, &out) } }
+    @objc func tick() {
+        guard let bar = bar else { return }
+        var cs: [UIView] = []; find(bar, &cs)
+        let t = r(CGFloat(CACurrentMediaTime() - MotionLog.t0))
+        let tf = bar.searchTextField
+        var d: [String: Any] = ["t": t, "n": cs.count, "text": tf.text ?? "", "textRect": { let q = tf.textRect(forBounds: tf.bounds); return [r(q.minX), r(q.minY), r(q.width), r(q.height)] }(), "tfFrame": [r(tf.frame.minX), r(tf.frame.minY), r(tf.frame.width), r(tf.frame.height)]]
+        if let c = cs.first {
+            let pl = c.layer.presentation() ?? c.layer
+            let g = c.convert(c.bounds, to: nil)
+            d["alpha"] = r(pl.opacity.isFinite ? CGFloat(pl.opacity) : 0); d["hidden"] = c.isHidden
+            d["sx"] = r(CGFloat(pl.transform.m11)); d["sy"] = r(CGFloat(pl.transform.m22))
+            d["frame"] = [r(g.minX), r(g.minY), r(g.width), r(g.height)]
+            d["cls"] = String(describing: type(of: c))
+            var subs: [[String: Any]] = []
+            func walk(_ v: UIView, _ depth: Int) {
+                let l = v.layer.presentation() ?? v.layer
+                subs.append(["c": String(describing: type(of: v)), "d": depth, "a": r(CGFloat(l.opacity)), "sx": r(CGFloat(l.transform.m11)), "ma": r(CGFloat(v.layer.opacity)), "msx": r(CGFloat(v.layer.transform.m11)), "va": r(v.alpha)])
+                for s in v.subviews { walk(s, depth + 1) }
+            }
+            walk(c, 0)
+            d["subs"] = subs
+            var lay: [[String: Any]] = []
+            func lw(_ l: CALayer, _ depth: Int) {
+                let q = l.presentation() ?? l
+                lay.append(["c": String(describing: type(of: l)), "v": l.delegate.map { String(describing: type(of: $0)) } ?? "", "d": depth, "a": r(CGFloat(q.opacity)), "sx": r(CGFloat(q.transform.m11)), "n": l.animationKeys()?.count ?? 0])
+                for s in l.sublayers ?? [] { lw(s, depth + 1) }
+            }
+            lw(c.layer, 0)
+            d["lay"] = lay
+            var up: [[String: Any]] = []
+            var cur: UIView? = c.superview
+            while let u = cur, u !== bar { let l = u.layer.presentation() ?? u.layer; up.append(["c": String(describing: type(of: u)), "a": r(CGFloat(l.opacity)), "sx": r(CGFloat(l.transform.m11))]); cur = u.superview }
+            d["up"] = up
+        }
+        if let data = try? JSONSerialization.data(withJSONObject: d, options: [.sortedKeys]), let s = String(data: data, encoding: .utf8) { rows.append(s) }
+    }
+    func flush() {
+        try? FileManager.default.createDirectory(atPath: outDir, withIntermediateDirectories: true)
+        try? (rows.joined(separator: "\n") + "\n").write(toFile: outDir + "/search-clear-frames.jsonl", atomically: true, encoding: .utf8)
+        MotionLog.flush("search-clear.jsonl")
+    }
+}
+let clearSampler = ClearSampler()
+func runSearchClear(_ win: UIWindow) {
+    let root = win.rootViewController!.view!
+    root.backgroundColor = .systemBackground
+    let b = UISearchBar(frame: CGRect(x: 0, y: 200, width: 402, height: 56)); b.placeholder = "Search"; b.showsCancelButton = false; root.addSubview(b)
+    root.layoutIfNeeded()
+    clearSampler.bar = b
+    let dl = CADisplayLink(target: clearSampler, selector: #selector(ClearSampler.tick)); dl.add(to: .main, forMode: .common)
+    Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { _ in clearSampler.flush() }
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { b.becomeFirstResponder() }
+}
+
+
+/// 검색창 취소 버튼 모션: 필드 포커스(탭)로 setShowsCancelButton(true, animated) / 취소 탭으로 해제. 프레임마다 필드·버튼 계열 뷰의 프레젠테이션 값을 `search-cancel-frames.jsonl`, CA 로그를 `search-cancel.jsonl` 에 덮어쓴다.
+final class CancelSampler: NSObject, UISearchBarDelegate {
+    var rows: [String] = []
+    weak var bar: UISearchBar?
+    func searchBarTextDidBeginEditing(_ b: UISearchBar) { b.setShowsCancelButton(true, animated: true) }
+    func searchBarCancelButtonClicked(_ b: UISearchBar) { b.text = ""; b.setShowsCancelButton(false, animated: true); b.resignFirstResponder() }
+    func pv(_ v: UIView) -> [String: Any] {
+        let l = v.layer.presentation() ?? v.layer
+        let g = v.superview.map { l.convert(l.bounds, to: $0.layer.presentation() ?? $0.layer) } ?? l.frame
+        return ["c": String(describing: type(of: v)), "x": r(g.minX), "y": r(g.minY), "w": r(g.width), "h": r(g.height), "a": r(CGFloat(l.opacity)), "sx": r(CGFloat(l.transform.m11)), "hid": v.isHidden]
+    }
+    @objc func tick() {
+        guard let bar = bar else { return }
+        var out: [[String: Any]] = [pv(bar.searchTextField)]
+        func walk(_ v: UIView, _ d: Int) {
+            for s in v.subviews {
+                let n = String(describing: type(of: s))
+                if n.contains("Button") || n.contains("Cancel") || n.contains("SDF") || n.contains("Glass") { var e = pv(s); e["d"] = d; out.append(e) }
+                walk(s, d + 1)
+            }
+        }
+        walk(bar, 0)
+        let d: [String: Any] = ["t": r(CGFloat(CACurrentMediaTime() - MotionLog.t0)), "bar": [r(bar.frame.width)], "v": out]
+        if let data = try? JSONSerialization.data(withJSONObject: d, options: [.sortedKeys]), let s = String(data: data, encoding: .utf8) { rows.append(s) }
+    }
+    func flush() {
+        try? FileManager.default.createDirectory(atPath: outDir, withIntermediateDirectories: true)
+        try? (rows.joined(separator: "\n") + "\n").write(toFile: outDir + "/search-cancel-frames.jsonl", atomically: true, encoding: .utf8)
+        MotionLog.flush("search-cancel.jsonl")
+    }
+}
+let cancelSampler = CancelSampler()
+func runSearchCancel(_ win: UIWindow) {
+    let root = win.rootViewController!.view!
+    root.backgroundColor = .systemBackground
+    let b = UISearchBar(frame: CGRect(x: 0, y: 200, width: 402, height: 56)); b.placeholder = "Search"; b.delegate = cancelSampler; root.addSubview(b)
+    root.layoutIfNeeded()
+    cancelSampler.bar = b
+    let dl = CADisplayLink(target: cancelSampler, selector: #selector(CancelSampler.tick)); dl.add(to: .main, forMode: .common)
+    Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { _ in cancelSampler.flush() }
+}
+
 // MARK: motion (CALayer.add(_:forKey:) swizzle, 공개 API 관찰)
 enum MotionLog {
     static var lines: [String] = []
@@ -538,7 +641,7 @@ class VC: UIViewController {}
 @main class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     func application(_ app: UIApplication, didFinishLaunchingWithOptions o: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
-        if mode == "motion" || mode == "motion-sheet" || mode == "motion-search" || mode == "motion-presentation" || mode == "motion-tabbar" { installSwizzle() }
+        if mode == "motion" || mode == "motion-sheet" || mode == "motion-search" || mode == "search-clear" || mode == "search-cancel" || mode == "motion-presentation" || mode == "motion-tabbar" { installSwizzle() }
         let w = UIWindow(frame: UIScreen.main.bounds); w.rootViewController = VC(); w.makeKeyAndVisible(); window = w
         DispatchQueue.main.async {
             switch mode {
@@ -546,9 +649,13 @@ class VC: UIViewController {}
             case "dump-type": dumpType(); exit(0)
             case "dump-metrics": dumpMetrics(w); exit(0)
             case "scene": runScene(w)
+            case "slider-live": runSliderLive(w)
+            case "ctrl-live": runCtrlLive(w)
             case "motion": runMotion(w)
             case "motion-sheet": runSheetMotion(w)
             case "motion-search": runSearchMotion(w)
+            case "search-clear": runSearchClear(w)
+            case "search-cancel": runSearchCancel(w)
             case "motion-presentation": runPresentationMotion(w)
             case "motion-tabbar": runMotionTabBar(w)
             default: writeJSON(["error": "unknown mode \(mode)"], "error.json"); exit(2)

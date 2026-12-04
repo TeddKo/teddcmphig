@@ -7,6 +7,7 @@ import io.tedd.cmp.hig.glass.ExperimentalGlassApi
 import io.tedd.cmp.hig.glass.math.CornerRadii
 import io.tedd.cmp.hig.glass.math.clampRadii
 import io.tedd.cmp.hig.glass.math.dispersionKappa
+import io.tedd.cmp.hig.glass.math.dispersionScale
 import io.tedd.cmp.hig.glass.math.lensOffset
 import kotlin.math.PI
 import kotlin.math.ceil
@@ -67,6 +68,7 @@ class RingMesh {
     private var amount = 0f
     private var bias = 0f
     private var dispersion = false
+    private var dispersionGain = 1f
     private var margin = 0f
 
     private var clamped = CornerRadii(0f, 0f, 0f, 0f)
@@ -93,10 +95,11 @@ class RingMesh {
         bias: Float,
         dispersion: Boolean,
         margin: Float,
+        dispersionGain: Float = 1f,
     ) {
         if (valid && sameBits(size.width, w) && sameBits(size.height, h) && radii == this.radii &&
             sameBits(depth, this.depth) && sameBits(amount, this.amount) && sameBits(bias, this.bias) &&
-            dispersion == this.dispersion && sameBits(margin, this.margin)
+            dispersion == this.dispersion && sameBits(margin, this.margin) && sameBits(dispersionGain, this.dispersionGain)
         ) {
             return
         }
@@ -107,6 +110,7 @@ class RingMesh {
         this.amount = amount
         this.bias = bias
         this.dispersion = dispersion
+        this.dispersionGain = dispersionGain
         this.margin = margin
         valid = true
         rebuildCount++
@@ -292,7 +296,7 @@ class RingMesh {
             } else {
                 val kappa = dispersionKappa(px, py, hx, hy)
                 for (ch in 0 until channels) {
-                    val k = 1f + DispersionJ[ch] * kappa
+                    val k = dispersionScale(kappa, DispersionJ[ch], dispersionGain)
                     texs[ch][2 * i] = vx + o.x * k
                     texs[ch][2 * i + 1] = vy + o.y * k
                 }
