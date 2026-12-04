@@ -71,10 +71,18 @@ data class BodyEffects(val adjust: Adjust?, val blur: Float, val lens: Lens?)
 @ExperimentalGlassApi
 enum class RimStyle { Lit, LitOver, Ambient, Flat }
 
-/** 림. 폭·소프트니스 dp. [inset] 은 림을 가장자리에서 안쪽으로 옮기는 dp(기본 0, 모서리 반경도 같은 만큼 줄어 윤곽이 평행). */
+/** 림. 폭·소프트니스 dp. [shadeColor]·[litColor] 는 [RimStyle.Ambient] 의 어두운 쪽·밝은 쪽 색(알파는 무시, 기본 검정·흰색). [inset] 은 림을 가장자리에서 안쪽으로 옮기는 dp(기본 0, 모서리 반경도 같은 만큼 줄어 윤곽이 평행). */
 @ExperimentalGlassApi
 @Immutable
-data class Rim(val style: RimStyle, val width: Float, val softness: Float, val alpha: Float, val inset: Float = 0f)
+data class Rim(
+    val style: RimStyle,
+    val width: Float,
+    val softness: Float,
+    val alpha: Float,
+    val inset: Float = 0f,
+    val shadeColor: Color = Color.Black,
+    val litColor: Color = Color.White,
+)
 
 /** 그림자(F11·F12 공통). 반경·오프셋 dp. */
 @ExperimentalGlassApi
@@ -102,7 +110,7 @@ data class CornerKey(val tl: Int, val tr: Int, val br: Int, val bl: Int)
 
 /** 양자화 림. */
 @ExperimentalGlassApi
-data class RimKey(val style: RimStyle, val width: Int, val softness: Int, val alpha: Int)
+data class RimKey(val style: RimStyle, val width: Int, val softness: Int, val alpha: Int, val shade: Int = 0, val lit: Int = 0)
 
 /** 양자화 그림자. */
 @ExperimentalGlassApi
@@ -160,7 +168,7 @@ fun GlassSpec.quantizedKey(density: Float, rtl: Boolean): SpecKey {
         lensEdgeClamp = lens?.edgeClamp == true,
         lensField = lens?.field,
         lensFieldGain = if (lens?.field != null) q(lens.fieldGain, 0.01f) else 0,
-        rim = rim?.let { RimKey(it.style, q(it.width * density, 0.5f), q(it.softness * density, 0.5f), q(it.alpha, 0.01f)) },
+        rim = rim?.let { RimKey(it.style, q(it.width * density, 0.5f), q(it.softness * density, 0.5f), q(it.alpha, 0.01f), it.shadeColor.toArgb(), it.litColor.toArgb()) },
         shadow = shadow?.key(density),
         innerShadow = innerShadow?.key(density),
         effectCount = effects,

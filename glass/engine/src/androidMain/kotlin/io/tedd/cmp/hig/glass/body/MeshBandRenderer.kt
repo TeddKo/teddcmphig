@@ -50,7 +50,7 @@ internal class MeshBandRenderer(override val counters: BandCounters = BandCounte
         val amount = p.amount * step / PiSteps
         for (i in layers.indices) {
             val layer = layers[i]
-            layer.piece.layout(p.size, p.radii, p.depth, amount, p.bias, p.dispersion, scale, Cell, MeshMargin)
+            layer.piece.layout(p.size, p.radii, p.depth, amount, p.bias, p.dispersion, scale, Cell, MeshMargin, p.dispersionGain)
             for (b in 0 until 2) layer.crops[b] = CropBuffers(layer.piece.arms(Branches[b]))
         }
         builtParams = p

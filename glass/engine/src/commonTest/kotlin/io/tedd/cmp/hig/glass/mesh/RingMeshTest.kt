@@ -438,4 +438,11 @@ class RingMeshTest {
         val uniform = shaderMatrix(Offset(100f, 50f), Offset(0f, 0f), 1f, 1.5f, Offset(20f, 12f))
         assertEquals(uniform.values[0], uniform.values[5])
     }
+
+    @Test
+    fun dispersionGainScalesChannelSpread() {
+        assertEquals(1f + 0.5f * 3f * 0.2f, io.tedd.cmp.hig.glass.math.dispersionScale(0.2f, 0.5f, 3f), 1e-6f)
+        assertEquals(1f, io.tedd.cmp.hig.glass.math.dispersionScale(0.2f, 0.5f, 0f), 1e-6f)
+        assertEquals(1f + 0.5f * 0.2f, io.tedd.cmp.hig.glass.math.dispersionScale(0.2f, 0.5f, 1f), 1e-6f)
+    }
 }

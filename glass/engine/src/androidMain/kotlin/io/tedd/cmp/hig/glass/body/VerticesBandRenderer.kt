@@ -32,7 +32,7 @@ internal class VerticesBandRenderer(override val counters: BandCounters = BandCo
         if (old != null && builtStep == step && old.sameLens(p)) {
             ring.resize(p.size.width - old.size.width, p.size.height - old.size.height)
         }
-        ring.layout(p.size, p.radii, p.depth, amount, p.bias, p.dispersion, MeshMargin)
+        ring.layout(p.size, p.radii, p.depth, amount, p.bias, p.dispersion, MeshMargin, p.dispersionGain)
         builtParams = p
         builtStep = step
         counters.meshRebuilds = ring.rebuildCount

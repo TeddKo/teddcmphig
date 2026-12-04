@@ -105,7 +105,7 @@ internal class CpuLensBandRenderer(override val counters: BandCounters = BandCou
                 } else {
                     val su = lensOffset(px, py, hx, hy, p.radii, p.depth, 1f, p.bias)
                     if (su.x == 0f && su.y == 0f) continue
-                    val k = if (p.dispersion) dispersionKappa(px, py, hx, hy) else 0f
+                    val k = if (p.dispersion) dispersionKappa(px, py, hx, hy) * p.dispersionGain else 0f
                     index[n] = y * w + x
                     sx[n] = su.x
                     sy[n] = su.y
