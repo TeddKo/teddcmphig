@@ -29,6 +29,12 @@ object NavBarMetrics {
 
     /** 세로 띠에서 첫 버튼의 창 상단 기준 위치(실측 Settings 뒤로 버튼)와 버튼 사이 간격. */
     const val VerticalBarTop = 124f
+
+    /** 접힌(외부) 화면은 상태 표시 블록이 세로 띠 152dp 까지 내려와 첫 버튼이 174dp(실측 Settings 뒤로 버튼)에 놓인다. */
+    const val VerticalBarTopOuter = 174f
+
+    /** 창 짧은 변이 이 값 미만이면 접힌 외부 화면(실측 466x678 대 내부 669x951)으로 본다. */
+    const val OuterDisplayMaxShortSide = 600f
     const val VerticalBarSpacing = 8f
 }
 
@@ -41,6 +47,10 @@ internal fun verticalBarEdge(leftDp: Float, rightDp: Float): VerticalBarEdge? = 
     leftDp >= NavBarMetrics.VerticalBarMinInset && rightDp == 0f -> VerticalBarEdge.Left
     else -> null
 }
+
+/** 창 크기 [widthDp] x [heightDp] 에 맞는 세로 띠 첫 버튼의 창 상단 기준 위치. */
+internal fun verticalBarTop(widthDp: Float, heightDp: Float): Float =
+    if (minOf(widthDp, heightDp) < NavBarMetrics.OuterDisplayMaxShortSide) NavBarMetrics.VerticalBarTopOuter else NavBarMetrics.VerticalBarTop
 
 /** 스크롤 오프셋 [offsetPx] 대비 접힘 진행 0..1(선형, 영역 높이 [largeAreaPx] 기준). */
 fun collapseProgress(offsetPx: Float, largeAreaPx: Float): Float =

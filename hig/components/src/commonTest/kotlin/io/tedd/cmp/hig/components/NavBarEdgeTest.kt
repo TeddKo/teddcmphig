@@ -2,6 +2,7 @@ package io.tedd.cmp.hig.components
 
 import io.tedd.cmp.hig.components.navigation.VerticalBarEdge
 import io.tedd.cmp.hig.components.navigation.verticalBarEdge
+import io.tedd.cmp.hig.components.navigation.verticalBarTop
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -24,4 +25,13 @@ class NavBarEdgeTest {
 
     @Test
     fun 경계_80은_세로_바() = assertEquals(VerticalBarEdge.Right, verticalBarEdge(0f, 80f))
+
+    @Test
+    fun 접힌_외부_화면_466x678은_174() = assertEquals(174f, verticalBarTop(466f, 678f))
+
+    @Test
+    fun 내부_가로_951x669는_124() = assertEquals(124f, verticalBarTop(951f, 669f))
+
+    @Test
+    fun 내부_세로_669x951은_124() = assertEquals(124f, verticalBarTop(669f, 951f))
 }

@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -100,13 +101,15 @@ fun HigNavigationBar(
     val leftDp = with(density) { safe.getLeft(this, LayoutDirection.Ltr).toDp().value }
     val rightDp = with(density) { safe.getRight(this, LayoutDirection.Ltr).toDp().value }
     val edge = verticalBarEdge(leftDp, rightDp)
+    val windowSize = LocalWindowInfo.current.containerSize
+    val barTop = verticalBarTop(with(density) { windowSize.width.toDp().value }, with(density) { windowSize.height.toDp().value })
     val vertical = edge != null && LocalOverlayHost.current != null
     HigRootLayer(vertical) {
         if (edge != null) CompositionLocalProvider(LocalNavBarVertical provides true) {
             Box(Modifier.fillMaxSize()) {
                 VerticalStack(
                     Modifier.align(if (edge == VerticalBarEdge.Right) AbsoluteAlignment.TopRight else AbsoluteAlignment.TopLeft)
-                        .width(maxOf(leftDp, rightDp).dp).padding(top = NavBarMetrics.VerticalBarTop.dp),
+                        .width(maxOf(leftDp, rightDp).dp).padding(top = barTop.dp),
                     NavBarMetrics.VerticalBarSpacing.dp,
                 ) {
                     if (leading != null) leading()
