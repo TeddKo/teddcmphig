@@ -1,5 +1,8 @@
 package io.tedd.cmp.hig.glass.snapshot
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import io.tedd.cmp.hig.glass.ExperimentalGlassApi
 import androidx.compose.ui.geometry.Size
 import io.tedd.cmp.hig.glass.model.GlassSpec
@@ -59,9 +62,13 @@ class GlassWindowState internal constructor(
 
     val holders: Int get() = tokenCounts.size
     private var frozenOwners = 0
+    private var freezeEpoch by mutableIntStateOf(0)
 
-    /** 소스 내용이 그대로인 채 움직이기만 하는 구간인지. 이 동안은 창 그리기 신호도 낡음 신호가 아니고 갱신 제출도 없다. */
-    val frozen: Boolean get() = frozenOwners > 0
+    /**
+     * 소스 내용이 그대로인 채 움직이기만 하는 구간인지. 이 동안은 창 그리기 신호도 낡음 신호가 아니고 갱신 제출도 없다.
+     * 그리기 단계에서 읽으면 구간이 시작될 때 읽은 글래스가 다시 그려져 구운 층으로 바뀐다. 끝날 때는 다시 그리지 않아 구운 층이 다음 자연 그리기까지 유지된다.
+     */
+    val frozen: Boolean get() = freezeEpoch >= 0 && frozenOwners > 0
 
     /** [specs] 의 코너 마스크·그림자·림 키를 [size](px) 기준으로 미리 생성 요청해 드래그 중 키 생성을 없앤다. */
     internal fun prewarm(specs: List<GlassSpec>, size: Size, density: Float, rtl: Boolean) =
@@ -71,7 +78,7 @@ class GlassWindowState internal constructor(
 
     internal fun hold(owner: HoldOwner): HoldToken {
         val n = tokenCounts[owner] ?: 0
-        if (n == 0 && owner.frozen) frozenOwners++
+        if (n == 0 && owner.frozen && frozenOwners++ == 0) freezeEpoch++
         tokenCounts[owner] = n + 1
         return HoldToken(this, owner)
     }
