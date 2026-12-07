@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.4
+
+### Fixes
+
+- iPhone Duo vertical bar: buttons in the vertical strip respond on the first tap right after a screen appears. Root-layer content now re-renders whenever its bar recomposes, so state such as an anchored menu's `expanded` is never stale.
+- `HigMenu` opened from a vertical-bar button hangs from the trigger: it aligns to the trigger's top and trailing edge, may overlap the horizontal safe-area strip that holds the trigger, and a menu taller than the room below scrolls instead of pinning to the top of the screen.
+
 ## 0.2.3
 
 ### Features
