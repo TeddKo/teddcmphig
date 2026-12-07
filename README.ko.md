@@ -60,7 +60,7 @@
 
 ## 설치
 
-아티팩트는 Maven Central 의 `io.github.teddko` 그룹으로 배포됩니다(버전 `0.2.0`, 배포 상태는 [릴리스](#릴리스) 참고).
+아티팩트는 Maven Central 의 `io.github.teddko` 그룹으로 배포됩니다(버전 `0.2.1`, 배포 상태는 [릴리스](#릴리스) 참고).
 
 | 아티팩트 | 내용 | 패키지 |
 |---|---|---|
@@ -75,7 +75,7 @@
 
 ```toml
 [versions]
-teddcmphig = "0.2.0"
+teddcmphig = "0.2.1"
 
 [libraries]
 teddcmphig-components = { module = "io.github.teddko:hig-components", version.ref = "teddcmphig" }
@@ -97,7 +97,7 @@ kotlin {
 
 ```kotlin
 commonMain.dependencies {
-    implementation("io.github.teddko:hig-components:0.2.0")
+    implementation("io.github.teddko:hig-components:0.2.1")
 }
 ```
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.1
+
+### Fixes
+
+- `HigNavigationStack`: a back input during a pop animation no longer discards the earlier pop. Pressing back twice right after navigating now pops once per press instead of rewinding and leaving the page on the stack. While a pop back to the root is settling, the next back goes to the system.
+- Navigation transitions now really use the baked glass layer on API 33+ (AGSL path). Lens-heavy pages (buttons, toggle, slider) no longer re-run lens shaders on every frame of the slide.
+- Glass search field (`HigSearchField`) no longer leaves the placeholder and cursor visible behind typed text.
+
+### Sample
+
+- Settings appearance uses a System | Light | Dark segmented control. System follows the device theme; an in-app choice stays fixed.
+
 ## 0.2.0
 
 ### Highlights
