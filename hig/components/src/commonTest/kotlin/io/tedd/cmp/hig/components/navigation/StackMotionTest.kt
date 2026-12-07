@@ -34,4 +34,35 @@ class StackMotionTest {
         clock.tick(106_666_667L)
         assertTrue(motion.progress < 1f && motion.progress > 0.5f)
     }
+
+    @Test fun backDuringPopSettleCommitsThatPopFirst() {
+        val clock = StepClock()
+        val motion = StackMotion(CoroutineScope(Dispatchers.Unconfined + clock))
+        var commits = 0
+        motion.pop { commits++ }
+        clock.tick(0L)
+        clock.tick(50_000_000L)
+        assertTrue(motion.progress > 0f && motion.progress < 1f)
+        motion.dragTo(0f)
+        assertEquals(1, commits)
+        motion.dragEnd(true) { commits++ }
+        clock.tick(100_000_000L)
+        clock.tick(2_000_000_000L)
+        assertEquals(2, commits)
+        assertEquals(0f, motion.progress)
+    }
+
+    @Test fun popDuringPopSettleKeepsBothCommits() {
+        val clock = StepClock()
+        val motion = StackMotion(CoroutineScope(Dispatchers.Unconfined + clock))
+        var commits = 0
+        motion.pop { commits++ }
+        clock.tick(0L)
+        clock.tick(50_000_000L)
+        motion.pop { commits++ }
+        assertEquals(1, commits)
+        clock.tick(100_000_000L)
+        clock.tick(2_000_000_000L)
+        assertEquals(2, commits)
+    }
 }
