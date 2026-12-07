@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2
+
+### Fixes
+
+- `HigPopover`, `HigAlert` and `HigConfirmationDialog` opened from inside a subcomposition (a `LazyColumn`/`LazyRow` item, `Scaffold`, `SubcomposeLayout`) no longer stay invisible. The open/close progress is now read inside the overlay content instead of being captured at call-site composition, so the fade and scale advance even though the scrim already blocks taps.
+
 ## 0.2.1
 
 ### Fixes
