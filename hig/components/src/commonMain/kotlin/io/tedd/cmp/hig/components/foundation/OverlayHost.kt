@@ -69,7 +69,13 @@ class HigOverlayHost internal constructor() {
         maxOf(entries.lastOrNull { it.scrim != null }?.scrim?.let { if (dark) it.darkAlpha else it.lightAlpha } ?: 0f, externalScrims.lastOrNull()?.invoke() ?: 0f)
 
     /** 시트처럼 높이에 따라 스크림이 변하는 오버레이가 등록하는 불투명도 공급자(그리기 단계에서 읽어 지연이 없다). */
+    internal val layers: SnapshotStateList<RootLayerEntry> = androidx.compose.runtime.mutableStateListOf()
+
     internal val externalScrims: SnapshotStateList<() -> Float> = androidx.compose.runtime.mutableStateListOf()
+}
+
+internal class RootLayerEntry {
+    var content by mutableStateOf<@Composable () -> Unit>({})
 }
 
 val LocalOverlayHost = staticCompositionLocalOf<HigOverlayHost?> { null }
@@ -100,6 +106,28 @@ fun HigOverlay(
     DisposableEffect(visible, host) {
         if (visible) host.entries += entry
         onDispose { host.entries -= entry }
+    }
+}
+
+/**
+ * [visible] 동안 창 전체 크기의 비모달 레이어에 [content] 를 그린다(스크림·접근성 차단·터치 가로채기 없음).
+ * 레이어 노드가 창 전체를 덮으므로 앱 패딩 밖(시스템 인셋 영역)의 콘텐츠도 터치를 받는다. [HigTheme] 밖이면 아무것도 하지 않는다.
+ */
+@Composable
+internal fun HigRootLayer(visible: Boolean, content: @Composable () -> Unit) {
+    val host = LocalOverlayHost.current ?: return
+    val entry = remember { RootLayerEntry() }
+    SideEffect { entry.content = content }
+    DisposableEffect(visible, host) {
+        if (visible) host.layers += entry
+        onDispose { host.layers -= entry }
+    }
+}
+
+@Composable
+internal fun RootLayers(host: HigOverlayHost, source: GlassSource) {
+    CompositionLocalProvider(LocalGlassSource provides source) {
+        for (entry in host.layers.toList()) key(entry) { Box(Modifier.fillMaxSize()) { entry.content() } }
     }
 }
 

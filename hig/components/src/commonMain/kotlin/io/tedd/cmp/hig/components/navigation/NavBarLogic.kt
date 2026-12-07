@@ -23,6 +23,23 @@ object NavBarMetrics {
     const val PullDimension = 300f
     const val BounceFullPull = 100f
     const val RubberCoefficient = 0.55f
+
+    /** iPhone Duo 세로 바: 한쪽 가로 인셋이 이 값 이상이면 상태 바와 공유하는 세로 띠(84dp)로 본다. */
+    const val VerticalBarMinInset = 80f
+
+    /** 세로 띠에서 첫 버튼의 창 상단 기준 위치(실측 Settings 뒤로 버튼)와 버튼 사이 간격. */
+    const val VerticalBarTop = 124f
+    const val VerticalBarSpacing = 8f
+}
+
+/** 세로 바가 놓이는 가로 가장자리(레이아웃 방향이 아닌 하드웨어 기준 좌/우). */
+internal enum class VerticalBarEdge { Left, Right }
+
+/** 한쪽 인셋만 [NavBarMetrics.VerticalBarMinInset] 이상이고 반대쪽이 0 일 때만 그쪽 가장자리. 일반 가로 모드(양쪽 인셋)는 null. */
+internal fun verticalBarEdge(leftDp: Float, rightDp: Float): VerticalBarEdge? = when {
+    rightDp >= NavBarMetrics.VerticalBarMinInset && leftDp == 0f -> VerticalBarEdge.Right
+    leftDp >= NavBarMetrics.VerticalBarMinInset && rightDp == 0f -> VerticalBarEdge.Left
+    else -> null
 }
 
 /** 스크롤 오프셋 [offsetPx] 대비 접힘 진행 0..1(선형, 영역 높이 [largeAreaPx] 기준). */

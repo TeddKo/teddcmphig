@@ -107,6 +107,7 @@ fun HigTheme(
                             )
                         }
                     }
+                    RootLayers(host, pageSource)
                     OverlayLayer(host, pageSource)
                 }
             }
