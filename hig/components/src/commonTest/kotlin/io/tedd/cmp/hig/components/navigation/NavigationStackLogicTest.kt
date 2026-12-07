@@ -74,13 +74,13 @@ class NavigationStackLogicTest {
         assertEquals(listOf("home", "f2"), s.ids.map(s::keyOf))
     }
 
-    @Test fun dragDuringPopAnimationDropsPendingPop() {
+    @Test fun dragDuringPopAnimationCommitsPendingPopFirst() {
         val s = stuckState("home", "f1")
         s.pop()
         s.motion.dragTo(0.5f)
         s.motion.dragEnd(false, s::commitPop)
         s.push("f2")
-        assertEquals(listOf("home", "f1", "f2"), s.ids.map(s::keyOf))
+        assertEquals(listOf("home", "f2"), s.ids.map(s::keyOf))
     }
 
     @Test fun reusedKeysGetDistinctIds() {
