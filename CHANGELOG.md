@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3
+
+### Features
+
+- `HigNavigationBar` adopts the iPhone Duo vertical bar. When exactly one horizontal safe-area inset is 80pt or wider (outer display, inner display in landscape), the leading back button and trailing groups stack in that edge strip below the status indicators, `HigNavBarGroup` becomes a vertical glass capsule, and the inline title aligns to the leading edge. The buttons live in a non-modal root layer so they receive touches outside the app's padded content.
+
 ## 0.2.2
 
 ### Fixes

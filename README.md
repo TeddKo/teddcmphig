@@ -60,7 +60,7 @@ Other components in `hig-components`: `HigButton`, `HigIconButton`, `HigFloating
 
 ## Installation
 
-Artifacts are published to Maven Central under `io.github.teddko` (version `0.2.2`; see [Releasing](#releasing) for publication status).
+Artifacts are published to Maven Central under `io.github.teddko` (version `0.2.3`; see [Releasing](#releasing) for publication status).
 
 | Artifact | Contents | Package |
 |---|---|---|
@@ -75,7 +75,7 @@ Most apps only need `hig-components`.
 
 ```toml
 [versions]
-teddcmphig = "0.2.2"
+teddcmphig = "0.2.3"
 
 [libraries]
 teddcmphig-components = { module = "io.github.teddko:hig-components", version.ref = "teddcmphig" }
@@ -97,7 +97,7 @@ kotlin {
 
 ```kotlin
 commonMain.dependencies {
-    implementation("io.github.teddko:hig-components:0.2.2")
+    implementation("io.github.teddko:hig-components:0.2.3")
 }
 ```
 
