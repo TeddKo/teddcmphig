@@ -3,6 +3,8 @@ package io.tedd.cmp.hig.components.presentation
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
 import io.tedd.cmp.hig.components.foundation.higDebounceClickable
 import io.tedd.cmp.hig.components.foundation.HigAnchor
 import androidx.compose.animation.core.Animatable
@@ -330,6 +332,7 @@ internal fun MenuSurface(
         rows.any { r -> r.item?.checked != null } -> LeadingKind.Check
         else -> LeadingKind.None
     }
+    val safe = WindowInsets.safeDrawing
     val density = LocalDensity.current.density
     val startSize = { growStart?.let { Size(holder.full.width * it.width, holder.full.height * it.height) } ?: anchor.bounds.size }
     val radiusDp = {
@@ -383,13 +386,17 @@ internal fun MenuSurface(
                 }
             }
         },
-        modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing).fillMaxSize().onGloballyPositioned { origin = it.positionInWindow() },
+        modifier = Modifier.windowInsetsPadding(safe.only(WindowInsetsSides.Vertical)).fillMaxSize().onGloballyPositioned { origin = it.positionInWindow() },
     ) { ms, c ->
         val m2 = (2 * marginPx).roundToInt()
-        val child = ms.first().measure(Constraints(maxWidth = (c.maxWidth - m2).coerceAtLeast(0), maxHeight = (c.maxHeight - m2).coerceAtLeast(0)))
+        val raw = anchor.bounds.translate(-origin)
+        val insetL = safe.getLeft(this, LayoutDirection.Ltr).toFloat().let { if (raw.left < it) 0f else it }
+        val insetR = safe.getRight(this, LayoutDirection.Ltr).toFloat().let { if (raw.right > c.maxWidth - it) 0f else it }
+        val rel = raw.translate(-insetL, 0f)
+        val room = if (growStart != null) c.maxHeight - m2 else menuRoomHeight(rel, c.maxHeight.toFloat(), marginPx).roundToInt()
+        val child = ms.first().measure(Constraints(maxWidth = (c.maxWidth - insetL - insetR - m2).roundToInt().coerceAtLeast(0), maxHeight = room.coerceIn(0, (c.maxHeight - m2).coerceAtLeast(0))))
         val full = Size(holder.full.width.toFloat(), holder.full.height.toFloat())
-        val rel = anchor.bounds.translate(-origin)
-        val pl = place(rel, full, Size(c.maxWidth.toFloat(), c.maxHeight.toFloat()), rtl)
+        val pl = place(rel, full, Size(c.maxWidth - insetL - insetR, c.maxHeight.toFloat()), rtl).let { it.copy(x = it.x + insetL) }
         holder.up = pl.flippedUp
         holder.rightAnchored = pl.endAligned != rtl
         layout(c.maxWidth, c.maxHeight) {

@@ -12,9 +12,11 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.NonSkippableComposable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -76,7 +78,14 @@ class HigOverlayHost internal constructor() {
 
 internal class RootLayerEntry {
     var content by mutableStateOf<@Composable () -> Unit>({})
+    var refresh by mutableIntStateOf(0)
 }
+
+/**
+ * 루트 레이어 콘텐츠의 재구성 신호. 값이 바뀌면 정적 로컬이라 하위 전체가 건너뜀 없이 다시 실행되며 상태는 유지된다.
+ * 호출부가 넘긴 람다는 같은 인스턴스로 재사용되어 다른 컴포지션에서는 갱신이 전달되지 않기 때문에 바 재구성마다 올린다.
+ */
+private val LocalRootLayerRefresh = staticCompositionLocalOf { 0 }
 
 val LocalOverlayHost = staticCompositionLocalOf<HigOverlayHost?> { null }
 
@@ -114,10 +123,11 @@ fun HigOverlay(
  * 레이어 노드가 창 전체를 덮으므로 앱 패딩 밖(시스템 인셋 영역)의 콘텐츠도 터치를 받는다. [HigTheme] 밖이면 아무것도 하지 않는다.
  */
 @Composable
+@NonSkippableComposable
 internal fun HigRootLayer(visible: Boolean, content: @Composable () -> Unit) {
     val host = LocalOverlayHost.current ?: return
     val entry = remember { RootLayerEntry() }
-    SideEffect { entry.content = content }
+    SideEffect { entry.content = content; entry.refresh++ }
     DisposableEffect(visible, host) {
         if (visible) host.layers += entry
         onDispose { host.layers -= entry }
@@ -127,7 +137,7 @@ internal fun HigRootLayer(visible: Boolean, content: @Composable () -> Unit) {
 @Composable
 internal fun RootLayers(host: HigOverlayHost, source: GlassSource) {
     CompositionLocalProvider(LocalGlassSource provides source) {
-        for (entry in host.layers.toList()) key(entry) { Box(Modifier.fillMaxSize()) { entry.content() } }
+        for (entry in host.layers.toList()) key(entry) { Box(Modifier.fillMaxSize()) { CompositionLocalProvider(LocalRootLayerRefresh provides entry.refresh) { entry.content() } } }
     }
 }
 

@@ -132,6 +132,13 @@ internal fun menuPlacement(anchor: Rect, panel: Size, window: Size, margin: Floa
     return MenuPlacement(x, y, up, useEnd)
 }
 
+/**
+ * 앵커 메뉴 패널의 최대 높이: 트리거 위 변에서 아래로, 또는 트리거 아래 변에서 위로 펼칠 공간 중 큰 쪽.
+ * 창보다 긴 메뉴가 화면 위 [margin] 에 붙지 않고 트리거에 붙은 채 스크롤되게 하는 상한.
+ */
+internal fun menuRoomHeight(anchor: Rect, windowH: Float, margin: Float): Float =
+    maxOf(windowH - margin - anchor.top, anchor.bottom - margin).coerceAtLeast(0f)
+
 /** 컨텍스트 메뉴: 대상 아래 [gap] 에 두고 못 들어가면 위. 가로는 대상 중심이 놓인 쪽(화면 좌/우 절반) 가장자리에 맞춘다. */
 internal fun contextMenuPlacement(target: Rect, panel: Size, window: Size, margin: Float, gap: Float): MenuPlacement {
     val rightHalf = target.center.x >= window.width / 2

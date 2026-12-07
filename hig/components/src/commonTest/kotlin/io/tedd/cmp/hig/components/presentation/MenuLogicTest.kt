@@ -137,4 +137,15 @@ class MenuLogicTest {
         val r = flattenMenu(scope.nodes, emptySet()).single()
         assertEquals(2, r.cells.size)
     }
+
+    @Test fun tallMenuStaysAttachedBelowTriggerTop() {
+        val room = menuRoomHeight(Rect(880f, 220f, 924f, 264f), windowH = 635f, margin = 8f)
+        assertEquals(407f, room)
+        val p = menuPlacement(Rect(880f, 220f, 924f, 264f), Size(236f, room), Size(867f, 635f), margin = 8f, rtl = false)
+        assertEquals(220f, p.y); assertFalse(p.flippedUp)
+    }
+
+    @Test fun tallMenuNearBottomOpensUpFromTriggerBottom() {
+        assertEquals(492f, menuRoomHeight(Rect(880f, 460f, 924f, 500f), windowH = 635f, margin = 8f))
+    }
 }
