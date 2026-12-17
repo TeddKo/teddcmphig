@@ -31,7 +31,6 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import kotlin.math.abs
 import kotlin.math.ceil
-import kotlin.math.floor
 import io.tedd.cmp.hig.glass.ExperimentalGlassApi
 import io.tedd.cmp.hig.glass.body.CornerMaskResolver
 import io.tedd.cmp.hig.glass.body.EffectChainFactory
@@ -60,6 +59,7 @@ private const val RigidEpsilon = 0.05f
 private const val MovedEpsilon = 0.001f
 private const val InputKeySize = 8
 private const val StallPollMs = 500L
+private const val FrozenPollMs = 100L
 
 /** API 29 미만에서 첫 렌더가 아직 안 끝났을 때 한 프레임 세대 전체가 기다리는 최대 시간. 렌즈 첫 프레임이 비어 보이지 않게 하되 메인 스레드를 오래 잡지 않는다. */
 private const val FirstKickWaitMs = 60L
@@ -116,6 +116,10 @@ internal fun retryCatchUpTarget(recordedAtMs: Long, originMs: Long): Boolean = r
 
 /** 시간 초과가 이만큼 연속되면 API 29 이상도 스냅샷 렌더러로 전환한다. */
 internal const val StallLimit = 2
+
+/** 장치 좌표 사각형이 뷰 영역과 겹치지 않는지. 맞닿기만 해도 밖으로 본다. */
+internal fun outsideView(originX: Int, originY: Int, width: Int, height: Int, viewWidth: Int, viewHeight: Int): Boolean =
+    originX >= viewWidth || originY >= viewHeight || originX + width <= 0 || originY + height <= 0
 
 /** 안전장치가 켜진 뒤에는 GL 렌더를 더 올리지 않는다. */
 internal fun glSubmitAllowed(tripped: Boolean): Boolean = !tripped
@@ -311,6 +315,13 @@ internal class GlBodyRenderer(
     private var kickCooldown = 0
     private var drawnRootX = Float.NaN
     private var drawnRootY = Float.NaN
+    private val offscreen = OffscreenRecheck(
+        post = { main.post(it) },
+        remove = { main.removeCallbacks(it) },
+        viewSize = { hostView?.let { IntSize(it.width, it.height) } },
+        glassSize = { IntSize(chain.width, chain.height) },
+        redraw = { main.post(ownRedraw) },
+    )
     private var rendered = false
     private var renderedPlan: EffectChainPlan? = null
     private var renderedSx = 0f
@@ -333,6 +344,8 @@ internal class GlBodyRenderer(
         gateRoot = root
         if (frozen()) {
             wasFrozen = true
+            main.removeCallbacks(unfreezeProbe)
+            main.postDelayed(unfreezeProbe, FrozenPollMs)
             return@OnDrawListener
         }
         if (wasFrozen) {
@@ -340,9 +353,19 @@ internal class GlBodyRenderer(
             GlWindowDrawGate.settle(root)
         }
         GlWindowDrawGate.onWindowDraw(root)
+        offscreen.onWindowDraw()
     }
     private var gateRoot: View? = null
     private var wasFrozen = false
+
+    /** 고정 해제는 다시 그리기를 일으키지 않으므로, 고정 중 그린 뒤에는 해제를 지켜보다가 풀리면 창을 한 번 무효화해 해제 후 첫 창 그리기(낡음 처리 예약·화면 밖 재확인)를 보장한다. */
+    private val unfreezeProbe = object : Runnable {
+        override fun run() {
+            val view = hostView ?: return
+            if (!wasFrozen) return
+            if (frozen()) main.postDelayed(this, FrozenPollMs) else view.invalidate()
+        }
+    }
     private var retryOriginMs = 0L
     private val retryStale = Runnable { markSourcesStale(isRetry = true) }
     private val ownRedraw = Runnable {
@@ -524,14 +547,15 @@ internal class GlBodyRenderer(
         val rootX = first.g.x + first.source.rootOrigin.x
         val rootY = first.g.y + first.source.rootOrigin.y
         val pivot = transform.pivot
-        val minX = rootX + pivot.x - sx * pivot.x
-        val minY = rootY + pivot.y - sy * pivot.y
-        val originX = floor(minX).toInt()
-        val originY = floor(minY).toInt()
-        val deviceW = ceil(minX + sx * chain.width).toInt() - originX
-        val deviceH = ceil(minY + sy * chain.height).toInt() - originY
+        val originX = deviceOrigin(rootX, pivot.x, sx)
+        val originY = deviceOrigin(rootY, pivot.y, sy)
+        val deviceW = deviceExtent(rootX, pivot.x, sx, chain.width)
+        val deviceH = deviceExtent(rootY, pivot.y, sy, chain.height)
         val view = hostView
-        if (view != null && (originX >= view.width || originY >= view.height || originX + deviceW <= 0 || originY + deviceH <= 0)) return
+        val outside = view != null && outsideView(originX, originY, deviceW, deviceH, view.width, view.height)
+        offscreen.observe(outside, first.source, first.g.x, first.g.y, sx, sy, pivot.x, pivot.y)
+        if (outside) return
+        GlDrawProbe.insideDraws++
         val moved = !(abs(rootX - drawnRootX) <= MovedEpsilon && abs(rootY - drawnRootY) <= MovedEpsilon)
         drawnRootX = rootX
         drawnRootY = rootY
@@ -1004,6 +1028,7 @@ internal class GlBodyRenderer(
         val root = gateRoot ?: hostView?.rootView
         gateRoot = null
         main.removeCallbacks(retryStale)
+        main.removeCallbacks(unfreezeProbe)
         hostView?.viewTreeObserver?.takeIf { it.isAlive }?.removeOnDrawListener(onWindowDraw)
         GlKickRegistry.renderers.remove(this)
         hostView = null
@@ -1013,6 +1038,7 @@ internal class GlBodyRenderer(
             if (awaitOrSuspect(pending)) awaitOrSuspect(firstKick)
         }
         main.removeCallbacks(ownRedraw)
+        offscreen.release()
         pending = null
         firstKick = null
         chain.release()
