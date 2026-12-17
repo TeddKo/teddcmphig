@@ -79,7 +79,7 @@ class TabBarSnapshotTest {
                 Box(Modifier.fillMaxWidth().padding(start = 21.dp, bottom = 0.dp)) {
                     Box(Modifier.size(290.dp, 62.dp).higGlass(HigGlassShape.Capsule)) {
                         TabBarBody(
-                            tabs, rememberControlGlass(), null, 290f, { minimize }, { position }, { lens }, selected, selected, {}, 4,
+                            tabs, rememberControlGlass(), null, 290f, { minimize }, { position }, { lens }, selected, selectedForMinimize = selected, onSelect = {}, total = 4, modifier =
                             Modifier.fillMaxSize(),
                         )
                     }
