@@ -23,9 +23,10 @@ import snapshot.SnapshotInter
 import snapshot.snapshot
 import kotlin.test.Test
 
-/** HigSlider/HigRangeSlider 그리기부 스냅샷: 0 / 중간 / 1 / 렌즈(눌림) / 비활성 / 틴트 / 범위(끝 썸 렌즈). */
+/** HigSlider/HigRangeSlider 그리기부 스냅샷: 0 / 중간 / 1 / 렌즈(눌림) / 비활성 / 틴트 / 범위(끝 썸 렌즈). 투명도 줄이기는 흰 썸이 보이도록 회색 페이지 위에서 렌더. */
 class HigSliderSnapshotTest {
     private val size = DpSize(340.dp, 330.dp)
+    private val frames = LongArray(40) { 16_666_667L * (it + 1) }
 
     @Composable
     private fun One(pos: Float, lens: Float = 0f, enabled: Boolean = true, tint: Color = HigTheme.colors.accent) {
@@ -44,13 +45,15 @@ class HigSliderSnapshotTest {
         dark: Boolean = false,
         acc: HigAccessibility = HigAccessibility(),
         dir: LayoutDirection? = null,
+        grayPage: Boolean = false,
     ) {
-        snapshot("slider-$id", size, warmupFrames = 2) {
+        snapshot("slider-$id", size, frameNanos = frames) {
             HigTheme(darkTheme = dark, accessibility = acc, fontFamily = SnapshotInter, layoutDirection = dir) {
                 val colors = HigTheme.colors
-                CompositionLocalProvider(LocalHigBackground provides colors.secondarySystemGroupedBackground) {
+                val page = if (grayPage) colors.systemGroupedBackground else colors.secondarySystemGroupedBackground
+                CompositionLocalProvider(LocalHigBackground provides page) {
                     Column(
-                        Modifier.fillMaxSize().background(colors.secondarySystemGroupedBackground).padding(horizontal = 16.dp),
+                        Modifier.fillMaxSize().background(page).padding(horizontal = 16.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
                     ) {
                         One(0f)
@@ -71,5 +74,5 @@ class HigSliderSnapshotTest {
     @Test fun lightIncreaseContrast() = scene("light-ic", acc = HigAccessibility(increaseContrast = true))
     @Test fun ax5() = scene("ax5", acc = HigAccessibility(contentSize = HigContentSize.AX5))
     @Test fun rtl() = scene("rtl", dir = LayoutDirection.Rtl)
-    @Test fun reduceTransparency() = scene("reduce-transparency", acc = HigAccessibility(reduceTransparency = true))
+    @Test fun reduceTransparency() = scene("reduce-transparency", acc = HigAccessibility(reduceTransparency = true), grayPage = true)
 }

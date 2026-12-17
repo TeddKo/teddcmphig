@@ -38,7 +38,7 @@ class FoldSnapshotTest {
 
     private fun render(id: String, dir: LayoutDirection?, content: @Composable () -> Unit) =
         snapshot("fold-$id", DpSize(820.dp, 1180.dp), density = 2f, frameNanos = frames) {
-            ProvideHigFoldOverride(hinge) { HigTheme(fontFamily = SnapshotInter, layoutDirection = dir, content = content) }
+            ProvideHigFoldOverride(hinge) { HigTheme(darkTheme = false, fontFamily = SnapshotInter, layoutDirection = dir, content = content) }
         }
 
     private val detail: @Composable () -> Unit = { Box(Modifier.fillMaxSize(), Alignment.Center) { HigText("Detail") } }
