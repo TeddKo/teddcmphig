@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -43,6 +44,8 @@ import io.tedd.cmp.hig.tokens.motion.MotionToken
 import io.tedd.cmp.hig.components.foundation.HigIcon
 import io.tedd.cmp.hig.components.foundation.HigText
 import io.tedd.cmp.hig.components.foundation.HigTheme
+import io.tedd.cmp.hig.components.foundation.HigGlassTint
+import io.tedd.cmp.hig.components.foundation.LocalHigGlassTint
 import io.tedd.cmp.hig.components.foundation.higGlass
 import io.tedd.cmp.hig.icons.HigGlyph
 import io.tedd.cmp.hig.icons.HigIcons
@@ -92,12 +95,34 @@ private class ToolbarCollector : HigToolbarScope {
  * iOS 26 하단 툴바(`ToolbarItemGroup(placement: .bottomBar)`). 바 배경 없음(스캐폴드가 하단 스크롤 에지를 깐다), 그룹마다 높이 48 글래스 캡슐,
  * 양옆 28, 화면 아래 28. 폭이 모자라면 제목을 먼저 버리고 그래도 모자라면 뒤쪽 그룹이 "더보기" 원 버튼으로 모이며 [onOverflow] 에 숨은 버튼 설명이 간다.
  * [prominent] 그룹은 액센트 틴트 글래스 + 흰 내용(`.prominent`). 눌림: 버튼 하나짜리 그룹만 글래스 확대·불투명도 피드백이 있다.
+ * [glassTint] 는 그룹 글래스 캡슐에 적용되며 [content] 가 선언한 버튼을 포함한 하위 트리 전체에 [LocalHigGlassTint] 로 제공된다.
  */
 @Composable
 fun HigToolbar(
     modifier: Modifier = Modifier,
     onOverflow: (hiddenDescriptions: List<String>) -> Unit = {},
     windowInsets: WindowInsets = WindowInsets.safeDrawing,
+    glassTint: HigGlassTint = HigTheme.glassTint,
+    content: HigToolbarScope.() -> Unit,
+) = CompositionLocalProvider(LocalHigGlassTint provides glassTint) {
+    ToolbarContent(modifier, onOverflow, windowInsets, content)
+}
+
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 인자를 받는 HigToolbar 를 사용", level = DeprecationLevel.HIDDEN)
+@Composable
+fun HigToolbar(
+    modifier: Modifier = Modifier,
+    onOverflow: (hiddenDescriptions: List<String>) -> Unit = {},
+    windowInsets: WindowInsets = WindowInsets.safeDrawing,
+    content: HigToolbarScope.() -> Unit,
+) = HigToolbar(modifier, onOverflow, windowInsets, HigTheme.glassTint, content)
+
+@Composable
+private fun ToolbarContent(
+    modifier: Modifier,
+    onOverflow: (hiddenDescriptions: List<String>) -> Unit,
+    windowInsets: WindowInsets,
     content: HigToolbarScope.() -> Unit,
 ) {
     val decls = ToolbarCollector().apply(content).decls

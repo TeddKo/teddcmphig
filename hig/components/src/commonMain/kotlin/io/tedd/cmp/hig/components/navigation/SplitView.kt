@@ -1,6 +1,8 @@
 package io.tedd.cmp.hig.components.navigation
 
 import androidx.compose.animation.core.Animatable
+import io.tedd.cmp.hig.components.foundation.LocalHigGlassTint
+import io.tedd.cmp.hig.components.foundation.HigGlassTint
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -102,7 +104,24 @@ fun rememberHigSplitState(initial: SplitColumn = SplitColumn.Sidebar): HigSplitS
  * Regular 에서 [LocalHigFold] 의 세로 division(힌지)이 이 뷰를 가로지르면 열 경계를 그 영역에 맞춘다: 사이드바·가운데 열은 시작 쪽 페인, 상세는 반대 페인이고 영역 안에는 콘텐츠를 두지 않는다.
  *
  * @param windowInsets 떠 있는 사이드바 패널 위쪽 간격(상태 바).
+ * @param glassTint 사이드바 패널 글래스에 적용하고 [sidebar]·[content]·[detail] 하위 트리 전체에 [LocalHigGlassTint] 로 제공하는 틴트 강도.
  */
+@Composable
+fun HigSplitView(
+    modifier: Modifier = Modifier,
+    state: HigSplitState = rememberHigSplitState(),
+    columnVisibility: SplitVisibility = SplitVisibility.Automatic,
+    windowInsets: WindowInsets = WindowInsets.statusBars,
+    glassTint: HigGlassTint = HigTheme.glassTint,
+    sidebar: @Composable () -> Unit,
+    content: (@Composable () -> Unit)? = null,
+    detail: @Composable () -> Unit,
+) = CompositionLocalProvider(LocalHigGlassTint provides glassTint) {
+    SplitViewHost(modifier, state, columnVisibility, windowInsets, sidebar, content, detail)
+}
+
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 인자를 받는 HigSplitView 를 사용", level = DeprecationLevel.HIDDEN)
 @Composable
 fun HigSplitView(
     modifier: Modifier = Modifier,
@@ -111,6 +130,17 @@ fun HigSplitView(
     windowInsets: WindowInsets = WindowInsets.statusBars,
     sidebar: @Composable () -> Unit,
     content: (@Composable () -> Unit)? = null,
+    detail: @Composable () -> Unit,
+) = HigSplitView(modifier, state, columnVisibility, windowInsets, HigTheme.glassTint, sidebar, content, detail)
+
+@Composable
+private fun SplitViewHost(
+    modifier: Modifier,
+    state: HigSplitState,
+    columnVisibility: SplitVisibility,
+    windowInsets: WindowInsets,
+    sidebar: @Composable () -> Unit,
+    content: (@Composable () -> Unit)?,
     detail: @Composable () -> Unit,
 ) {
     state.hasContent = content != null

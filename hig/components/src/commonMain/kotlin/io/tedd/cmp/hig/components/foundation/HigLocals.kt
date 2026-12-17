@@ -30,6 +30,12 @@ val LocalHigMotion = staticCompositionLocalOf { HigMotion(reduceMotion = false) 
 val LocalHigHaptics = staticCompositionLocalOf<HigHaptics> { HigHapticsNone }
 val LocalHigAccessibility = staticCompositionLocalOf { HigAccessibility() }
 
+/**
+ * 현재 서브트리에서 글래스가 읽는 틴트 강도.
+ * 정적 로컬이라 제공값이 바뀌면 같은 단계 안의 변화도 하위 트리 전체를 다시 구성한다. 정규화는 [HigOverlay]·루트 레이어 경로만 하므로, 연속 값은 0.05 단위로 양자화해 전달하는 것을 권장한다.
+ */
+val LocalHigGlassTint = staticCompositionLocalOf<HigGlassTint> { HigGlassTint.Default }
+
 val LocalHigContentColor = staticCompositionLocalOf { Color.Black }
 val LocalHigTextStyle = staticCompositionLocalOf { TextStyle.Default }
 val LocalHigBackground = staticCompositionLocalOf { Color.White }

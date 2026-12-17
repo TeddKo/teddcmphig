@@ -1,6 +1,9 @@
 package io.tedd.cmp.hig.components.presentation
 
 import androidx.compose.foundation.background
+import io.tedd.cmp.hig.components.foundation.step
+import io.tedd.cmp.hig.components.foundation.LocalHigGlassTint
+import io.tedd.cmp.hig.components.foundation.HigGlassTint
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -150,6 +153,7 @@ internal fun sheetShape(floating: Float, flush: Boolean = false) = RoundedCorner
  * 내부 스크롤러와는 NestedScroll 로 연동한다(위로 끌면 시트가 먼저 커지고, 맨 위에서 아래로 끌면 시트가 내려감).
  * 키보드가 뜨면 가장 큰 detent 로 자동 확장하고 닫히면 복귀한다.
  *
+ * @param glassTint 시트 면 글래스에 적용하고 [header]·[content] 하위 트리 전체에 [LocalHigGlassTint] 로 제공하는 틴트 강도.
  * @param modal 오버레이 호스트가 항상 뒤 화면을 막으므로 false 는 스크림과 스크림 탭 해제만 없앤다(뒤 화면 상호작용은 미지원).
  * @param topInset Large 상단 여백. null 이면 시스템 상태 바.
  * @param windowInsets 시스템 영역. 하단(내비게이션 바·홈 인디케이터)은 콘텐츠가 피하고, 면(배경)은 화면 가장자리까지 이어지며 떠 있는 detent 의 하단 여백(8dp)만큼은 인셋에서 뺀다. 키보드가 보이면 키보드 패딩이 대신한다.
@@ -167,7 +171,44 @@ fun HigSheet(
     topInset: Dp? = null,
     windowInsets: WindowInsets = WindowInsets.navigationBars.union(higOcclusionInsets()),
     grabberDescription: String = "Resize sheet",
+    glassTint: HigGlassTint = HigTheme.glassTint,
     header: (@Composable HigSheetHeaderScope.() -> Unit)? = null,
+    content: @Composable () -> Unit,
+) = CompositionLocalProvider(LocalHigGlassTint provides glassTint) {
+    SheetHost(state, onDismissRequest, modifier, showGrabber, dismissible, modal, onDismissAttempt, topInset, windowInsets, grabberDescription, header, content)
+}
+
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 인자를 받는 HigSheet 를 사용", level = DeprecationLevel.HIDDEN)
+@Composable
+fun HigSheet(
+    state: HigSheetState,
+    onDismissRequest: () -> Unit,
+    modifier: Modifier = Modifier,
+    showGrabber: Boolean = state.detents.size > 1,
+    dismissible: Boolean = true,
+    modal: Boolean = true,
+    onDismissAttempt: () -> Unit = {},
+    topInset: Dp? = null,
+    windowInsets: WindowInsets = WindowInsets.navigationBars.union(higOcclusionInsets()),
+    grabberDescription: String = "Resize sheet",
+    header: (@Composable HigSheetHeaderScope.() -> Unit)? = null,
+    content: @Composable () -> Unit,
+) = HigSheet(state, onDismissRequest, modifier, showGrabber, dismissible, modal, onDismissAttempt, topInset, windowInsets, grabberDescription, HigTheme.glassTint, header, content)
+
+@Composable
+private fun SheetHost(
+    state: HigSheetState,
+    onDismissRequest: () -> Unit,
+    modifier: Modifier,
+    showGrabber: Boolean,
+    dismissible: Boolean,
+    modal: Boolean,
+    onDismissAttempt: () -> Unit,
+    topInset: Dp?,
+    windowInsets: WindowInsets,
+    grabberDescription: String,
+    header: (@Composable HigSheetHeaderScope.() -> Unit)?,
     content: @Composable () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -371,6 +412,25 @@ private fun sheetBottomRadius(floating: Float, flush: Boolean): Float =
 
 private fun floating(state: HigSheetState, m: SheetMetrics): Float = state.floatingFor(m)
 
+/** 시트 글래스 사전 준비 대상 스펙: 틴트 단계 [step] 패널을 떠 있는 정도 구간 표본마다 만든 목록. */
+internal fun sheetPrewarmSpecs(flush: Boolean, density: Float, step: Int, dark: Boolean): List<GlassSpec> {
+    val quant = 2f / density
+    val memo = RadiiSpecMemo { GlassPresets.sheetPanel(it, step, dark) }
+    return sheetPrewarmFloatings(
+        sheetTopRadius(0f), sheetTopRadius(1f), sheetBottomRadius(0f, flush), sheetBottomRadius(1f, flush), quant,
+    ).map { memo.at(sheetTopRadius(it), sheetBottomRadius(it, flush), quant) }.distinct()
+}
+
+/** [sheetPrewarmSpecs] 결과를 [flush]·[density]·[step]·[dark] 가 바뀔 때만 다시 계산해 기억. 실행 중 틴트·테마 전환에 사전 준비 대상이 따라가도록 키를 고정한다. */
+@Composable
+internal fun rememberSheetPrewarmSpecs(flush: Boolean, density: Float, step: Int, dark: Boolean): List<GlassSpec> =
+    remember(flush, density, step, dark) { sheetPrewarmSpecs(flush, density, step, dark) }
+
+/** 시트 패널 스펙 메모를 [step]·[dark] 가 바뀔 때만 다시 만들어 기억. 실행 중 틴트·테마 전환에 따라가도록 키를 고정한다. */
+@Composable
+internal fun rememberSheetPanelMemo(step: Int, dark: Boolean): RadiiSpecMemo =
+    remember(step, dark) { RadiiSpecMemo { GlassPresets.sheetPanel(it, step, dark) } }
+
 /** 시트 면 바깥 그림자(반경 24 + 오프셋 4 -> 52dp)를 담는 번짐 여유. */
 private val SheetShadowBleed = 56.dp
 
@@ -412,21 +472,17 @@ private fun BoxScope.SheetSurface(
         )
         return
     }
-    val memo = remember { RadiiSpecMemo { GlassPresets.sheetPanel(it) } }
+    val step = LocalHigGlassTint.current.step
+    val memo = rememberSheetPanelMemo(step, dark)
     val panel = remember(dark) { HigMaterials.sheetSurface(dark) }
-    val step = 2f / density
+    val quant = 2f / density
     val spec: (Float) -> GlassSpec = remember(memo, flush, density, m) {
         { _ ->
             val fl = floating(state, m)
-            memo.at(sheetTopRadius(fl), sheetBottomRadius(fl, flush), step)
+            memo.at(sheetTopRadius(fl), sheetBottomRadius(fl, flush), quant)
         }
     }
-    val prewarmSpecs = remember(flush, density) {
-        val prewarmMemo = RadiiSpecMemo { GlassPresets.sheetPanel(it) }
-        sheetPrewarmFloatings(
-            sheetTopRadius(0f), sheetTopRadius(1f), sheetBottomRadius(0f, flush), sheetBottomRadius(1f, flush), step,
-        ).map { prewarmMemo.at(sheetTopRadius(it), sheetBottomRadius(it, flush), step) }.distinct()
-    }
+    val prewarmSpecs = rememberSheetPrewarmSpecs(flush, density, step, dark)
     val prewarmSizes = remember(containerWidth, m) {
         listOf(Size(containerWidth, m.heights.first()), Size(containerWidth, m.heights.last()))
     }

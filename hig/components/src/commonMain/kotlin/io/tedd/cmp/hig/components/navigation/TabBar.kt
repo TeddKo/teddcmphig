@@ -89,7 +89,10 @@ import io.tedd.cmp.hig.components.foundation.ControlGlass
 import io.tedd.cmp.hig.components.foundation.ControlGlassBox
 import io.tedd.cmp.hig.components.foundation.LocalScrollReporter
 import io.tedd.cmp.hig.components.foundation.HigGlassMaterial
+import io.tedd.cmp.hig.components.foundation.HigGlassTint
+import io.tedd.cmp.hig.components.foundation.LocalHigGlassTint
 import io.tedd.cmp.hig.components.foundation.higGlass
+import io.tedd.cmp.hig.components.foundation.step
 import io.tedd.cmp.hig.components.foundation.higGlassSurface
 import io.tedd.cmp.hig.components.foundation.higLog
 import io.tedd.cmp.hig.components.foundation.GlassBlack
@@ -164,6 +167,7 @@ internal class TabLayoutInfo { var widths: IntArray = IntArray(0); var trackInse
  * 최소화 전이는 iOS 26.5 실측 감쇠비 1 스프링이며, 검색 플래터는 48 원으로 줄어 트레일링에 남는다. 복원 전이 시간은 미측정이라 같은 스프링을 쓴다.
  *
  * @param windowInsets 하단 인셋. 플래터가 화면 아래에서 21 떨어지도록 모자란 만큼 바 높이에 더하고 넘치는 만큼 아래로 내린다.
+ * @param glassTint 탭 바 플래터·선택 렌즈 글래스에 적용하고 [accessory]·[items] 하위 트리 전체에 [LocalHigGlassTint] 로 제공하는 틴트 강도.
  */
 @Composable
 fun HigTabBar(
@@ -174,6 +178,35 @@ fun HigTabBar(
     accessory: (@Composable () -> Unit)? = null,
     searchTab: HigSearchTab? = null,
     windowInsets: WindowInsets = WindowInsets.safeDrawing,
+    glassTint: HigGlassTint = HigTheme.glassTint,
+    items: HigTabBarScope.() -> Unit,
+) = CompositionLocalProvider(LocalHigGlassTint provides glassTint) {
+    TabBarContent(selectedIndex, onSelect, modifier, minimizeOnScroll, accessory, searchTab, windowInsets, items)
+}
+
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 인자를 받는 HigTabBar 를 사용", level = DeprecationLevel.HIDDEN)
+@Composable
+fun HigTabBar(
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    minimizeOnScroll: Boolean = false,
+    accessory: (@Composable () -> Unit)? = null,
+    searchTab: HigSearchTab? = null,
+    windowInsets: WindowInsets = WindowInsets.safeDrawing,
+    items: HigTabBarScope.() -> Unit,
+) = HigTabBar(selectedIndex, onSelect, modifier, minimizeOnScroll, accessory, searchTab, windowInsets, HigTheme.glassTint, items)
+
+@Composable
+private fun TabBarContent(
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier,
+    minimizeOnScroll: Boolean,
+    accessory: (@Composable () -> Unit)?,
+    searchTab: HigSearchTab?,
+    windowInsets: WindowInsets,
     items: HigTabBarScope.() -> Unit,
 ) {
     val tabs = TabCollector().apply(items).items
@@ -408,12 +441,14 @@ internal fun TabBarBody(
     val acc = HigTheme.accessibility
     val glassOn = !acc.reduceTransparency && LocalGlassSource.current != null
     val edgeVeil = LocalGlassEdgeVeil.current
+    val tintStep = LocalHigGlassTint.current.step
+    val chipSpec = remember(tintStep) { tabChipSpec(tintStep) }
     val lensReady = remember { mutableStateOf(false) }
     val copyScale: () -> Float = { 1f + (TabCopyScale - 1f) * lens().coerceIn(0f, 1f) }
     val chip: @Composable () -> Unit = {
         Box(
             Modifier.higFadeBleed { (1f - minimize()) * chipAlpha() }.higLens(
-                spec = TabChipSpec, progress = { lens().coerceIn(0f, 1f) }, hold = hold, fill = pillColor,
+                spec = chipSpec, progress = { lens().coerceIn(0f, 1f) }, hold = hold, fill = pillColor,
                 surface = { pi ->
                     val corner = CornerRadius(size.minDimension / 2f)
                     drawRoundRect(if (colors.isDark) GlassWhite else GlassBlack, cornerRadius = corner, alpha = GlassPresets.chipSurfaceAlpha(pi) * chipAlpha())
@@ -516,9 +551,6 @@ internal fun TabBarBody(
         }
     }
 }
-
-/** 정지(π = 0)에서는 글래스를 끄고 면색만 그려 플래터가 그대로 비치게 하고, 눌림·끌기 동안에만 렌즈를 켠다. */
-private val TabChipSpec: (Float) -> GlassSpec? = { pi -> if (pi <= 0f) null else GlassPresets.tabChip(pi) }
 
 /** 탭 사본 항목 배율: 플래터 배율(폭 기준 16dp 성장)과 곱해 iOS 26.5 실측(아이콘 75 -> 92px, 라벨 70 -> 85px, 약 1.23배)이 되도록 눌림 진행도에 따라 항목이 자기 중심 기준 1.15배로 커진다. */
 private const val TabCopyScale = 1.15f
@@ -663,9 +695,8 @@ private fun Modifier.tabBarGlass(hold: GlassWindowHold?, glowG: () -> Float, chi
     val base = if (acc.increaseContrast) this.border(1.dp, colors.opaqueSeparator, capsule) else this
     if (acc.reduceTransparency || sources == null) return base.graphicsLayer(layer).background(HigMaterials.opaque(HigMaterial.GlassPanel, dark), capsule)
     val flat = acc.increaseContrast
-    val spec = remember(flat) {
-        GlassPresets.tabBar().let { if (flat) it.copy(body = it.body.copy(lens = null)) else it }
-    }
+    val step = LocalHigGlassTint.current.step
+    val spec = rememberTabPlatterSpec(flat, step, dark)
     val surfaceColor = remember(dark) { HigMaterials.barSurface(dark) }
     val currentGlow by rememberUpdatedState(glowG)
     val currentCenter by rememberUpdatedState(chipCenter)
@@ -692,10 +723,8 @@ private fun Modifier.tabCopyGlass(hold: GlassWindowHold?, lens: () -> Float, lay
     val own = rememberOwnReach()
     if (acc.reduceTransparency || sources == null) return this.background(HigMaterials.opaque(HigMaterial.GlassPanel, dark), capsule)
     val flat = acc.increaseContrast
-    val spec = remember(flat) {
-        val block: (Float) -> GlassSpec? = { pi -> GlassPresets.tabCopy(pi).let { if (flat) it.copy(body = it.body.copy(lens = null)) else it } }
-        block
-    }
+    val step = LocalHigGlassTint.current.step
+    val spec = rememberTabCopySpec(flat, step, dark)
     val surfaceColor = remember(dark) { HigMaterials.barSurface(dark) }
     val currentLens by rememberUpdatedState(lens)
     val progress = remember { { currentLens().coerceIn(0f, 1f) } }
@@ -710,6 +739,25 @@ private fun Modifier.tabCopyGlass(hold: GlassWindowHold?, lens: () -> Float, lay
     val layerBlock = remember { val block: GraphicsLayerScope.() -> Unit = { currentLayer(this) }; block }
     return this.then(own.modifier).glass(sources, progress, spec, layerBlock = layerBlock, reach = own.reach, hold = hold, surface = surface, staticShadow = true, sourceOnly = true)
 }
+
+/** 탭 바 플래터 스펙을 [flat]·[step]·[dark] 가 바뀔 때만 다시 만들어 기억. 실행 중 테마·틴트 전환에 따라가도록 키를 고정한다. */
+@Composable
+internal fun rememberTabPlatterSpec(flat: Boolean, step: Int, dark: Boolean): GlassSpec =
+    remember(flat, step, dark) {
+        GlassPresets.tabBar(step, dark).let { if (flat) it.copy(body = it.body.copy(lens = null)) else it }
+    }
+
+/** 탭 바 사본 스펙 함수를 [flat]·[step]·[dark] 가 바뀔 때만 다시 만들어 기억. */
+@Composable
+internal fun rememberTabCopySpec(flat: Boolean, step: Int, dark: Boolean): (Float) -> GlassSpec? =
+    remember(flat, step, dark) { tabCopySpec(step, dark, flat) }
+
+/** 눌림 진행도 pi 별 탭 칩 글래스 스펙(pi 0 이하는 없음): 틴트 단계 [step] 반영. */
+internal fun tabChipSpec(step: Int): (Float) -> GlassSpec? = { pi -> if (pi <= 0f) null else GlassPresets.tabChip(pi, step) }
+
+/** 눌림 진행도 pi 별 사본 플래터 글래스 스펙: 틴트 단계 [step] 반영, [flat](대비 증가)이면 렌즈 제거. */
+internal fun tabCopySpec(step: Int, dark: Boolean, flat: Boolean): (Float) -> GlassSpec? =
+    { pi -> GlassPresets.tabCopy(pi, step, dark).let { if (flat) it.copy(body = it.body.copy(lens = null)) else it } }
 
 private val TabPillLight = Color(0xFFEBEBED)
 private val TabPillDark = Color(0xFF414142)

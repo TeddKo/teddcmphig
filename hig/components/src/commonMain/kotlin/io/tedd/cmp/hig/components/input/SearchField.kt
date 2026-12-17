@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -50,7 +51,9 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import io.tedd.cmp.hig.components.foundation.HigGlassShape
 import io.tedd.cmp.hig.components.foundation.HigIcon
+import io.tedd.cmp.hig.components.foundation.HigGlassTint
 import io.tedd.cmp.hig.components.foundation.HigTheme
+import io.tedd.cmp.hig.components.foundation.LocalHigGlassTint
 import io.tedd.cmp.hig.components.presentation.higPanel
 import io.tedd.cmp.hig.tokens.material.HigMaterial
 import io.tedd.cmp.hig.icons.HigIcons
@@ -77,6 +80,7 @@ internal val SearchFillHeight = 36.dp
  * iOS 26 의 취소는 글자가 아닌 xmark 원형 버튼이라 [cancelLabel] 은 접근성 라벨로만 쓴다(지역화는 호출부).
  *
  * @param onSubmit 키보드 검색 동작(현재 쿼리 그대로 전달).
+ * @param glassTint 검색창 글래스([HigSearchFieldStyle.Glass])에 적용하고 필드 내부 하위 트리에 [LocalHigGlassTint] 로 제공하는 틴트 강도. 글래스가 없는 [HigSearchFieldStyle.Fill] 은 영향이 없다.
  */
 @Composable
 fun HigSearchField(
@@ -89,6 +93,37 @@ fun HigSearchField(
     cancelLabel: String = "Cancel",
     clearLabel: String = "Clear text",
     style: HigSearchFieldStyle = HigSearchFieldStyle.Glass,
+    glassTint: HigGlassTint = HigTheme.glassTint,
+) = CompositionLocalProvider(LocalHigGlassTint provides glassTint) {
+    SearchFieldContent(state, modifier, placeholder, active, onActiveChange, onSubmit, cancelLabel, clearLabel, style)
+}
+
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 인자를 받는 HigSearchField 를 사용", level = DeprecationLevel.HIDDEN)
+@Composable
+fun HigSearchField(
+    state: TextFieldState,
+    modifier: Modifier = Modifier,
+    placeholder: String = "Search",
+    active: Boolean = false,
+    onActiveChange: (Boolean) -> Unit = {},
+    onSubmit: (String) -> Unit = {},
+    cancelLabel: String = "Cancel",
+    clearLabel: String = "Clear text",
+    style: HigSearchFieldStyle = HigSearchFieldStyle.Glass,
+) = HigSearchField(state, modifier, placeholder, active, onActiveChange, onSubmit, cancelLabel, clearLabel, style, HigTheme.glassTint)
+
+@Composable
+private fun SearchFieldContent(
+    state: TextFieldState,
+    modifier: Modifier,
+    placeholder: String,
+    active: Boolean,
+    onActiveChange: (Boolean) -> Unit,
+    onSubmit: (String) -> Unit,
+    cancelLabel: String,
+    clearLabel: String,
+    style: HigSearchFieldStyle,
 ) {
     val colors = HigTheme.colors
     val motion = HigTheme.motion
