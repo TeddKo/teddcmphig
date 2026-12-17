@@ -4,6 +4,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import io.tedd.cmp.hig.components.foundation.HigGlassTint
 import io.tedd.cmp.hig.tokens.a11y.HigAccessibilityOverrides
 import io.tedd.cmp.hig.tokens.a11y.HigContentSize
 import io.tedd.cmp.hig.tokens.color.DynamicColor
@@ -35,6 +36,7 @@ class CatalogSettings(darkOverride: Boolean?, private val onDarkOverride: (Boole
     var forceReduceMotion by mutableStateOf(false)
     var forceIncreaseContrast by mutableStateOf(false)
     var simulateHinge by mutableStateOf(false)
+    var glassTintAmount by mutableStateOf(HigGlassTint.Default.value)
 
     val accent: DynamicColor get() = Accents[accentIndex].second
 

@@ -23,6 +23,7 @@ import io.tedd.cmp.hig.components.foundation.HigTheme
 import io.tedd.cmp.hig.components.foundation.SystemBars
 import io.tedd.cmp.hig.components.navigation.HigNavigationStack
 import io.tedd.cmp.hig.components.navigation.rememberHigNavigationState
+import io.tedd.cmp.hig.tokens.a11y.HigAccessibility
 import io.tedd.cmp.hig.tokens.a11y.rememberHigAccessibility
 import io.tedd.cmp.hig.sample.GOLDEN_SCENES
 import io.tedd.cmp.hig.sample.GoldenScene
@@ -62,13 +63,8 @@ fun CatalogApp(scene: String? = null, variant: String? = null, darkStore: DarkOv
     val window = LocalWindowInfo.current.containerSize
     val hinge = if (settings.simulateHinge) simulatedHinge(window.width.toFloat(), window.height.toFloat(), LocalDensity.current.density) else null
 
-    // 설정(다크·액센트·접근성·RTL)을 반영하려고 진입점 HigTheme 안에서 한 번 더 감싼다.
-    ProvideHigFoldOverride(hinge) { HigTheme(
-        darkTheme = settings.dark,
-        accent = settings.accent,
-        accessibility = accessibility,
-        layoutDirection = if (settings.rtl) LayoutDirection.Rtl else null,
-    ) {
+    // 설정(다크·액센트·접근성·RTL·글래스 틴트 강도)을 반영하려고 진입점 HigTheme 안에서 한 번 더 감싼다.
+    ProvideHigFoldOverride(hinge) { CatalogTheme(settings, accessibility) {
         SystemBars(darkIcons = !settings.dark)
         Box(Modifier.fillMaxSize().background(HigTheme.colors.systemGroupedBackground)) {
             if (scene != null && scene.startsWith("{")) {
@@ -93,6 +89,19 @@ fun CatalogApp(scene: String? = null, variant: String? = null, darkStore: DarkOv
             }
         }
     } }
+}
+
+/** 설정(다크·액센트·접근성·RTL·글래스 틴트 강도)을 [HigTheme] 에 반영하는 카탈로그 테마. */
+@Composable
+internal fun CatalogTheme(settings: CatalogSettings, accessibility: HigAccessibility, content: @Composable () -> Unit) {
+    HigTheme(
+        darkTheme = settings.dark,
+        accent = settings.accent,
+        accessibility = accessibility,
+        layoutDirection = if (settings.rtl) LayoutDirection.Rtl else null,
+        glassTint = catalogGlassTint(settings),
+        content = content,
+    )
 }
 
 /** 윈도우 중앙에 폭 40dp 세로 힌지 division 을 두는 시뮬레이션 상태(px). */
