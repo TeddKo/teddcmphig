@@ -187,7 +187,7 @@ func dumpMetrics(_ win: UIWindow) {
 
 // MARK: scene (frames.json 기록)
 func bgColor(_ n: String) -> UIColor {
-    let t: [String: UIColor] = ["systemBackground": .systemBackground, "systemGroupedBackground": .systemGroupedBackground, "white": .white, "black": .black, "systemGray": .systemGray]
+    let t: [String: UIColor] = ["systemBackground": .systemBackground, "systemGroupedBackground": .systemGroupedBackground, "white": .white, "black": .black, "systemGray": .systemGray, "grey128": UIColor(white: 128.0 / 255, alpha: 1)]
     return t[n] ?? .systemBackground
 }
 var hosts: [UIViewController] = []
@@ -263,6 +263,12 @@ func makeView(_ comp: String, _ p: [String: Any]) -> UIView? {
     case "material":
         let styles: [String: UIBlurEffect.Style] = ["ultraThin": .systemUltraThinMaterial, "thin": .systemThinMaterial, "regular": .systemMaterial, "thick": .systemThickMaterial, "chrome": .systemChromeMaterial]
         return UIVisualEffectView(effect: UIBlurEffect(style: styles[p["style"] as? String ?? "regular"] ?? .systemMaterial))
+    case "glass":
+        let g = UIGlassEffect(style: (p["style"] as? String) == "clear" ? .clear : .regular)
+        if let t = p["tint"] as? [Double], t.count >= 3 { g.tintColor = UIColor(red: t[0], green: t[1], blue: t[2], alpha: t.count > 3 ? t[3] : 1) }
+        let v = UIVisualEffectView(effect: g)
+        v.layer.cornerRadius = CGFloat(p["radius"] as? Double ?? 0); v.layer.cornerCurve = .continuous; v.clipsToBounds = true
+        return v
     case "picker":
         let n = p["components"] as? Int ?? 1
         let v = PickerHost(n); v.selectRow(p["selected"] as? Int ?? 2, inComponent: 0, animated: false)
@@ -349,6 +355,7 @@ final class PatchView: UIView {
         }
     }
 }
+var patchesBehind = false
 func runScene(_ win: UIWindow) {
     if let a = (try? JSONSerialization.jsonObject(with: FileManager.default.contents(atPath: sceneFile) ?? Data()) as? [String: Any])?["appearance"] as? String { win.overrideUserInterfaceStyle = a == "dark" ? .dark : .light }
     guard let d = FileManager.default.contents(atPath: sceneFile), let sc = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else { writeJSON(["error": "scene not readable: \(sceneFile)"], "frames.json"); return }
@@ -356,6 +363,7 @@ func runScene(_ win: UIWindow) {
     root.backgroundColor = bgColor(sc["background"] as? String ?? "systemBackground")
     var views: [(String, UIView)] = []
     var skipped: [String] = []
+    patchesBehind = (sc["elements"] as? [[String: Any]])?.first?["component"] as? String == "patches"
     for e in sc["elements"] as? [[String: Any]] ?? [] {
         let id = e["id"] as? String ?? ""
         guard let comp = e["component"] as? String, let f = e["frame"] as? [Double], f.count == 4,
@@ -642,7 +650,16 @@ class VC: UIViewController {}
     var window: UIWindow?
     func application(_ app: UIApplication, didFinishLaunchingWithOptions o: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         if mode == "motion" || mode == "motion-sheet" || mode == "motion-search" || mode == "search-clear" || mode == "search-cancel" || mode == "motion-presentation" || mode == "motion-tabbar" { installSwizzle() }
-        let w = UIWindow(frame: UIScreen.main.bounds); w.rootViewController = VC(); w.makeKeyAndVisible(); window = w
+        return true
+    }
+}
+/// iOS 27 은 씬 수명주기 미채택 앱을 실행 시 중단하므로 창은 씬에서 만든다.
+@objc(SceneDelegate) class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+    var window: UIWindow?
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
+        guard let ws = scene as? UIWindowScene else { return }
+        let w = UIWindow(windowScene: ws); w.rootViewController = VC(); w.makeKeyAndVisible(); window = w
+        (UIApplication.shared.delegate as? AppDelegate)?.window = w
         DispatchQueue.main.async {
             switch mode {
             case "dump-colors": dumpColors(); exit(0)
@@ -661,6 +678,5 @@ class VC: UIViewController {}
             default: writeJSON(["error": "unknown mode \(mode)"], "error.json"); exit(2)
             }
         }
-        return true
     }
 }

@@ -1,6 +1,6 @@
 # ios-probe
 
-iOS 네이티브 정답 측정 프로브(J §6). UIKit 단일 파일 `Probe.swift`, xcodeproj 없음.
+iOS 네이티브 정답 측정 프로브(J §6). UIKit Swift 소스 여러 개(`Probe.swift` 본체, `NavBarProbe.swift`·`TabBarProbe.swift` 등 항목별 프로브), xcodeproj 없음. `build.sh` 가 `*.swift` 전부를 한 번에 컴파일한다. iOS 27 은 씬 수명주기를 채택하지 않은 앱의 실행을 중단하므로 창은 `SceneDelegate`(`Probe.swift`)에서 만들고, `build.sh` 가 생성하는 `Info.plist` 의 `UIApplicationSceneManifest` 가 이 클래스를 가리킨다(둘 다 필요).
 
 ## 빌드
 
@@ -39,7 +39,25 @@ iOS 네이티브 정답 측정 프로브(J §6). UIKit 단일 파일 `Probe.swif
 
 `hig/tokens` 에 직접 쓰지 않음(W1 이 출력 경로를 지정). `--package` 로 패키지 변경. `DynamicColor`, `HigContentSize`, `HigTextStyle` 은 W1 이 정의. `fit_motion.py`: dampingRatio=c/(2√(km)), Compose stiffness=k/m, SwiftUI response=2π√(m/k).
 
-골든 덤프: `goldens/ios-native/*.json` (iOS 26.5, iPhone 17 Pro 시뮬레이터).
+    python3 tools/fit_tint.py      [--write | --md | --probe-inputs DIR]   # 틴트 강도 표(GlassTintTables.kt) 적합·생성
+    ./gradlew :hig:components:desktopTest --tests 'fit.GlassTintFitProbeTest' -PfitTint=DIR   # 렌더 직접 최소화 재적합 하네스(DIR/opt_out.csv)
+
+`fit_tint.py` 는 `goldens/ios-native/glass_tint_272_fit.json`·`glass_tint_272_detail.json` 을 읽어 `hig/components/.../glass/GlassTintTables.kt` 를 생성한다(`--write`). `--probe-inputs DIR` 가 만든 CSV 를 `-PfitTint=DIR` 하네스에 넘기면 흰·검정 고정점 제약 아래 앵커별 밝기 아핀 k 를 우리 렌더에서 다시 구한다. 하네스는 `-PfitTint` 없이는 건너뛴다. 입력 스키마·적합 방법은 `tools/fit_tint.py` 머리말.
+
+골든 덤프: `goldens/ios-native/*.json` (iOS 26.5, iPhone 17 Pro 시뮬레이터). 예외: `goldens/ios-native/glass_tint_272*.json`(`glass_tint_272.json`·`_detail.json`·`_fit.json`, `_rects.txt`, `glass_tint_272.md`)은 iOS 27.2(24B8117) 시뮬레이터 실측이다.
+
+## 틴트 강도 캡처 (iOS 27.2)
+
+Liquid Glass 틴트 강도 슬라이더는 사용자 기본값 `com.apple.UIKit UIViewGlassTintAmount`(0..1, 기본 0.5)다. 시뮬레이터에 쓰고 앱을 다시 띄워 캡처한다.
+
+    xcrun simctl spawn $D defaults write com.apple.UIKit UIViewGlassTintAmount -float 0.25     # 0, 0.25, 0.5, 0.75, 1
+    xcrun simctl ui $D appearance light                                                         # light|dark
+    xcrun simctl launch --terminate-running-process $D io.tedd.cmp.hig.probe -mode scene -out <절대경로> -scene tools/ios-probe/scenes/glass.tint.light.json
+    sleep 3.5; xcrun simctl io $D screenshot <out>.png                                          # 3x
+
+- 장면: 첫 요소가 `patches`(402x874 무늬 배경, 4행 패치 3/3/2/3열)인 `scenes/*.patches.json`, 글래스 장면 `glass.{regular,clear,tint}.{light,dark}.json`·`glass.disc.*`(단색 black/grey128/white 배경). `glass` 컴포넌트는 `style`·`tint`·`radius` 를 받는다.
+- 패치 장면은 UIKit 컨테이너 배경을 투명하게 해 패치가 글래스 뒤에 비친다.
+- 캡처가 끝나면 `defaults write ... UIViewGlassTintAmount -float 0.5` 로 복원한다(접근성 설정을 바꿨다면 함께).
 
 ## 내비게이션 바 장면 (W5.1)
 

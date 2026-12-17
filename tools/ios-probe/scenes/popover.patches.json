@@ -1,0 +1,1 @@
+{"id":"popover.patches","canvas":{"w":402,"h":874},"density":3,"background":"systemGroupedBackground","elements":[{"id":"patches","kind":"backdrop","component":"patches","frame":[0,0,402,874],"text":false},{"id":"popover","kind":"popover","component":"swiftui-popover","params":{"content":"The arrow points to the anchor.","edge":"top"},"frame":[0,0,402,874],"text":false}]}

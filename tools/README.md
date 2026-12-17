@@ -43,11 +43,11 @@ iOS 26 Liquid Glass 골든(`goldens/ios/`, 402x874pt @3x) 대비 검증 도구. 
 같은 장면의 우리 렌더 대 SwiftUI 프로브 렌더. 이미지는 `canvas*density` 크기로 최근접 정렬. 예: `tools/examples/scene_main.json`.
 **scene json 단일 스키마** (이 절이 정본; golden_compare.py 와 ios-probe 가 같은 파일을 읽는다):
 
-    {"id", "canvas":{"w","h"}(pt), "density", "background"(선택, probe 전용: systemBackground|systemGroupedBackground|white|black|systemGray),
+    {"id", "canvas":{"w","h"}(pt), "density", "background"(선택, probe 전용: systemBackground|systemGroupedBackground|white|black|systemGray|grey128(= 128/255 회색)),
      "elements":[{"id", "kind", "frame":[x,y,w,h](pt), "text":bool, "textFrames":[[x,y,w,h]..](선택), "fillPoint":[x,y](선택),
                   "component"(선택, probe 가 렌더할 UIKit 컴포넌트), "params"(선택)}]}
 
-- `kind`: 자유 라벨(비교 리포트용). `component`: toggle(`checked`), slider(`value`), stepper, segmented(`items`,`selected`), progress(`value`), button(`style`: glass|prominentGlass|filled, `title`), label(`text`), shape(`radius`,`curve`: continuous|circular, 검정 채움), swiftui-shape(동일 params, SwiftUI RoundedRectangle). `component` 없는 요소는 probe 가 건너뛴다(`skipped`).
+- `kind`: 자유 라벨(비교 리포트용). `component`: toggle(`checked`), slider(`value`), stepper, segmented(`items`,`selected`), progress(`value`), button(`style`: glass|prominentGlass|filled, `title`), label(`text`), glass(`style`: regular|clear, `tint`: [r,g,b(,a)] 0..1, `radius` pt — `UIGlassEffect` 를 `UIVisualEffectView` 로 렌더, 연속 곡선 모서리), shape(`radius`,`curve`: continuous|circular, 검정 채움), swiftui-shape(동일 params, SwiftUI RoundedRectangle). `component` 없는 요소는 probe 가 건너뛴다(`skipped`). 첫 요소가 `patches`(무늬 배경, `scenes/*.patches.json`)면 probe 가 UIKit 컨테이너(내비게이션·탭 바 컨트롤러, 루트 뷰, 테이블)의 배경색을 `.clear` 로 바꿔 패치가 글래스 뒤로 비치게 한다(`Probe.swift` 의 전역 `patchesBehind`, `NavBarProbe.swift`·`TabBarProbe.swift` 에서 사용).
 - ios-probe `-mode scene -scene <json>` 출력 `frames.json` = 같은 스키마의 부분집합 `{id, canvas, density, elements:[{id, frame:[x,y,w,h], intrinsic:[w,h]}], skipped:[id..]}` (윈도 좌표 pt, 요소 id 기준).
 - `golden_compare.py ... --frames frames.json`: 같은 id 요소의 `frame` 을 probe 측정값으로 덮어쓴다.
 
