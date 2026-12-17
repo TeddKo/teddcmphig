@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import io.tedd.cmp.hig.components.foundation.HigGlassTint
 import io.tedd.cmp.hig.components.foundation.HigText
 import io.tedd.cmp.hig.components.foundation.HigTheme
 import io.tedd.cmp.hig.components.list.HigList
@@ -31,14 +32,17 @@ import io.tedd.cmp.hig.components.list.HigListRow
 import io.tedd.cmp.hig.components.list.HigSectionScope
 import io.tedd.cmp.hig.components.list.RowAccessory
 import io.tedd.cmp.hig.components.selection.HigSegmentedControl
+import io.tedd.cmp.hig.components.selection.HigSlider
+import kotlin.math.roundToInt
 import io.tedd.cmp.hig.tokens.a11y.HigContentSize
 import io.tedd.cmp.hig.tokens.type.HigTextStyle
 
-/** 전역 설정: 다크, RTL, Dynamic Type 12단, 액센트 5색, 투명도·모션·대비 강제. 홈과 같은 [HigList] 섹션 형식. */
+/** 전역 설정: 다크, RTL, Dynamic Type 12단, 액센트 5색, Liquid Glass 틴트 강도, 투명도·모션·대비 강제. 홈과 같은 [HigList] 섹션 형식. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(settings: CatalogSettings, onBack: () -> Unit) {
     val c = HigTheme.colors
+    val tintAmount = settings.glassTintAmount ?: when (val t = HigTheme.glassTint) { is HigGlassTint.Amount -> t.value }
     Column(Modifier.fillMaxSize()) {
         CatalogHeader("Settings", onBack)
         HigList(Modifier.fillMaxWidth().weight(1f)) {
@@ -72,6 +76,9 @@ fun SettingsScreen(settings: CatalogSettings, onBack: () -> Unit) {
                     }
                 }
             }
+            section("Liquid Glass tint ${glassTintPercent(tintAmount)}%") {
+                row { HigSlider(tintAmount, { settings.glassTintAmount = it }, Modifier.fillMaxWidth().padding(12.dp), steps = GlassTintSliderSteps) }
+            }
             section("Foldable") {
                 switchRow("Simulate hinge", settings.simulateHinge) { settings.simulateHinge = it }
             }
@@ -96,3 +103,9 @@ private fun Chip(label: String, selected: Boolean, onClick: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) { HigText(label, style = HigTextStyle.Subheadline, color = if (selected) Color.White else c.label, maxLines = 1) }
 }
+
+/** 틴트 슬라이더 내부 정지점 수(0~1 을 0.05 단위 21점으로 나누는 값). */
+internal const val GlassTintSliderSteps = 19
+
+/** 실제 적용되는 0.05 단위 강도의 백분율 표기. */
+internal fun glassTintPercent(amount: Float): Int = (amount * 20).roundToInt() * 5
