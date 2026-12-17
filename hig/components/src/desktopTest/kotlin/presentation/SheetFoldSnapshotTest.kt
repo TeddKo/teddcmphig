@@ -52,7 +52,7 @@ class SheetFoldSnapshotTest {
 
     private fun render(id: String, detent: SheetDetent, dir: LayoutDirection?) {
         snapshot("fold-sheet-$id", DpSize(820.dp, 1180.dp), density = 2f, warmupFrames = 25) {
-            ProvideHigFoldOverride(fold) { HigTheme(fontFamily = SnapshotInter, layoutDirection = dir) { Scene(detent) } }
+            ProvideHigFoldOverride(fold) { HigTheme(darkTheme = false, fontFamily = SnapshotInter, layoutDirection = dir) { Scene(detent) } }
         }
     }
 
