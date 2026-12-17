@@ -35,6 +35,8 @@ class CatalogSettings(darkOverride: Boolean?, private val onDarkOverride: (Boole
     var forceReduceMotion by mutableStateOf(false)
     var forceIncreaseContrast by mutableStateOf(false)
     var simulateHinge by mutableStateOf(false)
+    /** 앱 안에서 고른 틴트 강도. null 이면 바깥 테마 강도(기본 [io.tedd.cmp.hig.components.foundation.rememberSystemGlassTint])를 따른다. */
+    var glassTintAmount by mutableStateOf<Float?>(null)
 
     val accent: DynamicColor get() = Accents[accentIndex].second
 
