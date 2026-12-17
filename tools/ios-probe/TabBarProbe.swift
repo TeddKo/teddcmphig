@@ -9,6 +9,7 @@ import UIKit
 
 final class ProbeTable: UITableViewController {
     static var rows = 60
+    override func viewDidLoad() { super.viewDidLoad(); if patchesBehind { tableView.backgroundColor = .clear } }
     override func numberOfSections(in t: UITableView) -> Int { 1 }
     override func tableView(_ t: UITableView, numberOfRowsInSection s: Int) -> Int { ProbeTable.rows }
     override func tableView(_ t: UITableView, cellForRowAt i: IndexPath) -> UITableViewCell {
@@ -47,6 +48,7 @@ final class TabBarHost: UIView {
         }
         if search { items.append(UISearchTab { _ in let vc = ProbeTable(style: .plain); vc.title = "Search"; return vc }) }
         tbc.tabs = items
+        if patchesBehind { tbc.view.backgroundColor = .clear }
         if minimize { tbc.tabBarMinimizeBehavior = .onScrollDown }
         tbc.selectedTab = selected < items.count ? items[selected] : items.last
         if let parent = (UIApplication.shared.delegate as? AppDelegate)?.window?.rootViewController {
@@ -80,6 +82,7 @@ final class ToolbarHost: UIView {
         vc.toolbarItems = [share, .flexibleSpace(), label, .flexibleSpace(), del]
         nav = UINavigationController(rootViewController: vc)
         nav.setToolbarHidden(false, animated: false)
+        if patchesBehind { nav.view.backgroundColor = .clear }
         super.init(frame: .zero)
         if let parent = (UIApplication.shared.delegate as? AppDelegate)?.window?.rootViewController {
             parent.addChild(nav); nav.view.frame = bounds; nav.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]; addSubview(nav.view); nav.didMove(toParent: parent)

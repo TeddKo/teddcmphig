@@ -7,6 +7,7 @@ import UIKit
 // 장면 프레임은 윈도 좌표, 상태바 62pt 는 시뮬레이터 실제값.
 
 final class NavBarTable: UITableViewController {
+    override func viewDidLoad() { super.viewDidLoad(); if patchesBehind { tableView.backgroundColor = .clear } }
     override func numberOfSections(in t: UITableView) -> Int { 1 }
     override func tableView(_ t: UITableView, numberOfRowsInSection s: Int) -> Int { 40 }
     override func tableView(_ t: UITableView, cellForRowAt i: IndexPath) -> UITableViewCell {
@@ -37,6 +38,7 @@ final class NavBarHost: UIView {
         let root = UIViewController(); root.title = "Back"; root.view.backgroundColor = .systemBackground
         nav = UINavigationController(rootViewController: root)
         nav.navigationBar.prefersLargeTitles = true
+        if patchesBehind { nav.view.backgroundColor = .clear; root.view.backgroundColor = .clear }
         super.init(frame: .zero)
         table.title = title
         table.navigationItem.largeTitleDisplayMode = .always

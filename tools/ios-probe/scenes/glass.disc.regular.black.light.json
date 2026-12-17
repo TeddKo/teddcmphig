@@ -1,0 +1,1 @@
+{"id":"glass.disc.regular.black.light","canvas":{"w":402,"h":874},"density":3,"background":"black","appearance":"light","elements":[{"id":"glass","kind":"glass","component":"glass","params":{"style":"regular","radius":100},"frame":[101,337,200,200],"text":false}]}
