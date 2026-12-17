@@ -10,8 +10,8 @@ android {
         applicationId = "io.tedd.cmp.hig.sample"
         minSdk = libs.versions.min.sdk.get().toInt()
         targetSdk = libs.versions.compile.sdk.get().toInt()
-        versionCode = 6
-        versionName = "0.2.4"
+        versionCode = 7
+        versionName = "0.3.0"
     }
     buildTypes {
         create("benchmark") {
