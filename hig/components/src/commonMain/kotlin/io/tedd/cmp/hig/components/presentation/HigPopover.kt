@@ -1,6 +1,9 @@
 package io.tedd.cmp.hig.components.presentation
 
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.runtime.CompositionLocalProvider
+import io.tedd.cmp.hig.components.foundation.LocalHigGlassTint
+import io.tedd.cmp.hig.components.foundation.HigGlassTint
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.WindowInsets
 import io.tedd.cmp.hig.components.foundation.HigAnchor
@@ -64,6 +67,7 @@ private val PopoverShadow = Color.Black.copy(alpha = 0.15f)
  * [arrowEdge] 는 상자가 앵커의 어느 쪽에 놓이는지를 정한다([PopoverEdge.Top] = 앵커 아래). 자리가 없으면 반대편으로 뒤집고 화면 안으로 민다.
  * 콤팩트 폭(< 600dp)에서는 [compactAdaptation] = Sheet 면 [HigSheet](detent medium/large)로 적응한다(HIG).
  * 바깥 탭/뒤로가기/Esc = [onDismissRequest]. [content] 둘레에는 iOS 와 같이 13.5dp 안쪽 여백이 더해진다(콘텐츠 자체 여백은 호출 측).
+ * [glassTint] 는 팝오버 글래스 면에 적용되고 [content] 하위 트리에 [LocalHigGlassTint] 로 제공된다.
  */
 @Composable
 fun HigPopover(
@@ -74,6 +78,35 @@ fun HigPopover(
     arrowEdge: PopoverEdge = PopoverEdge.Top,
     width: Dp = Dp.Unspecified,
     compactAdaptation: PopoverCompactAdaptation = PopoverCompactAdaptation.Sheet,
+    glassTint: HigGlassTint = HigTheme.glassTint,
+    content: @Composable () -> Unit,
+) = CompositionLocalProvider(LocalHigGlassTint provides glassTint) {
+    PopoverHost(visible, onDismissRequest, anchor, modifier, arrowEdge, width, compactAdaptation, content)
+}
+
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 인자를 받는 HigPopover 를 사용", level = DeprecationLevel.HIDDEN)
+@Composable
+fun HigPopover(
+    visible: Boolean,
+    onDismissRequest: () -> Unit,
+    anchor: HigAnchor,
+    modifier: Modifier = Modifier,
+    arrowEdge: PopoverEdge = PopoverEdge.Top,
+    width: Dp = Dp.Unspecified,
+    compactAdaptation: PopoverCompactAdaptation = PopoverCompactAdaptation.Sheet,
+    content: @Composable () -> Unit,
+) = HigPopover(visible, onDismissRequest, anchor, modifier, arrowEdge, width, compactAdaptation, HigTheme.glassTint, content)
+
+@Composable
+private fun PopoverHost(
+    visible: Boolean,
+    onDismissRequest: () -> Unit,
+    anchor: HigAnchor,
+    modifier: Modifier,
+    arrowEdge: PopoverEdge,
+    width: Dp,
+    compactAdaptation: PopoverCompactAdaptation,
     content: @Composable () -> Unit,
 ) {
     val inset: @Composable () -> Unit = { Box(Modifier.padding(PopoverMetrics.ContentInset.dp)) { content() } }

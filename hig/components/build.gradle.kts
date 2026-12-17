@@ -22,6 +22,9 @@ kotlin {
             implementation(compose.desktop.currentOs)
             implementation("org.jetbrains.compose.ui:ui-test:${libs.versions.compose.get()}")
         }
+        getByName("iosTest").dependencies {
+            implementation("org.jetbrains.compose.ui:ui-test:${libs.versions.compose.get()}")
+        }
         getByName("androidHostTest") {
             kotlin.srcDir("src/androidDeviceTest/kotlin/glassshot")
             dependencies {
@@ -55,6 +58,7 @@ tasks.withType<Test>().configureEach {
     }
     if (name == "desktopTest") {
         systemProperty("hig.goldenDir", rootProject.file("goldens/desktop").absolutePath)
+        providers.gradleProperty("fitTint").orNull?.let { systemProperty("fitTint", it) }
         systemProperty("hig.recordGoldens", providers.gradleProperty("recordGoldens").isPresent.toString())
         systemProperty("hig.reportDir", layout.buildDirectory.dir("snapshot-reports").get().asFile.absolutePath)
         outputs.upToDateWhen { false }

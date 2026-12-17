@@ -76,6 +76,7 @@ internal val LocalHigPull = staticCompositionLocalOf<HigPullState?> { null }
  * 바 슬롯에는 글래스 소스 G1(콘텐츠가 소스)이 주어지고, 콘텐츠 안 `HigList`/`HigScrollColumn` 이 스크롤 상태를 등록한다.
  * 위쪽 바는 자기 상태 바 인셋을 스스로 포함하고(예: `HigNavigationBar(windowInsets = ...)`), [contentWindowInsets] 는 좌우와 아래쪽
  * (하단 바 아래 여백)에 적용된다. 위/아래 바 뒤에는 콘텐츠가 바 아래로 들어왔을 때만 스크롤 에지 띠가 나타난다(뷰당 위·아래 각 1개).
+ * [glassTint] 는 [topBar]·[bottomBar]·[floatingButton]·[content] 하위 트리 전체에 [LocalHigGlassTint] 로 제공되는 틴트 강도.
  */
 @Composable
 fun HigScaffold(
@@ -86,6 +87,7 @@ fun HigScaffold(
     floatingButtonPosition: FabPosition = FabPosition.End,
     background: Color = HigTheme.colors.systemBackground,
     contentWindowInsets: WindowInsets = WindowInsets.safeDrawing,
+    glassTint: HigGlassTint = HigTheme.glassTint,
     content: @Composable (PaddingValues) -> Unit,
 ) {
     val reporter = remember { HigScrollReporter() }
@@ -106,7 +108,7 @@ fun HigScaffold(
     )
     val density = LocalDensity.current
     val dir = LocalLayoutDirection.current
-    CompositionLocalProvider(LocalScrollReporter provides reporter, LocalHigPull provides pull, LocalHigBackground provides background) {
+    CompositionLocalProvider(LocalScrollReporter provides reporter, LocalHigPull provides pull, LocalHigBackground provides background, LocalHigGlassTint provides glassTint) {
         SubcomposeLayout(modifier.fillMaxSize().nestedScroll(pull.connection)) { constraints ->
             val w = constraints.maxWidth
             val h = constraints.maxHeight
@@ -175,3 +177,17 @@ fun HigScaffold(
         }
     }
 }
+
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 인자를 받는 HigScaffold 를 사용", level = DeprecationLevel.HIDDEN)
+@Composable
+fun HigScaffold(
+    modifier: Modifier = Modifier,
+    topBar: @Composable () -> Unit = {},
+    bottomBar: @Composable () -> Unit = {},
+    floatingButton: @Composable () -> Unit = {},
+    floatingButtonPosition: FabPosition = FabPosition.End,
+    background: Color = HigTheme.colors.systemBackground,
+    contentWindowInsets: WindowInsets = WindowInsets.safeDrawing,
+    content: @Composable (PaddingValues) -> Unit,
+) = HigScaffold(modifier, topBar, bottomBar, floatingButton, floatingButtonPosition, background, contentWindowInsets, HigTheme.glassTint, content)

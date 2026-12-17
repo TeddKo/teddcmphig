@@ -53,6 +53,8 @@ import io.tedd.cmp.hig.components.foundation.HigTheme
 import io.tedd.cmp.hig.components.foundation.LocalHigPull
 import io.tedd.cmp.hig.components.foundation.LocalOverlayHost
 import io.tedd.cmp.hig.components.foundation.LocalScrollReporter
+import io.tedd.cmp.hig.components.foundation.HigGlassTint
+import io.tedd.cmp.hig.components.foundation.LocalHigGlassTint
 import io.tedd.cmp.hig.components.foundation.higGlass
 import io.tedd.cmp.hig.icons.HigGlyph
 import io.tedd.cmp.hig.icons.SymbolWeight
@@ -72,6 +74,7 @@ enum class TitleDisplayMode { Large, Inline, Automatic }
  * 창 가장자리 세로 띠에 위에서부터 쌓고(뒤로 버튼 먼저), 제목은 인라인으로 앞쪽 정렬한다.
  *
  * @param windowInsets 상태 바 영역(바 높이에 포함).
+ * @param glassTint 리딩/트레일링 글래스 그룹에 적용하고 [leading]·[trailing]·[searchField] 하위 트리 전체에 [LocalHigGlassTint] 로 제공하는 틴트 강도.
  */
 @Composable
 fun HigNavigationBar(
@@ -83,6 +86,35 @@ fun HigNavigationBar(
     trailing: (@Composable RowScope.() -> Unit)? = null,
     searchField: (@Composable () -> Unit)? = null,
     windowInsets: WindowInsets = WindowInsets.statusBars,
+    glassTint: HigGlassTint = HigTheme.glassTint,
+) = CompositionLocalProvider(LocalHigGlassTint provides glassTint) {
+    NavigationBarContent(title, modifier, displayMode, subtitle, leading, trailing, searchField, windowInsets)
+}
+
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 인자를 받는 HigNavigationBar 를 사용", level = DeprecationLevel.HIDDEN)
+@Composable
+fun HigNavigationBar(
+    title: String,
+    modifier: Modifier = Modifier,
+    displayMode: TitleDisplayMode = TitleDisplayMode.Automatic,
+    subtitle: String? = null,
+    leading: (@Composable RowScope.() -> Unit)? = null,
+    trailing: (@Composable RowScope.() -> Unit)? = null,
+    searchField: (@Composable () -> Unit)? = null,
+    windowInsets: WindowInsets = WindowInsets.statusBars,
+) = HigNavigationBar(title, modifier, displayMode, subtitle, leading, trailing, searchField, windowInsets, HigTheme.glassTint)
+
+@Composable
+private fun NavigationBarContent(
+    title: String,
+    modifier: Modifier,
+    displayMode: TitleDisplayMode,
+    subtitle: String?,
+    leading: (@Composable RowScope.() -> Unit)?,
+    trailing: (@Composable RowScope.() -> Unit)?,
+    searchField: (@Composable () -> Unit)?,
+    windowInsets: WindowInsets,
 ) {
     val large = displayMode != TitleDisplayMode.Inline
     val reporter = LocalScrollReporter.current
@@ -157,18 +189,29 @@ fun HigNavigationBar(
     }
 }
 
-/** 한 그룹 = 글래스 캡슐 하나(버튼이 여럿이면 캡슐 안에 나란히, 하나면 44dp 원). 그룹은 바당 3개 이하 권고. */
+/**
+ * 한 그룹 = 글래스 캡슐 하나(버튼이 여럿이면 캡슐 안에 나란히, 하나면 44dp 원). 그룹은 바당 3개 이하 권고.
+ * [glassTint] 는 그룹 글래스 캡슐에 적용되고 [content] 하위 트리에 [LocalHigGlassTint] 로 제공된다.
+ */
 @Composable
-fun HigNavBarGroup(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
+fun HigNavBarGroup(modifier: Modifier = Modifier, glassTint: HigGlassTint = HigTheme.glassTint, content: @Composable RowScope.() -> Unit) {
     if (LocalNavBarVertical.current) {
-        VerticalStack(modifier.width(NavBarMetrics.ButtonSize.dp).higGlass(HigGlassShape.Capsule), 0.dp, content)
+        VerticalStack(modifier.width(NavBarMetrics.ButtonSize.dp).higGlass(HigGlassShape.Capsule, glassTint = glassTint), 0.dp) {
+            CompositionLocalProvider(LocalHigGlassTint provides glassTint) { content() }
+        }
         return
     }
     Row(
-        modifier.height(NavBarMetrics.ButtonSize.dp).higGlass(HigGlassShape.Capsule),
-        verticalAlignment = Alignment.CenterVertically, content = content,
+        modifier.height(NavBarMetrics.ButtonSize.dp).higGlass(HigGlassShape.Capsule, glassTint = glassTint),
+        verticalAlignment = Alignment.CenterVertically, content = { CompositionLocalProvider(LocalHigGlassTint provides glassTint) { content() } },
     )
 }
+
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 인자를 받는 HigNavBarGroup 을 사용", level = DeprecationLevel.HIDDEN)
+@Composable
+fun HigNavBarGroup(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) =
+    HigNavBarGroup(modifier, HigTheme.glassTint, content)
 
 /** [HigNavBarGroup] 안의 44dp 아이콘 버튼(글래스 없음). [contentDescription] 필수. */
 @Composable
@@ -182,7 +225,7 @@ fun HigNavBarButton(icon: HigGlyph, contentDescription: String, onClick: () -> U
 }
 
 /** 세로 띠 안인지. true 면 [HigNavBarGroup] 이 캡슐을 세로로 쌓는다. */
-private val LocalNavBarVertical = staticCompositionLocalOf { false }
+internal val LocalNavBarVertical = staticCompositionLocalOf { false }
 
 /** [RowScope] 슬롯의 직계 자식을 가로 가운데 정렬로 위에서부터 [spacing] 간격으로 쌓는다. 스코프는 빈 Row 에서 얻는다(상태 없는 싱글턴). */
 @Composable

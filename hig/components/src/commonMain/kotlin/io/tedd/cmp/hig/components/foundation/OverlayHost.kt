@@ -53,6 +53,7 @@ internal class OverlayEntry {
     var scrim by mutableStateOf<ScrimSpec?>(null)
     var dismissOnScrimTap by mutableStateOf(true)
     var imePadding by mutableStateOf(true)
+    var glassTint by mutableStateOf<HigGlassTint>(HigGlassTint.Default)
     var onDismissRequest by mutableStateOf({})
     var content by mutableStateOf<@Composable OverlayScope.() -> Unit>({})
 }
@@ -77,6 +78,7 @@ class HigOverlayHost internal constructor() {
 }
 
 internal class RootLayerEntry {
+    var glassTint by mutableStateOf<HigGlassTint>(HigGlassTint.Default)
     var content by mutableStateOf<@Composable () -> Unit>({})
     var refresh by mutableIntStateOf(0)
 }
@@ -92,7 +94,7 @@ val LocalOverlayHost = staticCompositionLocalOf<HigOverlayHost?> { null }
 /**
  * [visible] 동안 오버레이를 등록한다. 스크림 탭/뒤로가기/Esc 는 최상단 항목의 [onDismissRequest] 만 호출.
  * 등록 해제는 즉시이므로 퇴장 애니메이션이 필요한 컴포넌트는 애니메이션이 끝난 뒤 [visible] 을 내린다.
- * 내용은 [HigTheme] 의 엘리베이티드 색과 오버레이 백드롭을 받는다.
+ * 내용은 [HigTheme] 의 엘리베이티드 색과 오버레이 백드롭을 받고, 호출 측의 [LocalHigGlassTint] 를 단계로 정규화해 이어받는다(호스트가 값을 잡아 다시 제공하며, 같은 단계 안의 값 변화는 재구성을 일으키지 않는다).
  */
 @Composable
 fun HigOverlay(
@@ -105,7 +107,9 @@ fun HigOverlay(
 ) {
     val host = checkNotNull(LocalOverlayHost.current) { "HigOverlay 는 HigTheme 안에서만 쓸 수 있다" }
     val entry = remember { OverlayEntry() }
+    val glassTint = HigGlassTint.Amount(LocalHigGlassTint.current.step / GlassTintSteps.toFloat())
     SideEffect {
+        entry.glassTint = glassTint
         entry.scrim = scrim
         entry.dismissOnScrimTap = dismissOnScrimTap
         entry.imePadding = imePadding
@@ -120,6 +124,7 @@ fun HigOverlay(
 
 /**
  * [visible] 동안 창 전체 크기의 비모달 레이어에 [content] 를 그린다(스크림·접근성 차단·터치 가로채기 없음).
+ * 호출 측의 [LocalHigGlassTint] 는 [HigOverlay] 와 같이 단계로 정규화해 이어받으며, 호스트 수준에서 그려지는 [content] 에 다시 제공한다.
  * 레이어 노드가 창 전체를 덮으므로 앱 패딩 밖(시스템 인셋 영역)의 콘텐츠도 터치를 받는다. [HigTheme] 밖이면 아무것도 하지 않는다.
  */
 @Composable
@@ -127,7 +132,8 @@ fun HigOverlay(
 internal fun HigRootLayer(visible: Boolean, content: @Composable () -> Unit) {
     val host = LocalOverlayHost.current ?: return
     val entry = remember { RootLayerEntry() }
-    SideEffect { entry.content = content; entry.refresh++ }
+    val glassTint = HigGlassTint.Amount(LocalHigGlassTint.current.step / GlassTintSteps.toFloat())
+    SideEffect { entry.glassTint = glassTint; entry.content = content; entry.refresh++ }
     DisposableEffect(visible, host) {
         if (visible) host.layers += entry
         onDispose { host.layers -= entry }
@@ -137,7 +143,7 @@ internal fun HigRootLayer(visible: Boolean, content: @Composable () -> Unit) {
 @Composable
 internal fun RootLayers(host: HigOverlayHost, source: GlassSource) {
     CompositionLocalProvider(LocalGlassSource provides source) {
-        for (entry in host.layers.toList()) key(entry) { Box(Modifier.fillMaxSize()) { CompositionLocalProvider(LocalRootLayerRefresh provides entry.refresh) { entry.content() } } }
+        for (entry in host.layers.toList()) key(entry) { Box(Modifier.fillMaxSize()) { CompositionLocalProvider(LocalRootLayerRefresh provides entry.refresh, LocalHigGlassTint provides entry.glassTint) { entry.content() } } }
     }
 }
 
@@ -178,7 +184,7 @@ internal fun OverlayLayer(host: HigOverlayHost, source: GlassSource) {
                             detectTapGestures { if (top && entry.dismissOnScrimTap) entry.onDismissRequest() }
                         },
                 )
-                entry.content(OverlayScopeImpl(this, top))
+                CompositionLocalProvider(LocalHigGlassTint provides entry.glassTint) { entry.content(OverlayScopeImpl(this, top)) }
             }
         }
     }
