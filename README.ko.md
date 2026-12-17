@@ -60,7 +60,7 @@
 
 ## 설치
 
-아티팩트는 Maven Central 의 `io.github.teddko` 그룹으로 배포됩니다(버전 `0.2.4`, 배포 상태는 [릴리스](#릴리스) 참고).
+아티팩트는 Maven Central 의 `io.github.teddko` 그룹으로 배포됩니다(버전 `0.3.0`, 배포 상태는 [릴리스](#릴리스) 참고).
 
 | 아티팩트 | 내용 | 패키지 |
 |---|---|---|
@@ -75,7 +75,7 @@
 
 ```toml
 [versions]
-teddcmphig = "0.2.4"
+teddcmphig = "0.3.0"
 
 [libraries]
 teddcmphig-components = { module = "io.github.teddko:hig-components", version.ref = "teddcmphig" }
@@ -97,7 +97,7 @@ kotlin {
 
 ```kotlin
 commonMain.dependencies {
-    implementation("io.github.teddko:hig-components:0.2.4")
+    implementation("io.github.teddko:hig-components:0.3.0")
 }
 ```
 
@@ -165,6 +165,20 @@ if (shown) {
     HigSheet(state, onDismissRequest = { shown = false }) {
         HigText("Sheet content")
     }
+}
+```
+
+### 글래스 틴트 강도
+
+`HigGlassTint` 는 iOS 27 의 틴트 강도 슬라이더처럼 글래스의 농도를 정합니다. `Clear`(0)는 투명하고 `Default`(0.5)는 기본 모습이며 `Tinted`(1)가 가장 진합니다. `HigTheme` 의 기본값은 iOS 에서 시스템 슬라이더 값(시뮬레이터에서 확인, 실기기 미확인)을, 그 밖의 플랫폼에서는 `Default` 를 따릅니다. `HigTheme` 로 하위 전체에, 컴포넌트의 `glassTint` 파라미터로 개별 컴포넌트에 적용합니다. `HigGlassTint.Amount` 로 0~1 사이 값을 쓸 수 있고, 값은 0.05 단위로 양자화됩니다.
+
+```kotlin
+import io.tedd.cmp.hig.components.action.HigButtonStyle
+import io.tedd.cmp.hig.components.foundation.HigGlassTint
+
+HigTheme(glassTint = HigGlassTint.Amount(0.8f)) {
+    HigButton("Continue", onClick = {}, style = HigButtonStyle.Glass)                             // 0.8
+    HigButton("Skip", onClick = {}, style = HigButtonStyle.Glass, glassTint = HigGlassTint.Clear) // 테마 값을 덮어씀
 }
 ```
 
