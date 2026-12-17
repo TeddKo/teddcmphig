@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import io.tedd.cmp.hig.glass.model.GlassSpec
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -29,6 +30,7 @@ import io.tedd.cmp.hig.glass.source.GlassSource
 import io.tedd.cmp.hig.glass.source.glassSource
 import io.tedd.cmp.hig.glass.source.rememberGlassSource
 import io.tedd.cmp.hig.components.glass.GlassPresets
+import io.tedd.cmp.hig.components.glass.GlassTintTables
 import io.tedd.cmp.hig.tokens.material.HigMaterial
 import io.tedd.cmp.hig.tokens.material.HigMaterials
 
@@ -77,24 +79,35 @@ internal fun rememberLocalGlassSources(): GlassSources? =
 internal fun surfaceFill(color: Color): (DrawScope.() -> Unit)? =
     if (color.alpha <= 0f) null else ({ drawRect(color) })
 
-/** 버튼 틴트 면: 틴트를 Hue 혼합으로 얹은 뒤 알파 0.75 로 한 번 더 덮는다(F17 버튼). */
-internal fun tintSurface(tint: Color): DrawScope.() -> Unit = {
+/** 버튼 틴트 면: 틴트를 Hue 혼합으로 얹은 뒤 알파 [alpha]로 한 번 더 덮는다(F17 버튼). */
+internal fun tintSurface(tint: Color, alpha: Float): DrawScope.() -> Unit = {
     drawRect(tint, blendMode = BlendMode.Hue)
-    drawRect(tint, alpha = 0.75f)
+    drawRect(tint, alpha = alpha)
 }
 
 /**
  * 글래스 면. 해석 순서: (1) 투명도 줄이기 -> 불투명 머티리얼 단색 (2) [LocalGlassSource] 가 null -> 같은 불투명 폴백
  * (3) 그 외 엔진 글래스(F17 버튼 프리셋). 대비 증가면 1dp 윤곽선을 더한다.
+ * [glassTint] 는 이 면에만 적용되며(하위 트리에 [LocalHigGlassTint] 를 제공하지 않음) 기본값은 [HigTheme.glassTint].
  */
 @Composable
 fun Modifier.higGlass(
     shape: HigGlassShape,
     material: HigGlassMaterial = HigGlassMaterial.Regular,
     tint: Color? = null,
-): Modifier = higGlassSurface(shape, material, tint, null, null)
+    glassTint: HigGlassTint = HigTheme.glassTint,
+): Modifier = higGlassSurface(shape, material, tint, null, null, glassTint = glassTint)
 
-/** [higGlass] 에 눌림 배율([layerBlock])과 눌림 광([glow], `surface` 끝 = 내용 아래), 면색([surfaceColor], 기본 투명)을 더한 구현. */
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 인자를 받는 higGlass 를 사용", level = DeprecationLevel.HIDDEN)
+@Composable
+fun Modifier.higGlass(
+    shape: HigGlassShape,
+    material: HigGlassMaterial = HigGlassMaterial.Regular,
+    tint: Color? = null,
+): Modifier = higGlass(shape, material, tint, HigTheme.glassTint)
+
+/** [higGlass] 에 눌림 배율([layerBlock])과 눌림 광([glow], `surface` 끝 = 내용 아래), 면색([surfaceColor], 기본 투명)을 더한 구현. [glassTint] 가 null 이면 [LocalHigGlassTint] 를 읽는다. */
 @Composable
 internal fun Modifier.higGlassSurface(
     shape: HigGlassShape,
@@ -103,11 +116,13 @@ internal fun Modifier.higGlassSurface(
     layerBlock: (GraphicsLayerScope.() -> Unit)?,
     glow: PressGlowState?,
     surfaceColor: Color = Color.Transparent,
+    glassTint: HigGlassTint? = null,
 ): Modifier {
     val acc = HigTheme.accessibility
     val colors = HigTheme.colors
     val sources = rememberLocalGlassSources()
     val dark = colors.isDark
+    val step = (glassTint ?: LocalHigGlassTint.current).step
     val m = when {
         tint != null -> HigMaterial.GlassTinted
         material == HigGlassMaterial.Clear -> HigMaterial.GlassClear
@@ -121,12 +136,12 @@ internal fun Modifier.higGlassSurface(
     if (acc.reduceTransparency || sources == null) {
         return base.background(HigMaterials.opaque(m, dark, tint ?: Color.Unspecified), s)
     }
-    val spec = remember(shape) { GlassPresets.button().copy(shape = shape.radii()) }
+    val spec = rememberButtonGlassSpec(shape, step, dark, material)
     val currentLayer by rememberUpdatedState(layerBlock)
     val stableLayer = remember(layerBlock != null) {
         if (layerBlock == null) null else { val block: GraphicsLayerScope.() -> Unit = { currentLayer?.invoke(this) }; block }
     }
-    val tintFill = remember(tint) { tint?.let { tintSurface(it) } }
+    val tintFill = rememberTintFill(tint, step)
     val surface = remember(tintFill, glow, surfaceColor) {
         if (tintFill == null && glow == null && surfaceColor.alpha <= 0f) null else {
             val block: DrawScope.() -> Unit = {
@@ -139,6 +154,18 @@ internal fun Modifier.higGlassSurface(
     }
     return base.then(own.modifier).glass(sources, ZeroProgress, { spec }, layerBlock = stableLayer, reach = own.reach, surface = surface)
 }
+
+/** 버튼 글래스 스펙을 [shape]·[step]·[dark]·[material] 이 바뀔 때만 다시 만들어 기억. 실행 중 테마·틴트 전환에 따라가도록 키를 고정한다. */
+@Composable
+internal fun rememberButtonGlassSpec(shape: HigGlassShape, step: Int, dark: Boolean, material: HigGlassMaterial): GlassSpec =
+    remember(shape, step, dark, material) {
+        (if (material == HigGlassMaterial.Clear) GlassPresets.buttonClear(step) else GlassPresets.button(step, dark)).copy(shape = shape.radii())
+    }
+
+/** 틴트 면 그리기 블록을 [tint]·[step] 이 바뀔 때만 다시 만들어 기억. 단계별 알파가 실행 중 전환을 따라가도록 키를 고정한다. */
+@Composable
+internal fun rememberTintFill(tint: Color?, step: Int): (DrawScope.() -> Unit)? =
+    remember(tint, step) { tint?.let { tintSurface(it, GlassTintTables.tintAlpha[step]) } }
 
 /**
  * 글래스 소스 영역. 소스-먼저-글래스 형제 순서를 지킬 것: `Box { GlassSourceBox(...) ; glassChildren }`.
@@ -162,11 +189,13 @@ internal fun GlassSourceBox(
 /**
  * 사용자 배경(사진 등) 위에 글래스 컨트롤을 두는 G4 컨테이너(SwiftUI `GlassEffectContainer` 대응).
  * [background] 가 소스, [content] 안에서는 [higGlass] 가 이 컨테이너의 소스를 읽는다.
+ * [glassTint] 는 [content] 하위 트리에 [LocalHigGlassTint] 로 제공되어 그 안의 글래스 면에 적용된다.
  */
 @Composable
 fun HigGlassContainer(
     background: @Composable BoxScope.() -> Unit,
     modifier: Modifier = Modifier,
+    glassTint: HigGlassTint = HigTheme.glassTint,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val source = rememberGlassSource(HigTheme.colors.systemBackground)
@@ -174,8 +203,17 @@ fun HigGlassContainer(
         GlassSourceBox(source, background = Color.Unspecified, modifier = Modifier.matchParentSize()) {
             Box(Modifier.fillMaxSize()) { background() }
         }
-        CompositionLocalProvider(LocalGlassSource provides source) {
+        CompositionLocalProvider(LocalGlassSource provides source, LocalHigGlassTint provides glassTint) {
             content()
         }
     }
 }
+
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 인자를 받는 HigGlassContainer 를 사용", level = DeprecationLevel.HIDDEN)
+@Composable
+fun HigGlassContainer(
+    background: @Composable BoxScope.() -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable BoxScope.() -> Unit,
+) = HigGlassContainer(background, modifier, HigTheme.glassTint, content)

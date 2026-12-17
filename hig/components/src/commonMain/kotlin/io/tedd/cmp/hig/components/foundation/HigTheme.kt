@@ -45,6 +45,7 @@ import io.tedd.cmp.hig.tokens.type.HigTypography
  *
  * @param blockMultiTouch true 면 창 전체에서 첫 포인터만 통과시킨다(스크롤·팬 외에 핀치가 필요한 앱 콘텐츠는 false).
  * @param layoutDirection null 이면 플랫폼 값을 유지(앱이 시스템 RTL 을 덮어쓰지 않도록).
+ * @param glassTint 서브트리 글래스의 기본 틴트 강도. 기본값은 [rememberSystemGlassTint](iOS 는 시스템 설정, 그 밖은 0.5).
  */
 @Composable
 fun HigTheme(
@@ -55,6 +56,7 @@ fun HigTheme(
     layoutDirection: LayoutDirection? = null,
     hapticsEnabled: Boolean = true,
     blockMultiTouch: Boolean = true,
+    glassTint: HigGlassTint = rememberSystemGlassTint(),
     content: @Composable () -> Unit,
 ) {
     val colors = remember(darkTheme, accessibility.increaseContrast, accent) {
@@ -79,6 +81,7 @@ fun HigTheme(
             LocalHigHaptics provides haptics,
             LocalHigAccessibility provides accessibility,
             LocalHigAccent provides accent,
+            LocalHigGlassTint provides glassTint,
             LocalLayoutDirection provides direction,
             LocalIndication provides HigPressIndication,
             LocalHigContentColor provides colors.label,
@@ -115,6 +118,23 @@ fun HigTheme(
     }
 }
 
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 파라미터가 추가된 시그니처 사용", level = DeprecationLevel.HIDDEN)
+@Composable
+fun HigTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    accent: DynamicColor = HigPalette.TintColor,
+    accessibility: HigAccessibility = rememberSystemAccessibility(),
+    fontFamily: FontFamily = HigFonts.fontFamily(),
+    layoutDirection: LayoutDirection? = null,
+    hapticsEnabled: Boolean = true,
+    blockMultiTouch: Boolean = true,
+    content: @Composable () -> Unit,
+) = HigTheme(
+    darkTheme = darkTheme, accent = accent, accessibility = accessibility, fontFamily = fontFamily, layoutDirection = layoutDirection,
+    hapticsEnabled = hapticsEnabled, blockMultiTouch = blockMultiTouch, content = content,
+)
+
 object HigTheme {
     val colors: HigColors @Composable @ReadOnlyComposable get() = LocalHigColors.current
     val typography: HigTypography @Composable @ReadOnlyComposable get() = LocalHigTypography.current
@@ -122,4 +142,5 @@ object HigTheme {
     val motion: HigMotion @Composable @ReadOnlyComposable get() = LocalHigMotion.current
     val haptics: HigHaptics @Composable @ReadOnlyComposable get() = LocalHigHaptics.current
     val shapes: HigShapes @Composable @ReadOnlyComposable get() = LocalHigShapes.current
+    val glassTint: HigGlassTint @Composable @ReadOnlyComposable get() = LocalHigGlassTint.current
 }

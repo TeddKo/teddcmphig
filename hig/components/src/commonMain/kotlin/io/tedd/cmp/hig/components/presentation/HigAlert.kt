@@ -1,6 +1,8 @@
 package io.tedd.cmp.hig.components.presentation
 
 import io.tedd.cmp.hig.components.foundation.higDebounceClickable
+import io.tedd.cmp.hig.components.foundation.LocalHigGlassTint
+import io.tedd.cmp.hig.components.foundation.HigGlassTint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -69,6 +71,7 @@ class HigAlertScope internal constructor() {
 /**
  * iOS 26 알림(`.alert`). 폭 320, 반경 34, 리딩 정렬 제목·메시지, 캡슐 버튼(채움 회색, 높이 48, 간격 8). 버튼 2개 = 가로, 1개·3개 = 세로.
  * 스크림 탭으로는 닫히지 않으며 뒤로가기/Esc = Cancel 행동(없으면 [onDismissRequest] 만). 행동은 최대 3개(초과 시 IllegalArgumentException).
+ * [glassTint] 는 알림 카드 글래스 면에 적용되고 [textField]·[actions] 를 포함한 하위 트리에 [LocalHigGlassTint] 로 제공된다.
  */
 @Composable
 fun HigAlert(
@@ -78,6 +81,33 @@ fun HigAlert(
     message: String? = null,
     modifier: Modifier = Modifier,
     textField: (@Composable () -> Unit)? = null,
+    glassTint: HigGlassTint = HigTheme.glassTint,
+    actions: HigAlertScope.() -> Unit,
+) = CompositionLocalProvider(LocalHigGlassTint provides glassTint) {
+    AlertHost(visible, onDismissRequest, title, message, modifier, textField, actions)
+}
+
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 인자를 받는 HigAlert 를 사용", level = DeprecationLevel.HIDDEN)
+@Composable
+fun HigAlert(
+    visible: Boolean,
+    onDismissRequest: () -> Unit,
+    title: String,
+    message: String? = null,
+    modifier: Modifier = Modifier,
+    textField: (@Composable () -> Unit)? = null,
+    actions: HigAlertScope.() -> Unit,
+) = HigAlert(visible, onDismissRequest, title, message, modifier, textField, HigTheme.glassTint, actions)
+
+@Composable
+private fun AlertHost(
+    visible: Boolean,
+    onDismissRequest: () -> Unit,
+    title: String,
+    message: String?,
+    modifier: Modifier,
+    textField: (@Composable () -> Unit)?,
     actions: HigAlertScope.() -> Unit,
 ) {
     val list = HigAlertScope().apply(actions).items

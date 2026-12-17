@@ -12,6 +12,8 @@ import io.tedd.cmp.hig.glass.model.RadialField
 import io.tedd.cmp.hig.glass.model.Rim
 import io.tedd.cmp.hig.glass.model.RimStyle
 import io.tedd.cmp.hig.glass.model.Shadow
+import io.tedd.cmp.hig.components.foundation.GlassTintDefaultStep
+import io.tedd.cmp.hig.components.foundation.GlassTintSteps
 import kotlin.math.roundToInt
 
 /** 누름 진행도 π 를 [Steps] 단계로 양자화해 [GlassSpec] 을 단계마다 한 번만 만든다. 0 과 1 은 정확한 값이다. */
@@ -94,6 +96,9 @@ object GlassPresets {
     private const val TabChipRimSoftness = 0.25f
     private const val RimSoftness = 0.25f
     private const val PopoverBlur = 40f
+
+    /** clear 표 σ(pt) 를 엔진 블러로 환산하는 계수: 실측 2f ≈ σ 1.3pt. */
+    private const val ClearBlurPerSigma = 2f / 1.3f
 
     private fun flatRim() = Rim(RimStyle.Flat, RimWidth, RimSoftness, 1f)
     private fun litRim(alpha: Float) = Rim(RimStyle.Lit, RimWidth, RimSoftness, alpha)
@@ -240,6 +245,85 @@ object GlassPresets {
 
     /** 검색 필드: iOS 26.5 UISearchTextField 실측(굴절 없음, 가장자리 약 1pt 림, 그림자 번짐 σ 약 16pt·아래 7pt·알파 약 0.07)에 맞춘 캡슐. */
     fun searchField(): GlassSpec = search
+
+    private fun stepIndex(step: Int, dark: Boolean) = step * 2 + if (dark) 1 else 0
+
+    private fun GlassSpec.tinted(preset: GlassTintPreset, step: Int, dark: Boolean): GlassSpec = copy(
+        body = body.copy(adjust = body.adjust.tinted(preset, step, dark), blur = GlassTintTables.blur(preset, step, dark)),
+    )
+
+    private inline fun cachedStep(cache: Array<GlassSpec?>, step: Int, dark: Boolean, build: () -> GlassSpec): GlassSpec {
+        val i = stepIndex(step, dark)
+        return cache[i] ?: build().also { cache[i] = it }
+    }
+
+    private inline fun cachedRadius(cache: HashMap<CornerRadii, Array<GlassSpec?>>, shape: CornerRadii, step: Int, dark: Boolean, build: () -> GlassSpec): GlassSpec =
+        cachedStep(cache.getOrPut(shape) { arrayOfNulls((GlassTintSteps + 1) * 2) }, step, dark, build)
+
+    private val buttonSteps = arrayOfNulls<GlassSpec>((GlassTintSteps + 1) * 2)
+    private val buttonClearSteps = arrayOfNulls<GlassSpec>((GlassTintSteps + 1) * 2)
+    private val tabBarSteps = arrayOfNulls<GlassSpec>((GlassTintSteps + 1) * 2)
+    private val searchSteps = arrayOfNulls<GlassSpec>((GlassTintSteps + 1) * 2)
+    private val chipSteps = arrayOfNulls<PiSpecs>(GlassTintSteps + 1)
+    private val tabCopySteps = arrayOfNulls<PiSpecs>((GlassTintSteps + 1) * 2)
+    private val panelStepCache = HashMap<CornerRadii, Array<GlassSpec?>>()
+    private val sheetStepCache = HashMap<CornerRadii, Array<GlassSpec?>>()
+    private val popoverStepCache = HashMap<CornerRadii, Array<GlassSpec?>>()
+    private val dialogStepCache = HashMap<CornerRadii, Array<GlassSpec?>>()
+
+    /** 틴트 단계 [step] 버튼: 단계 10 은 [button] 인스턴스, 그 외는 블러·Adjust 만 표대로 바꾼 지연 캐시 스펙. */
+    internal fun button(step: Int, dark: Boolean): GlassSpec =
+        if (step == GlassTintDefaultStep) button else cachedStep(buttonSteps, step, dark) { button.tinted(GlassTintPreset.Button, step, dark) }
+
+    /** Clear 글래스 버튼: 면색·Adjust 는 [button] 과 같고 블러만 clear 표의 단계 10 대비 비율로 바꾼다. 단계 10 은 [button] 인스턴스. */
+    internal fun buttonClear(step: Int): GlassSpec =
+        if (step == GlassTintDefaultStep) button else cachedStep(buttonClearSteps, step, false) {
+            button.copy(body = button.body.copy(blur = button.body.blur * GlassTintTables.clearSigma[step] / GlassTintTables.clearSigma[GlassTintDefaultStep]))
+        }
+
+    /** 틴트 단계 [step] 탭 바 플래터. */
+    internal fun tabBar(step: Int, dark: Boolean): GlassSpec =
+        if (step == GlassTintDefaultStep) tabBar else cachedStep(tabBarSteps, step, dark) { tabBar.tinted(GlassTintPreset.TabBar, step, dark) }
+
+    /** 틴트 단계 [step] 탭 바 사본: 플래터와 같은 블러·Adjust. */
+    internal fun tabCopy(pi: Float, step: Int, dark: Boolean): GlassSpec {
+        if (step == GlassTintDefaultStep) return tabCopy.at(pi)
+        val i = stepIndex(step, dark)
+        val specs = tabCopySteps[i] ?: PiSpecs { p -> tabCopy.at(p).tinted(GlassTintPreset.TabBar, step, dark) }.also { tabCopySteps[i] = it }
+        return specs.at(pi)
+    }
+
+    /** 틴트 단계 [step] 탭 칩: 단계 10 이하는 [tabChip] 인스턴스, 초과는 [tabChip] 블러에 clear 표의 단계 10 초과분(엔진 블러 환산)을 더한다. */
+    internal fun tabChip(pi: Float, step: Int): GlassSpec {
+        if (step <= GlassTintDefaultStep) return chip.at(pi)
+        val specs = chipSteps[step] ?: PiSpecs { p ->
+            tabChipBuild(p).let {
+                val extra = maxOf(0f, GlassTintTables.clearSigma[step] - GlassTintTables.clearSigma[GlassTintDefaultStep]) * ClearBlurPerSigma
+                it.copy(body = it.body.copy(blur = it.body.blur + extra))
+            }
+        }.also { chipSteps[step] = it }
+        return specs.at(pi)
+    }
+
+    /** 틴트 단계 [step] 검색 필드. */
+    internal fun searchField(step: Int, dark: Boolean): GlassSpec =
+        if (step == GlassTintDefaultStep) search else cachedStep(searchSteps, step, dark) { search.tinted(GlassTintPreset.Search, step, dark) }
+
+    /** 틴트 단계 [step] 패널·메뉴·사이드바. */
+    internal fun panel(shape: CornerRadii, step: Int, dark: Boolean): GlassSpec =
+        if (step == GlassTintDefaultStep) panel(shape) else cachedRadius(panelStepCache, shape, step, dark) { panel(shape).tinted(GlassTintPreset.Panel, step, dark) }
+
+    /** 틴트 단계 [step] 시트 패널. */
+    internal fun sheetPanel(shape: CornerRadii, step: Int, dark: Boolean): GlassSpec =
+        if (step == GlassTintDefaultStep) sheetPanel(shape) else cachedRadius(sheetStepCache, shape, step, dark) { sheetPanel(shape).tinted(GlassTintPreset.Sheet, step, dark) }
+
+    /** 틴트 단계 [step] 팝오버(블러는 엔진 상한 48 로 잘림). */
+    internal fun popover(shape: CornerRadii, step: Int, dark: Boolean): GlassSpec =
+        if (step == GlassTintDefaultStep) popover(shape) else cachedRadius(popoverStepCache, shape, step, dark) { popover(shape).tinted(GlassTintPreset.Popover, step, dark) }
+
+    /** 틴트 단계 [step] 대화상자·확인 시트. */
+    internal fun dialog(dark: Boolean, shape: CornerRadii, step: Int): GlassSpec =
+        if (step == GlassTintDefaultStep) dialog(dark, shape) else cachedRadius(dialogStepCache, shape, step, dark) { dialog(dark, shape).tinted(GlassTintPreset.Dialog, step, dark) }
 
     /** 스크롤 에지 띠: 굴절 없는 블러만. */
     fun scrollEdge(hard: Boolean): GlassSpec = if (hard) edgeHard else edgeSoft
