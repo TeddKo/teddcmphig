@@ -1,0 +1,1 @@
+{"id":"glass.tint.light","canvas":{"w":402,"h":874},"density":3,"background":"systemBackground","appearance":"light","elements":[{"id":"patches","kind":"backdrop","component":"patches","frame":[0,100,402,672],"text":false},{"id":"glass","kind":"glass","component":"glass","params":{"style":"regular","tint":[0,0.533,1]},"frame":[0,100,402,672],"text":false}]}
