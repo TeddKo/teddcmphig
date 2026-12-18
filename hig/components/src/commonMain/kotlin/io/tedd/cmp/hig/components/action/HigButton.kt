@@ -40,6 +40,8 @@ import io.tedd.cmp.hig.components.foundation.HigTheme
 import io.tedd.cmp.hig.components.foundation.LocalHigContentColor
 import io.tedd.cmp.hig.components.foundation.LocalHigTextStyle
 import io.tedd.cmp.hig.components.foundation.HigGlassMaterial
+import io.tedd.cmp.hig.components.foundation.HigGlassTint
+import io.tedd.cmp.hig.components.foundation.LocalHigGlassTint
 import io.tedd.cmp.hig.components.foundation.higGlassSurface
 import io.tedd.cmp.hig.components.foundation.rememberLazyPressProgress
 import io.tedd.cmp.hig.components.foundation.rememberPressGlow
@@ -190,6 +192,7 @@ private fun ButtonSurface(
  * iOS 26 버튼. [content] 는 [LocalHigContentColor]/[LocalHigTextStyle] 이 스타일에 맞게 설정된 Row.
  * 글래스 스타일은 [io.tedd.cmp.hig.components.foundation.HigGlassContainer]/스캐폴드 백드롭 안에서 굴절하고, 밖이면 불투명 폴백.
  * [haptic] null 이면 햅틱 없음. 눌림: 글래스는 내용까지 폭 +16.5pt 균일 확대([HigDurations.GlassPressGrow], 누름 ω120 ζ1, 해제 ω18.4 ζ0.52), 그 외는 라벨 불투명도 0.75(Plain 0.2).
+ * [glassTint] 는 글래스 스타일 버튼 면에 적용되고 [content] 슬롯 하위 트리에 [LocalHigGlassTint] 로 제공되며, 글래스가 아닌 스타일은 면에 영향이 없다.
  */
 @Composable
 fun HigButton(
@@ -202,11 +205,30 @@ fun HigButton(
     tint: Color? = null,
     haptic: HigImpact? = null,
     interactionSource: MutableInteractionSource? = null,
+    glassTint: HigGlassTint = HigTheme.glassTint,
     content: @Composable RowScope.() -> Unit,
-) = ButtonSurface(
-    onClick, modifier, style, role, enabled, tint, circle = false, haptic, interactionSource, size.textStyle,
-    sizeMod = Modifier.height(size.height), contentPadding = Modifier.padding(horizontal = size.hPad), description = null, content = content,
-)
+) = CompositionLocalProvider(LocalHigGlassTint provides glassTint) {
+    ButtonSurface(
+        onClick, modifier, style, role, enabled, tint, circle = false, haptic, interactionSource, size.textStyle,
+        sizeMod = Modifier.height(size.height), contentPadding = Modifier.padding(horizontal = size.hPad), description = null, content = content,
+    )
+}
+
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 인자를 받는 HigButton 을 사용", level = DeprecationLevel.HIDDEN)
+@Composable
+fun HigButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    style: HigButtonStyle = HigButtonStyle.Filled,
+    size: HigButtonSize = HigButtonSize.Medium,
+    role: HigButtonRole = HigButtonRole.Normal,
+    enabled: Boolean = true,
+    tint: Color? = null,
+    haptic: HigImpact? = null,
+    interactionSource: MutableInteractionSource? = null,
+    content: @Composable RowScope.() -> Unit,
+) = HigButton(onClick, modifier, style, size, role, enabled, tint, haptic, interactionSource, HigTheme.glassTint, content)
 
 @Composable
 fun HigButton(
@@ -220,12 +242,32 @@ fun HigButton(
     icon: HigGlyph? = null,
     tint: Color? = null,
     haptic: HigImpact? = null,
-) = HigButton(onClick, modifier, style, size, role, enabled, tint, haptic) {
+    glassTint: HigGlassTint = HigTheme.glassTint,
+) = HigButton(onClick, modifier, style, size, role, enabled, tint, haptic, null, glassTint) {
     if (icon != null) HigIcon(icon, contentDescription = null, size = size.icon, weight = SymbolWeight.Medium)
     HigText(text, maxLines = 1)
 }
 
-/** 원형 아이콘 버튼(툴바·내비 바 글래스 원). [contentDescription] 은 접근성 라벨(필수). */
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 인자를 받는 HigButton 을 사용", level = DeprecationLevel.HIDDEN)
+@Composable
+fun HigButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    style: HigButtonStyle = HigButtonStyle.Filled,
+    size: HigButtonSize = HigButtonSize.Medium,
+    role: HigButtonRole = HigButtonRole.Normal,
+    enabled: Boolean = true,
+    icon: HigGlyph? = null,
+    tint: Color? = null,
+    haptic: HigImpact? = null,
+) = HigButton(text, onClick, modifier, style, size, role, enabled, icon, tint, haptic, HigTheme.glassTint)
+
+/**
+ * 원형 아이콘 버튼(툴바·내비 바 글래스 원). [contentDescription] 은 접근성 라벨(필수).
+ * [glassTint] 는 글래스 스타일 버튼 면에 적용되고 아이콘 슬롯 하위 트리에 [LocalHigGlassTint] 로 제공되며, 글래스가 아닌 스타일은 면에 영향이 없다.
+ */
 @Composable
 fun HigIconButton(
     onClick: () -> Unit,
@@ -238,18 +280,40 @@ fun HigIconButton(
     enabled: Boolean = true,
     tint: Color? = null,
     haptic: HigImpact? = null,
-) = ButtonSurface(
-    onClick, modifier, style, role, enabled, tint, circle = true, haptic, null, size.textStyle,
-    sizeMod = Modifier.size(size.height), contentPadding = Modifier, description = contentDescription,
-) {
-    HigIcon(icon, contentDescription = null, size = size.icon, weight = SymbolWeight.Medium)
+    glassTint: HigGlassTint = HigTheme.glassTint,
+) = CompositionLocalProvider(LocalHigGlassTint provides glassTint) {
+    ButtonSurface(
+        onClick, modifier, style, role, enabled, tint, circle = true, haptic, null, size.textStyle,
+        sizeMod = Modifier.size(size.height), contentPadding = Modifier, description = contentDescription,
+    ) {
+        HigIcon(icon, contentDescription = null, size = size.icon, weight = SymbolWeight.Medium)
+    }
 }
+
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 인자를 받는 HigIconButton 을 사용", level = DeprecationLevel.HIDDEN)
+@Composable
+fun HigIconButton(
+    onClick: () -> Unit,
+    icon: HigGlyph,
+    contentDescription: String,
+    modifier: Modifier = Modifier,
+    style: HigButtonStyle = HigButtonStyle.Glass,
+    size: HigButtonSize = HigButtonSize.Medium,
+    role: HigButtonRole = HigButtonRole.Normal,
+    enabled: Boolean = true,
+    tint: Color? = null,
+    haptic: HigImpact? = null,
+) = HigIconButton(onClick, icon, contentDescription, modifier, style, size, role, enabled, tint, haptic, HigTheme.glassTint)
 
 enum class HigFloatingSize(val diameter: Dp, val icon: Dp) {
     Small(41.7.dp, 32.dp), Medium(49.3.dp, 36.dp), Large(63.3.dp, 40.dp),
 }
 
-/** 원형 글래스 단독 버튼(FAB 유사). [prominent] 면 액센트 틴트 글래스. */
+/**
+ * 원형 글래스 단독 버튼(FAB 유사). [prominent] 면 액센트 틴트 글래스.
+ * [glassTint] 는 버튼 글래스 면에 적용되고 아이콘 슬롯 하위 트리에 [LocalHigGlassTint] 로 제공된다.
+ */
 @Composable
 fun HigFloatingButton(
     onClick: () -> Unit,
@@ -260,15 +324,35 @@ fun HigFloatingButton(
     prominent: Boolean = true,
     enabled: Boolean = true,
     haptic: HigImpact? = null,
-) = ButtonSurface(
-    onClick, modifier, if (prominent) HigButtonStyle.ProminentGlass else HigButtonStyle.Glass, HigButtonRole.Normal, enabled, null,
-    circle = true, haptic, null, HigTextStyle.Body,
-    sizeMod = Modifier.size(size.diameter), contentPadding = Modifier, description = contentDescription,
-) {
-    HigIcon(icon, contentDescription = null, size = size.icon, weight = SymbolWeight.Medium)
+    glassTint: HigGlassTint = HigTheme.glassTint,
+) = CompositionLocalProvider(LocalHigGlassTint provides glassTint) {
+    ButtonSurface(
+        onClick, modifier, if (prominent) HigButtonStyle.ProminentGlass else HigButtonStyle.Glass, HigButtonRole.Normal, enabled, null,
+        circle = true, haptic, null, HigTextStyle.Body,
+        sizeMod = Modifier.size(size.diameter), contentPadding = Modifier, description = contentDescription,
+    ) {
+        HigIcon(icon, contentDescription = null, size = size.icon, weight = SymbolWeight.Medium)
+    }
 }
 
-/** iOS 26 내비 바 뒤로 버튼: 글래스 원 안 chevron.backward(RTL 에서 자동 반전). [title] 이 있으면 캡슐. */
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 인자를 받는 HigFloatingButton 을 사용", level = DeprecationLevel.HIDDEN)
+@Composable
+fun HigFloatingButton(
+    onClick: () -> Unit,
+    icon: HigGlyph,
+    contentDescription: String,
+    modifier: Modifier = Modifier,
+    size: HigFloatingSize = HigFloatingSize.Medium,
+    prominent: Boolean = true,
+    enabled: Boolean = true,
+    haptic: HigImpact? = null,
+) = HigFloatingButton(onClick, icon, contentDescription, modifier, size, prominent, enabled, haptic, HigTheme.glassTint)
+
+/**
+ * iOS 26 내비 바 뒤로 버튼: 글래스 원 안 chevron.backward(RTL 에서 자동 반전). [title] 이 있으면 캡슐.
+ * [glassTint] 는 버튼 글래스 면에 적용되고 아이콘·제목 슬롯 하위 트리에 [LocalHigGlassTint] 로 제공된다.
+ */
 @Composable
 fun HigBackButton(
     onClick: () -> Unit,
@@ -276,7 +360,8 @@ fun HigBackButton(
     title: String? = null,
     contentDescription: String = title ?: "Back",
     enabled: Boolean = true,
-) {
+    glassTint: HigGlassTint = HigTheme.glassTint,
+) = CompositionLocalProvider(LocalHigGlassTint provides glassTint) {
     if (title == null) {
         ButtonSurface(
             onClick, modifier, HigButtonStyle.Glass, HigButtonRole.Normal, enabled, null, circle = true, haptic = null, interactionSource = null,
@@ -293,3 +378,14 @@ fun HigBackButton(
         }
     }
 }
+
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 인자를 받는 HigBackButton 을 사용", level = DeprecationLevel.HIDDEN)
+@Composable
+fun HigBackButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    title: String? = null,
+    contentDescription: String = title ?: "Back",
+    enabled: Boolean = true,
+) = HigBackButton(onClick, modifier, title, contentDescription, enabled, HigTheme.glassTint)

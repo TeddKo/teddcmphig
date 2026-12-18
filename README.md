@@ -60,7 +60,7 @@ Other components in `hig-components`: `HigButton`, `HigIconButton`, `HigFloating
 
 ## Installation
 
-Artifacts are published to Maven Central under `io.github.teddko` (version `0.2.4`; see [Releasing](#releasing) for publication status).
+Artifacts are published to Maven Central under `io.github.teddko` (version `0.3.0`; see [Releasing](#releasing) for publication status).
 
 | Artifact | Contents | Package |
 |---|---|---|
@@ -75,7 +75,7 @@ Most apps only need `hig-components`.
 
 ```toml
 [versions]
-teddcmphig = "0.2.4"
+teddcmphig = "0.3.0"
 
 [libraries]
 teddcmphig-components = { module = "io.github.teddko:hig-components", version.ref = "teddcmphig" }
@@ -97,7 +97,7 @@ kotlin {
 
 ```kotlin
 commonMain.dependencies {
-    implementation("io.github.teddko:hig-components:0.2.4")
+    implementation("io.github.teddko:hig-components:0.3.0")
 }
 ```
 
@@ -165,6 +165,20 @@ if (shown) {
     HigSheet(state, onDismissRequest = { shown = false }) {
         HigText("Sheet content")
     }
+}
+```
+
+### Glass tint strength
+
+`HigGlassTint` controls how dense the glass looks, like the iOS 27 tint strength slider: `Clear` (0) is see-through, `Default` (0.5) is the usual look, `Tinted` (1) is the densest. Set it for a tree with `HigTheme`, or per component with the `glassTint` parameter; any value from 0 to 1 works with `HigGlassTint.Amount` (quantized to steps of 0.05).
+
+```kotlin
+import io.tedd.cmp.hig.components.action.HigButtonStyle
+import io.tedd.cmp.hig.components.foundation.HigGlassTint
+
+HigTheme(glassTint = HigGlassTint.Amount(0.8f)) {
+    HigButton("Continue", onClick = {}, style = HigButtonStyle.Glass)                             // 0.8
+    HigButton("Skip", onClick = {}, style = HigButtonStyle.Glass, glassTint = HigGlassTint.Clear) // overrides the theme
 }
 ```
 

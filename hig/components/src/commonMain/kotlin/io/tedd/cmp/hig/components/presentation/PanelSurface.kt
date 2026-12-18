@@ -1,6 +1,9 @@
 package io.tedd.cmp.hig.components.presentation
 
 import androidx.compose.foundation.background
+import io.tedd.cmp.hig.glass.model.GlassSpec
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -27,7 +30,9 @@ import io.tedd.cmp.hig.components.foundation.HigTheme
 import io.tedd.cmp.hig.components.foundation.ZeroProgress
 import io.tedd.cmp.hig.components.foundation.radii
 import io.tedd.cmp.hig.components.foundation.rememberLocalGlassSources
+import io.tedd.cmp.hig.components.foundation.LocalHigGlassTint
 import io.tedd.cmp.hig.components.foundation.rememberOwnReach
+import io.tedd.cmp.hig.components.foundation.step
 import io.tedd.cmp.hig.components.foundation.surfaceFill
 import io.tedd.cmp.hig.components.glass.GlassPresets
 import io.tedd.cmp.hig.tokens.material.HigMaterial
@@ -56,12 +61,13 @@ internal fun Modifier.higPanel(
     if (acc.reduceTransparency || sources == null) return base.then(if (layerBlock == null) Modifier else Modifier.graphicsLayer(layerBlock)).background(HigMaterials.opaque(material, colors.isDark), s)
     val dark = colors.isDark
     val own = rememberOwnReach()
-    val spec = remember(shape, material, dark) {
+    val step = LocalHigGlassTint.current.step
+    val spec = remember(shape, material, dark, step) {
         when (material) {
-            HigMaterial.GlassDialog -> GlassPresets.dialog(dark, shape.radii())
-            HigMaterial.GlassPopover -> GlassPresets.popover(shape.radii())
-            HigMaterial.GlassSearch -> GlassPresets.searchField()
-            else -> GlassPresets.panel(shape.radii())
+            HigMaterial.GlassDialog -> GlassPresets.dialog(dark, shape.radii(), step)
+            HigMaterial.GlassPopover -> GlassPresets.popover(shape.radii(), step, dark)
+            HigMaterial.GlassSearch -> GlassPresets.searchField(step, dark)
+            else -> GlassPresets.panel(shape.radii(), step, dark)
         }
     }
     val fill = remember(material, dark) { surfaceFill(HigMaterials.surface(material, dark)) }
@@ -72,6 +78,12 @@ internal fun Modifier.higPanel(
 internal class MorphRoundedShape(private val radiusDp: () -> Float) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline =
         Outline.Rounded(RoundRect(size.toRect(), CornerRadius(minOf(radiusDp() * density.density, size.minDimension / 2f))))
+}
+
+/** 반경을 0.5dp 단위로 반올림해 [GlassPresets.panel] 의 반경·단계 캐시를 적중시킨다. 고정 강도에서는 프레임마다 새 스펙을 만들지 않는다. */
+internal fun morphPanelSpec(radiusDp: Float, step: Int, dark: Boolean): GlassSpec {
+    val r = (radiusDp * 2f).roundToInt() / 2f
+    return GlassPresets.panel(CornerRadii(r, r, r, r), step, dark)
 }
 
 /**
@@ -89,8 +101,6 @@ internal fun Modifier.higMorphPanel(radiusDp: () -> Float, material: HigMaterial
     val dark = colors.isDark
     val own = rememberOwnReach()
     val fill = remember(material, dark) { surfaceFill(HigMaterials.surface(material, dark)) }
-    return base.then(own.modifier).glass(sources, ZeroProgress, {
-        val r = (radiusDp() * 2f).roundToInt() / 2f
-        GlassPresets.panel(CornerRadii(r, r, r, r))
-    }, reach = own.reach, surface = fill)
+    val step by rememberUpdatedState(LocalHigGlassTint.current.step)
+    return base.then(own.modifier).glass(sources, ZeroProgress, { morphPanelSpec(radiusDp(), step, dark) }, reach = own.reach, surface = fill)
 }

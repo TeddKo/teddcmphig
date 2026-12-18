@@ -1,6 +1,10 @@
 package io.tedd.cmp.hig.components.presentation
 
 import io.tedd.cmp.hig.components.foundation.higDebounceClickable
+import io.tedd.cmp.hig.components.foundation.HigTheme
+import androidx.compose.runtime.CompositionLocalProvider
+import io.tedd.cmp.hig.components.foundation.LocalHigGlassTint
+import io.tedd.cmp.hig.components.foundation.HigGlassTint
 import io.tedd.cmp.hig.components.foundation.HigAnchor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -51,6 +55,7 @@ private val CardShadow = Color.Black.copy(alpha = 0.15f)
  * iOS 액션 시트(`.confirmationDialog`). [anchor] 가 null 이면 하단 떠 있는 카드 2개(본 카드 298.5 폭 + 아래 별도 Cancel 캡슐), 있으면 앵커 팝오버
  * 카드(폭 240, Cancel 은 그리지 않고 바깥 탭이 취소 — iOS 26 실측). 행동은 세로 캡슐(높이 48, 간격 8), Destructive = systemRed.
  * 스크롤하지 않지만 화면을 넘치면 스크롤을 허용한다. 행동·바깥 탭·뒤로가기/Esc 뒤에 [onDismissRequest] 가 불린다(뒤로가기는 Cancel 행동 실행).
+ * [glassTint] 는 대화상자 글래스 면에 적용되고 [actions] 를 포함한 하위 트리에 [LocalHigGlassTint] 로 제공된다.
  */
 @Composable
 fun HigConfirmationDialog(
@@ -60,6 +65,33 @@ fun HigConfirmationDialog(
     message: String? = null,
     modifier: Modifier = Modifier,
     anchor: HigAnchor? = null,
+    glassTint: HigGlassTint = HigTheme.glassTint,
+    actions: HigAlertScope.() -> Unit,
+) = CompositionLocalProvider(LocalHigGlassTint provides glassTint) {
+    ConfirmationHost(visible, onDismissRequest, title, message, modifier, anchor, actions)
+}
+
+/** 틴트 강도 인자가 없는 0.2.x 바이너리 호환 시그니처. */
+@Deprecated("glassTint 인자를 받는 HigConfirmationDialog 를 사용", level = DeprecationLevel.HIDDEN)
+@Composable
+fun HigConfirmationDialog(
+    visible: Boolean,
+    onDismissRequest: () -> Unit,
+    title: String? = null,
+    message: String? = null,
+    modifier: Modifier = Modifier,
+    anchor: HigAnchor? = null,
+    actions: HigAlertScope.() -> Unit,
+) = HigConfirmationDialog(visible, onDismissRequest, title, message, modifier, anchor, HigTheme.glassTint, actions)
+
+@Composable
+private fun ConfirmationHost(
+    visible: Boolean,
+    onDismissRequest: () -> Unit,
+    title: String?,
+    message: String?,
+    modifier: Modifier,
+    anchor: HigAnchor?,
     actions: HigAlertScope.() -> Unit,
 ) {
     val list = HigAlertScope().apply(actions).items
