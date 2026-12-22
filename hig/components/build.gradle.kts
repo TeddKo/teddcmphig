@@ -7,6 +7,8 @@ plugins {
 
 kotlin {
     compilerOptions.optIn.add("io.tedd.cmp.hig.glass.ExperimentalGlassApi")
+    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
+    wasmJs { binaries.executable() }
     android {
         withDeviceTest { instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
     }
@@ -20,6 +22,9 @@ kotlin {
         getByName("desktopTest").dependencies {
             implementation(kotlin("test"))
             implementation(compose.desktop.currentOs)
+            implementation("org.jetbrains.compose.ui:ui-test:${libs.versions.compose.get()}")
+        }
+        getByName("wasmJsTest").dependencies {
             implementation("org.jetbrains.compose.ui:ui-test:${libs.versions.compose.get()}")
         }
         getByName("iosTest").dependencies {
